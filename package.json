@@ -19,7 +19,7 @@
     "audit-photos": "node scripts/audit-and-refetch-breed-heroes.js"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "license": "UNLICENSED",
   "devDependencies": {
