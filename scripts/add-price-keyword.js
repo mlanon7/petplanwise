@@ -82,12 +82,12 @@ breeds.forEach(function (b) {
   }
 
   /* 4. Add a price chip to the snapshot block (first chip) */
-  if (html.indexOf("breed-snapshot-chips") >= 0 && html.indexOf("💵 ") === -1) {
+  if (html.indexOf("breed-snapshot-chips") >= 0 && html.indexOf(">Price: ") === -1) {
     var priceLabel;
     if (parseInt(b.purchase_low, 10) === 0) {
-      priceLabel = "💵 Price: " + fmtMoney(b.purchase_typical) + " (adopt)";
+      priceLabel = "Price: " + fmtMoney(b.purchase_typical) + " (adopt)";
     } else {
-      priceLabel = "💵 Price: " + fmtMoney(b.purchase_low) + "–" + fmtMoney(b.purchase_high);
+      priceLabel = "Price: " + fmtMoney(b.purchase_low) + "–" + fmtMoney(b.purchase_high);
     }
     var chip = '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">' + priceLabel + '</span>';
     /* insert right after the opening chips div. Use a replacement FUNCTION

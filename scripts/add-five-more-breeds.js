@@ -389,7 +389,7 @@ function renderPage(b) {
 function renderSnapshotBlock(b) {
   const t = b.traits;
   const dots = "●".repeat(t.energy) + "○".repeat(5 - t.energy);
-  const kid = t.kid === "high" ? "👶 Great with kids" : t.kid === "medium" ? "🧒 Best with respectful kids" : "👤 Adult-only home best";
+  const kid = t.kid === "high" ? "Great with kids" : t.kid === "medium" ? "Best with respectful kids" : "Adult-only home best";
   const weight = t.weightM + " lb";
   /* Build intro sentence */
   const firstFact = (t.topFacts || "").split("|")[0].trim();
@@ -399,10 +399,10 @@ function renderSnapshotBlock(b) {
   return '  \n  <section class="breed-snapshot" style="padding: 6px 0 18px;"><div class="container">\n' +
     '    <p class="breed-snapshot-intro" style="margin: 0 0 14px; color: var(--ink-2, #4B5563); font-size: 1.02rem; line-height: 1.55; max-width: 720px;">' + escapeHtml(intro) + '</p>\n' +
     '    <div class="breed-snapshot-chips" style="display:flex;flex-wrap:wrap;gap:8px;">\n' +
-    '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">⚖️ ' + escapeHtml(weight) + '</span>\n' +
-    '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">⚡ Energy <span style="font-family:monospace;letter-spacing:1px;">' + dots + '</span></span>\n' +
+    '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">Weight ' + escapeHtml(weight) + '</span>\n' +
+    '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">Energy <span style="font-family:monospace;letter-spacing:1px;">' + dots + '</span></span>\n' +
     '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">' + kid + '</span>\n' +
-    '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">🕒 Alone ' + escapeHtml(t.alone) + ' hrs</span>\n' +
+    '      <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(15,118,110,0.08);border:1px solid rgba(15,118,110,0.18);border-radius:999px;font-size:13px;font-weight:500;color:var(--primary-700,#115E59);">Alone ' + escapeHtml(t.alone) + ' hrs</span>\n' +
     '    </div>\n' +
     '  </div></section>\n';
 }
