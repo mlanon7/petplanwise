@@ -21,6 +21,7 @@ breed_images/
 !.claude/commands/
 !.claude/lessons/
 !.claude/prompts/
+!.claude/agents/
 
 # OS / editor cruft
 Thumbs.db
