@@ -3,3 +3,19 @@
 # re-encodes hero.jpg FROM these locally). NOTE: do NOT add breeds/*/gallery
 # here — those ARE loaded at runtime by layout.js on 54 breed pages.
 breeds/*/hero-original.jpg
+
+# Internal working files: never deploy (they were publicly served until 2026-12-06).
+docs/
+audit/
+scripts/
+tests/
+breed_images/
+.claude/
+.playwright-mcp/
+_research/
+CLAUDE.md
+README.md
+local-server.js
+serve.bat
+serve.ps1
+pitch-urls.txt
