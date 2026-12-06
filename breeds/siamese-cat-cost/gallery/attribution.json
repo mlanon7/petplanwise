@@ -6,31 +6,36 @@
       "file": "01.jpg",
       "sourceFile": "siamese_1.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "siamese"
+      "breed": "siamese",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
       "sourceFile": "siamese_2.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "siamese"
+      "breed": "siamese",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
       "sourceFile": "siamese_3.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "siamese"
+      "breed": "siamese",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
       "sourceFile": "siamese_4.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "siamese"
+      "breed": "siamese",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
       "sourceFile": "siamese_5.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "siamese"
+      "breed": "siamese",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

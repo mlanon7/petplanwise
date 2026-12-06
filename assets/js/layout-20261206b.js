@@ -506,7 +506,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
             src: fullSrc,
             alt: altText,
             caption: file.description || "",
-            credit: file.source || file.artist || ""
+            credit: file.artist ? file.artist + (file.source ? " / " + file.source : "") : ""
           });
 
           var btn = document.createElement("button");
@@ -516,21 +516,27 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
           btn.setAttribute("data-gallery-index", String(idx));
           btn.style.cssText = "margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;aspect-ratio:1/1;position:relative;cursor:zoom-in;display:block;width:100%;font:inherit;color:inherit;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1),border-color 180ms cubic-bezier(.2,.8,.2,1);";
           var im = document.createElement("img");
-          im.src = fullSrc;
+          im.src = file.thumb ? breedCostPath + "/gallery/" + file.thumb : fullSrc;
+          im.width = 480; im.height = 480;
           im.alt = altText;
           im.loading = "lazy";
           im.decoding = "async";
           im.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:0;transition:transform 220ms cubic-bezier(.2,.8,.2,1);";
           btn.appendChild(im);
-          if (file.source || file.artist || file.license) {
+          if (file.artist) {
             var cap2 = document.createElement("figcaption");
             cap2.style.cssText = "position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,0.55));color:#fff;font-size:11px;line-height:1.4;text-align:left;pointer-events:none;";
-            cap2.textContent = file.source || (file.artist || "Source");
+            cap2.textContent = "Photo: " + file.artist;
             btn.appendChild(cap2);
           }
           btn.addEventListener("click", function () { openLightbox(galleryItems, idx); });
           grid.appendChild(btn);
         });
+
+        var note = document.createElement("p");
+        note.style.cssText = "margin:12px 0 0;font-size:12px;color:var(--muted);";
+        note.textContent = "Photos from free stock libraries (Pexels, Unsplash, Pixabay, Rawpixel). Named credits appear on the photo where the photographer is on record.";
+        container.appendChild(note);
 
         var mn = document.querySelector("main");
         if (mn) mn.appendChild(section);
@@ -569,7 +575,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         img.alt = it.alt || "";
         var line = [];
         if (it.caption) line.push(it.caption);
-        if (it.credit) line.push("Source: " + it.credit);
+        if (it.credit) line.push("Photo: " + it.credit);
         cap.textContent = line.join(" · ");
         cap.style.display = line.length ? "block" : "none";
         counter.textContent = (current + 1) + " / " + items.length;

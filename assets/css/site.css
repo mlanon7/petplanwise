@@ -2582,3 +2582,17 @@ main .container.prose h2,
 /* Hold space for a calculator until the script mounts it, so the page does not jump. */
 [data-calculator]:empty { min-height: 560px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
 @media (max-width: 900px) { [data-calculator]:empty { min-height: 900px; } }
+
+/* Vet-bill result stays in view on desktop while the procedure list scrolls.
+   overflow: clip keeps the rounded corners without making a scroll container. */
+@media (min-width: 901px) {
+  .calculator:has(.calc-results-in) { overflow: clip; }
+  .calc-results-in { position: sticky; top: 88px; }
+}
+
+/* Phone tap targets: 44px minimum on the controls that measured under it. */
+@media (max-width: 820px) {
+  .nav-toggle { min-width: 44px; min-height: 44px; }
+  .result-tab, .btn-sm, .btn-text, .faq summary, details > summary { min-height: 44px; }
+  .btn-text { padding: 10px 2px; }
+}

@@ -11,7 +11,8 @@
       "artist": "Igor Ejov",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-photo-of-a-cat-13302239/",
-      "breed": "american-shorthair"
+      "breed": "american-shorthair",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.png",
@@ -20,7 +21,8 @@
       "artist": "Gabriel Crisan",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-photo-of-gray-cat-with-green-eyes-2167221/",
-      "breed": "american-shorthair"
+      "breed": "american-shorthair",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -29,7 +31,8 @@
       "artist": "Canaros",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-tabby-cat-on-black-surface-6830192/",
-      "breed": "american-shorthair"
+      "breed": "american-shorthair",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.png",
@@ -38,7 +41,8 @@
       "artist": "Gabriel Crisan",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/tabby-cat-2173009/",
-      "breed": "american-shorthair"
+      "breed": "american-shorthair",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -47,7 +51,8 @@
       "artist": "Poopfishsocks",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/dramatic-portrait-of-a-senior-tabby-cat-34195657/",
-      "breed": "american-shorthair"
+      "breed": "american-shorthair",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

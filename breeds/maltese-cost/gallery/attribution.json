@@ -10,7 +10,8 @@
       "artist": "Mladen Scekic",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/maltese-dog-on-leash-23542118/",
-      "breed": "maltese"
+      "breed": "maltese",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Izafi",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/white-maltese-dog-26201109/",
-      "breed": "maltese"
+      "breed": "maltese",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Jevtajevtic7",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/adorable-maltese-dog-on-textured-pavement-35447898/",
-      "breed": "maltese"
+      "breed": "maltese",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Raul Captura",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/adorable-maltese-dog-relaxing-on-lawn-28959770/",
-      "breed": "maltese"
+      "breed": "maltese",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "Alina Zahorulko",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-of-white-maltese-dog-being-held-31848853/",
-      "breed": "maltese"
+      "breed": "maltese",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/* Page-vs-engine consistency gate (run by `npm test`).
+   (a) Breed pages: the per-year and lifetime figures stated in the FAQ agree
+       with what the page's own calculator shows by default (U.S. average,
+       adult, standard care, no insurance).
+   (b) Every guide data-preset key exists in procedures.csv.
+   (c) No emoji in published HTML.
+   (d) Every active offers.csv row has disclosure text, a URL and a
+       last_reviewed date within 90 days.
+   Usage: node scripts/validate-consistency.js */
+"use strict";
+const fs = require("fs"), path = require("path");
+const ROOT = path.resolve(__dirname, "..");
+const def = (n, v) => Object.defineProperty(global, n, { value: v, writable: true, configurable: true });
+def("localStorage", { getItem: () => null, setItem() {}, removeItem() {} });
+def("document", { addEventListener() {}, querySelectorAll: () => [], querySelector: () => null,
+  head: { querySelector: () => null, appendChild() {} }, createElement: () => ({ setAttribute() {}, appendChild() {} }),
+  body: { insertBefore() {}, firstChild: null, appendChild() {} } });
+def("window", { location: { origin: "x", pathname: "/", search: "", hash: "" }, history: {}, addEventListener() {} });
+def("navigator", {});
+def("fetch", url => { const f = path.join(ROOT, String(url).replace(/^\//, ""));
+  return Promise.resolve({ ok: fs.existsSync(f), text: () => Promise.resolve(fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "") }); });
+for (const f of ["assets/data/csv-loader.js", "assets/js/calculator.js"]) eval(fs.readFileSync(path.join(ROOT, f), "utf8"));
+
+const num = s => Number(String(s).replace(/[$,]/g, ""));
+const pages = dir => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })
+  .filter(d => d.isDirectory() && fs.existsSync(path.join(ROOT, dir, d.name, "index.html")))
+  .map(d => dir + "/" + d.name + "/index.html");
+function walk(dir, out) {
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (/^(node_modules|\.git|\.claude|docs|audit|scripts|tests|_research|breed_images|\.playwright-mcp)$/.test(d.name)) continue;
+    const p = path.join(dir, d.name);
+    if (d.isDirectory()) walk(p, out); else if (d.name.endsWith(".html")) out.push(p);
+  }
+  return out;
+}
+
+(async function () {
+  await window.PETCOST_DATA.ready();
+  const D = window.PETCOST_DATA, E = window.PetCostEngine, errs = [];
+  const TOL = 0.05; // stated ranges may be rounded
+
+  // (a) breed FAQ figures vs engine default
+  for (const rel of pages("breeds")) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const m = html.match(/<div data-calculator="(dog|cat)"[^>]*data-breed="([^"]+)"/);
+    if (!m || /-cost-in-/.test(rel)) continue;
+    const r = E.computePet(m[1], { breed: m[2], stage: "adult", state: "US", lifestyle: "standard", insurance: "no", indoor: "indoor" });
+    const check = (label, text, val) => {
+      if (!text) return;
+      const rng = text.match(/\$([\d,]+)\s*[–-]\s*\$([\d,]+)/), one = text.match(/\$([\d,]+)/g);
+      if (rng) { if (val < num(rng[1]) * (1 - TOL) || val > num(rng[2]) * (1 + TOL)) errs.push(`${rel}: ${label} says ${rng[0]}, calculator shows $${Math.round(val)}`); }
+      else if (one) { const v = num(one[one.length - 1]); if (Math.abs(val - v) / v > 0.1) errs.push(`${rel}: ${label} says $${v}, calculator shows $${Math.round(val)}`); }
+    };
+    const faq = name => { const x = html.match(new RegExp('"name":"' + name + '[^"]*","acceptedAnswer":\{"@type":"Answer","text":"([^"]*)"')); return x && x[1]; };
+    check("per-year FAQ", (faq("How much does an? [^\"]*cost per year") || "").replace(/\([^)]*\)/g, ""), r.annual.typical);
+    const life = faq("What is the lifetime cost");
+    if (life) check("lifetime FAQ", life.replace(/\$[\d,]+ purchase price/, ""), r.lifetime.typical);
+    const lc = html.match(/Lifetime cost: ((?:about )?\$[\d,]+(?:[–-]\$[\d,]+)?)/);
+    if (lc) check("lifetime summary", lc[1], r.lifetime.typical);
+  }
+
+  // (b) guide presets resolve
+  for (const rel of pages("guides").concat(["vet-bill-calculator/index.html"])) {
+    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const m = html.match(/data-preset="([^"]*)"/);
+    if (m) m[1].split(",").filter(Boolean).forEach(k => { if (!D.procedures[k]) errs.push(`${rel}: preset "${k}" is not in procedures.csv`); });
+  }
+
+  // (c) emoji in published HTML
+  const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}]/u;
+  for (const f of walk(ROOT, [])) {
+    const hit = fs.readFileSync(f, "utf8").match(EMOJI);
+    if (hit && !/[\u2713\u2714\u2715\u2717]/.test(hit[0])) errs.push(`${path.relative(ROOT, f)}: emoji U+${hit[0].codePointAt(0).toString(16).toUpperCase()}`);
+  }
+
+  // (d) active offers carry disclosure + fresh review date
+  const rows = D._parseCSV(fs.readFileSync(path.join(ROOT, "assets/data/csv/offers.csv"), "utf8"));
+  rows.forEach(o => {
+    if (String(o.active).toLowerCase() !== "true") return;
+    if (!o.disclosure_text || !/^https:\/\//.test(o.url || "")) errs.push(`offers.csv ${o.offer_id}: active without disclosure text or https URL`);
+    if (!(Date.now() - new Date(o.last_reviewed).getTime() < 90 * 864e5)) errs.push(`offers.csv ${o.offer_id}: last_reviewed missing or older than 90 days`);
+  });
+
+  if (errs.length) { console.log(errs.join("\n")); console.log("\nCONSISTENCY: " + errs.length + " problem(s)"); process.exit(1); }
+  console.log("CONSISTENCY: ok");
+})();

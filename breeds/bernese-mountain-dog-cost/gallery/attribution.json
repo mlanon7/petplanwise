@@ -6,31 +6,36 @@
       "file": "01.jpg",
       "sourceFile": "bmd_1.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "bernese-mountain-dog"
+      "breed": "bernese-mountain-dog",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
       "sourceFile": "bmd_2.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "bernese-mountain-dog"
+      "breed": "bernese-mountain-dog",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
       "sourceFile": "bmd_3.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "bernese-mountain-dog"
+      "breed": "bernese-mountain-dog",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
       "sourceFile": "bmd_4.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "bernese-mountain-dog"
+      "breed": "bernese-mountain-dog",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
       "sourceFile": "bmd_5.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "bernese-mountain-dog"
+      "breed": "bernese-mountain-dog",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

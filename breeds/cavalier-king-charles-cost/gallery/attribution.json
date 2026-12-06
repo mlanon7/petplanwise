@@ -6,31 +6,36 @@
       "file": "01.jpg",
       "sourceFile": "ckc_1.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cavalier-king-charles"
+      "breed": "cavalier-king-charles",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
       "sourceFile": "ckc_2.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cavalier-king-charles"
+      "breed": "cavalier-king-charles",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
       "sourceFile": "ckc_3.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cavalier-king-charles"
+      "breed": "cavalier-king-charles",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
       "sourceFile": "ckc_4.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cavalier-king-charles"
+      "breed": "cavalier-king-charles",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
       "sourceFile": "ckc_5.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cavalier-king-charles"
+      "breed": "cavalier-king-charles",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

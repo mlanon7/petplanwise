@@ -10,7 +10,8 @@
       "artist": "Belen Capello",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-russian-gray-cat-8810701/",
-      "breed": "russian-blue"
+      "breed": "russian-blue",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Belen Capello",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-russian-gray-cat-lying-down-8810686/",
-      "breed": "russian-blue"
+      "breed": "russian-blue",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Toni Tan",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-russian-blue-cat-lying-down-5864514/",
-      "breed": "russian-blue"
+      "breed": "russian-blue",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Dios Ajandy",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/russian-blue-cat-near-green-leaves-13604939/",
-      "breed": "russian-blue"
+      "breed": "russian-blue",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.png",
@@ -46,7 +50,8 @@
       "artist": "Honye Sanges",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/elegant-gray-cat-resting-on-a-sofa-indoors-32890491/",
-      "breed": "russian-blue"
+      "breed": "russian-blue",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

@@ -10,7 +10,8 @@
       "artist": "Rob Waller",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-wet-dog-on-the-grass-8195262/",
-      "breed": "bernedoodle"
+      "breed": "bernedoodle",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Balanced Obedience",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/adorable-bernedoodle-puppies-on-a-blanket-33605646/",
-      "breed": "bernedoodle"
+      "breed": "bernedoodle",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Esteban Arango",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-black-and-white-dog-with-pet-tag-10226911/",
-      "breed": "bernedoodle"
+      "breed": "bernedoodle",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Rob Waller",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-dog-on-the-grass-8195257/",
-      "breed": "bernedoodle"
+      "breed": "bernedoodle",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "Poodles2Doodles",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/black-and-white-poodle-puppy-1458924/",
-      "breed": "bernedoodle"
+      "breed": "bernedoodle",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

@@ -9,31 +9,36 @@
       "description": "Adult red-furred Dachshund with droopy ears standing in lush green grass, long body visible",
       "artist": "Sherry",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
-      "source_url": "https://www.pexels.com/photo/cute-dachshund-dog-in-lush-green-grass-32287765/"
+      "source_url": "https://www.pexels.com/photo/cute-dachshund-dog-in-lush-green-grass-32287765/",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
       "sourceFile": "dachshund_2.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "dachshund"
+      "breed": "dachshund",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
       "sourceFile": "dachshund_3.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "dachshund"
+      "breed": "dachshund",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
       "sourceFile": "dachshund_4.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "dachshund"
+      "breed": "dachshund",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
       "sourceFile": "dachshund_5.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "dachshund"
+      "breed": "dachshund",
+      "thumb": "05-thumb.webp"
     }
   ],
   "species": "dog"

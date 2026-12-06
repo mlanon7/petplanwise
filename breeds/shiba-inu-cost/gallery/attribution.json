@@ -10,7 +10,8 @@
       "artist": "Ekaterina Lukyanenko",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/portrait-of-a-shiba-dog-15585112/",
-      "breed": "shiba-inu"
+      "breed": "shiba-inu",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Ferry Chenille",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/shiba-inu-dog-on-leash-in-fall-park-setting-37348538/",
-      "breed": "shiba-inu"
+      "breed": "shiba-inu",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Refargotohp",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/portrait-of-smiling-dog-16730750/",
-      "breed": "shiba-inu"
+      "breed": "shiba-inu",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Mikky K",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/photo-of-a-brown-and-white-shiba-inu-dog-11043684/",
-      "breed": "shiba-inu"
+      "breed": "shiba-inu",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "Matyas Varga",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-shot-of-a-shiba-inu-10670323/",
-      "breed": "shiba-inu"
+      "breed": "shiba-inu",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

@@ -6,31 +6,36 @@
       "file": "01.jpg",
       "sourceFile": "cc_1.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cane-corso"
+      "breed": "cane-corso",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
       "sourceFile": "cc_2.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cane-corso"
+      "breed": "cane-corso",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
       "sourceFile": "cc_3.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cane-corso"
+      "breed": "cane-corso",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
       "sourceFile": "cc_4.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cane-corso"
+      "breed": "cane-corso",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
       "sourceFile": "cc_5.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "cane-corso"
+      "breed": "cane-corso",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

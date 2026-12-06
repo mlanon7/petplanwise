@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206b" />
 
   <style id="home-page-styles">
   /* ============================================================
@@ -54,8 +54,14 @@
   .hp-field { margin-bottom: 18px; }
   .hp-field label.hp-label { display: block; font-size: 14px; font-weight: 600;
     color: var(--ink-2); margin: 0 0 8px; }
+  /* Phone: the answer sits above the inputs, linking down to the full result. */
+  .hp-strip { display: none; }
+  @media (max-width: 900px) {
+    .hp-strip { display: block; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink-2); font-size: 15px; text-decoration: none; }
+    .hp-strip strong { color: var(--primary-700); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  }
   .hp-form select { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-2);
-    border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 15px;
+    border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 16px;
     font-family: inherit; cursor: pointer; }
   .hp-form select:focus { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
 
@@ -262,9 +268,9 @@
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost to own a dog?","acceptedAnswer":{"@type":"Answer","text":"Most U.S. dog owners spend $1,200–$4,500 per year. Size, breed, age, and lifestyle drive most of the variation."}},{"@type":"Question","name":"How much does it cost to own a cat?","acceptedAnswer":{"@type":"Answer","text":"Cats typically cost $700–$2,000 per year."}},{"@type":"Question","name":"How accurate are these calculators?","acceptedAnswer":{"@type":"Answer","text":"They reflect current national survey averages and peer-reviewed price data, then add state, breed, age, and lifestyle adjustments. Each result shows a low / typical / high range so you see the spread rather than a falsely precise single number. For important decisions, get a written quote from your vet."}},{"@type":"Question","name":"Do you collect any personal data?","acceptedAnswer":{"@type":"Answer","text":"No. The calculators run entirely in your browser. We don't ask for an email, we don't track you across the web, and your inputs never leave your device."}},{"@type":"Question","name":"How often are the numbers updated?","acceptedAnswer":{"@type":"Answer","text":"We review every cost table at least quarterly against AVMA, NAPHIA, BLS CPI, and Banfield's State of Pet Health. Last full review: May 2026."}},{"@type":"Question","name":"Should I get pet insurance?","acceptedAnswer":{"@type":"Answer","text":"Insurance is most useful as protection against large unexpected accident or illness bills. If your pet has even one major event over its lifetime, insurance often pays back many times over. Healthy pets may come out ahead with self-savings — use the Insurance vs Savings calculator to model both for your specific case."}}]}</script>
 
-  <script src="/assets/data/csv-loader-20261206a.js" defer></script>
-  <script src="/assets/js/layout-20261206a.js" defer></script>
-  <script src="/assets/js/calculator-20261206a.js" defer></script>
+  <script src="/assets/data/csv-loader-20261206b.js" defer></script>
+  <script src="/assets/js/layout-20261206b.js" defer></script>
+  <script src="/assets/js/calculator-20261206b.js" defer></script>
 </head>
 
 <body class="hp-page">
@@ -275,6 +281,7 @@
     <div class="hp-container">
       <h1 class="hp-h1">How Much Does a Pet Really Cost?</h1>
       <p class="hp-lede">Low, typical and high cost ranges for owning a dog or cat, built from published veterinary price data and U.S. averages. Planning numbers, not a vet quote.</p>
+      <a class="hp-strip" href="#hp-result">Typical cost now: <strong id="hp-strip-amt">$177</strong>/month <span id="hp-strip-rng">(low $62, high $523)</span></a>
 
       <div class="hp-grid">
         <!-- LEFT: form -->
@@ -615,6 +622,8 @@
     var r = (state.insurance === "yes") ? rYes : rNo;
 
     $("hp-monthly").textContent = fmt(r.monthly.typical);
+    $("hp-strip-amt").textContent = fmt(r.monthly.typical);
+    $("hp-strip-rng").textContent = "(low " + fmt(r.monthly.low) + ", high " + fmt(r.monthly.high) + ")";
     $("hp-low").textContent      = fmt(r.monthly.low);
     $("hp-high").textContent     = fmt(r.monthly.high);
     $("hp-annual").textContent   = fmt(r.annual.typical);

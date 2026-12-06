@@ -682,10 +682,13 @@
       });
     }
 
-    var results = el("div", { class: "calc-results", "aria-live": "polite" });
+    // The column keeps the full-height background; the inner block is what sticks on desktop.
+    var resultsCol = el("div", { class: "calc-results" });
+    var results = el("div", { class: "calc-results-in", "aria-live": "polite" });
+    resultsCol.appendChild(results);
     host.innerHTML = "";
     host.appendChild(form);
-    host.appendChild(results);
+    host.appendChild(resultsCol);
     var bar = stickyBar(host, results);
 
     function changed() {

@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206a" />
-  <script src="/assets/data/csv-loader-20261206a.js" defer></script>
-  <script src="/assets/js/layout-20261206a.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206b" />
+  <script src="/assets/data/csv-loader-20261206b.js" defer></script>
+  <script src="/assets/js/layout-20261206b.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -569,17 +569,14 @@
         <p class="fmb-hint">We'll filter the results accordingly.</p>
         <div class="fmb-tiles" id="fmb-species-tiles">
           <button type="button" class="fmb-tile" data-species="dog">
-            <span class="fmb-tile-emoji">🐶</span>
             <span>Dog</span>
             <span class="fmb-tile-sub">50 breeds</span>
           </button>
           <button type="button" class="fmb-tile" data-species="cat">
-            <span class="fmb-tile-emoji">🐱</span>
             <span>Cat</span>
             <span class="fmb-tile-sub">21 breeds</span>
           </button>
           <button type="button" class="fmb-tile" data-species="either">
-            <span class="fmb-tile-emoji">🐾</span>
             <span>Either</span>
             <span class="fmb-tile-sub">Show me both</span>
           </button>
@@ -620,15 +617,12 @@
           <div class="fmb-slider-label"><span>Where will they live?</span></div>
           <div class="fmb-tiles" id="fmb-space-tiles" style="grid-template-columns: repeat(3, 1fr);">
             <button type="button" class="fmb-tile" data-space="small">
-              <span class="fmb-tile-emoji">🏢</span>
               <span>Apartment</span>
             </button>
             <button type="button" class="fmb-tile selected" data-space="medium">
-              <span class="fmb-tile-emoji">🏘️</span>
               <span>House, small yard</span>
             </button>
             <button type="button" class="fmb-tile" data-space="large">
-              <span class="fmb-tile-emoji">🏡</span>
               <span>Big yard / land</span>
             </button>
           </div>
@@ -695,15 +689,15 @@
         <h2 class="fmb-question">What matters most to you?</h2>
         <p class="fmb-hint">Pick up to 3. These are the traits we'll weight most heavily.</p>
         <div class="fmb-chips" id="fmb-priority-chips">
-          <button type="button" class="fmb-chip" data-priority="affectionate">💞 Affectionate</button>
-          <button type="button" class="fmb-chip" data-priority="independent">🧘 Independent</button>
-          <button type="button" class="fmb-chip" data-priority="trainable">🎓 Easy to train</button>
-          <button type="button" class="fmb-chip" data-priority="quiet">🤫 Quiet</button>
-          <button type="button" class="fmb-chip" data-priority="protective">🛡️ Protective</button>
-          <button type="button" class="fmb-chip" data-priority="low-shedding">✨ Low shedding</button>
-          <button type="button" class="fmb-chip" data-priority="low-grooming">⏱️ Low grooming</button>
-          <button type="button" class="fmb-chip" data-priority="playful">🎾 Playful</button>
-          <button type="button" class="fmb-chip" data-priority="kid-friendly">👨‍👩‍👧 Great with kids</button>
+          <button type="button" class="fmb-chip" data-priority="affectionate">Affectionate</button>
+          <button type="button" class="fmb-chip" data-priority="independent">Independent</button>
+          <button type="button" class="fmb-chip" data-priority="trainable">Easy to train</button>
+          <button type="button" class="fmb-chip" data-priority="quiet">Quiet</button>
+          <button type="button" class="fmb-chip" data-priority="protective">Protective</button>
+          <button type="button" class="fmb-chip" data-priority="low-shedding">Low shedding</button>
+          <button type="button" class="fmb-chip" data-priority="low-grooming">Low grooming</button>
+          <button type="button" class="fmb-chip" data-priority="playful">Playful</button>
+          <button type="button" class="fmb-chip" data-priority="kid-friendly">Great with kids</button>
         </div>
         <div class="fmb-chip-counter"><span id="fmb-chip-count">0</span> / 3 selected</div>
 
@@ -724,7 +718,7 @@
 
       <div class="fmb-results-actions">
         <button type="button" class="fmb-btn fmb-btn-ghost" id="fmb-restart">↻ Start over</button>
-        <button type="button" class="fmb-btn fmb-btn-primary" id="fmb-share">🔗 Share my results</button>
+        <button type="button" class="fmb-btn fmb-btn-primary" id="fmb-share">Share my results</button>
       </div>
 
       <div class="fmb-disclaimer">
@@ -782,7 +776,7 @@
   function heroImg(slug) {
     /* Cache-bust appended so swapped hero photos refresh on the CDN.
        Bump when bump-cache-bust.js bumps the site version. */
-    return breedPagePath(slug) + "hero.jpg?v=20261206a";
+    return breedPagePath(slug) + "hero.jpg?v=20261206b";
   }
 
   /* ===== Tiny CSV parser ===== */

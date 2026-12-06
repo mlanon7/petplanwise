@@ -6,31 +6,36 @@
       "file": "01.jpg",
       "sourceFile": "yt_1.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "yorkshire-terrier"
+      "breed": "yorkshire-terrier",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
       "sourceFile": "yt_2.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "yorkshire-terrier"
+      "breed": "yorkshire-terrier",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
       "sourceFile": "yt_3.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "yorkshire-terrier"
+      "breed": "yorkshire-terrier",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
       "sourceFile": "yt_4.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "yorkshire-terrier"
+      "breed": "yorkshire-terrier",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
       "sourceFile": "yt_5.jpg",
       "source": "Free Stock (Pexels/Unsplash/Pixabay/Rawpixel)",
-      "breed": "yorkshire-terrier"
+      "breed": "yorkshire-terrier",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

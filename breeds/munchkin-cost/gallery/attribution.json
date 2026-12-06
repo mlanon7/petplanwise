@@ -11,7 +11,8 @@
       "artist": "Tran Mau Tri Tam",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/shallow-focus-photography-of-cat-2286016/",
-      "breed": "munchkin"
+      "breed": "munchkin",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -20,7 +21,8 @@
       "artist": "Tran Mau Tri Tam",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/cute-munchkin-cat-on-the-sofa-4971355/",
-      "breed": "munchkin"
+      "breed": "munchkin",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -29,7 +31,8 @@
       "artist": "Tahir Osman",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-white-munchkin-cat-on-a-rug-in-a-living-room-15989368/",
-      "breed": "munchkin"
+      "breed": "munchkin",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -38,7 +41,8 @@
       "artist": "Tran Mau Tri Tam",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/gray-tabby-kitten-on-a-white-surface-2194416/",
-      "breed": "munchkin"
+      "breed": "munchkin",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -47,7 +51,8 @@
       "artist": "Tran Mau Tri Tam",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-cute-cat-on-the-table-5044088/",
-      "breed": "munchkin"
+      "breed": "munchkin",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

@@ -10,7 +10,8 @@
       "artist": "Alex Qian",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/brown-short-coat-dog-outdoor-2304910/",
-      "breed": "vizsla"
+      "breed": "vizsla",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Dale Heins",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/adorable-vizsla-dog-12568425/",
-      "breed": "vizsla"
+      "breed": "vizsla",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Willians Huerta",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-of-a-vizsla-dog-in-natural-light-36530587/",
-      "breed": "vizsla"
+      "breed": "vizsla",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Jozef Feher",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-dog-on-the-snow-1777473/",
-      "breed": "vizsla"
+      "breed": "vizsla",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "Nina Kvaltinova",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/two-dogs-enjoying-a-sunny-day-outdoors-36007541/",
-      "breed": "vizsla"
+      "breed": "vizsla",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

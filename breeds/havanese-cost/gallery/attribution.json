@@ -10,7 +10,8 @@
       "artist": "Alexa's Fotos",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-of-black-dog-17704145/",
-      "breed": "havanese"
+      "breed": "havanese",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "JacLou DL",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/adorable-fluffy-dog-relaxing-on-sandy-beach-31365340/",
-      "breed": "havanese"
+      "breed": "havanese",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Jesus Esteban",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-of-a-havanese-dog-with-tongue-out-35117929/",
-      "breed": "havanese"
+      "breed": "havanese",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Detlef Bukowski",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/adorable-havanese-puppy-running-on-grass-29633098/",
-      "breed": "havanese"
+      "breed": "havanese",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "Denniz Futalan",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/two-adorable-havanese-dog-puppies-17099645/",
-      "breed": "havanese"
+      "breed": "havanese",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

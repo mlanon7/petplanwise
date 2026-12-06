@@ -10,7 +10,8 @@
       "artist": "Lindsey Garrett",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/abyssinian-cat-sitting-on-ground-13986951/",
-      "breed": "abyssinian"
+      "breed": "abyssinian",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Pinamon",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-tabby-cat-in-tilt-shift-lens-10923694/",
-      "breed": "abyssinian"
+      "breed": "abyssinian",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "221095294",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/brown-cat-on-white-marble-surface-11926911/",
-      "breed": "abyssinian"
+      "breed": "abyssinian",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Vina Lina",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/brown-cat-sitting-beside-the-glass-window-12314459/",
-      "breed": "abyssinian"
+      "breed": "abyssinian",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "dqnguyen15",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/abyssinian-cat-outdoors-in-ha-noi-vietnam-36945968/",
-      "breed": "abyssinian"
+      "breed": "abyssinian",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

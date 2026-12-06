@@ -10,7 +10,8 @@
       "artist": "Katerina",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/saint-bernard-lying-on-a-grassy-field-6072009/",
-      "breed": "saint-bernard"
+      "breed": "saint-bernard",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -19,7 +20,8 @@
       "artist": "Silvi",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-of-bernhardiner-dog-10253852/",
-      "breed": "saint-bernard"
+      "breed": "saint-bernard",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -28,7 +30,8 @@
       "artist": "Ron Graham Becker",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-close-up-shot-of-a-saint-bernard-dog-12345219/",
-      "breed": "saint-bernard"
+      "breed": "saint-bernard",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -37,7 +40,8 @@
       "artist": "Kelly",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/st-bernard-dog-walking-on-the-grass-19201777/",
-      "breed": "saint-bernard"
+      "breed": "saint-bernard",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -46,7 +50,8 @@
       "artist": "Katerina",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/saint-bernard-dog-on-snow-covered-ground-6721024/",
-      "breed": "saint-bernard"
+      "breed": "saint-bernard",
+      "thumb": "05-thumb.webp"
     }
   ]
 }

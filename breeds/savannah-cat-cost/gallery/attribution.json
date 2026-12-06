@@ -11,7 +11,8 @@
       "artist": "Pinkinesss",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/relaxed-savannah-cat-lying-on-floor-indoors-31231397/",
-      "breed": "savannah-cat"
+      "breed": "savannah-cat",
+      "thumb": "01-thumb.webp"
     },
     {
       "file": "02.jpg",
@@ -20,7 +21,8 @@
       "artist": "kl47",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/close-up-of-a-serval-cat-in-natural-habitat-28926641/",
-      "breed": "savannah-cat"
+      "breed": "savannah-cat",
+      "thumb": "02-thumb.webp"
     },
     {
       "file": "03.jpg",
@@ -29,7 +31,8 @@
       "artist": "Molnar Tamas Photography",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-serval-sitting-on-the-ground-25956283/",
-      "breed": "savannah-cat"
+      "breed": "savannah-cat",
+      "thumb": "03-thumb.webp"
     },
     {
       "file": "04.jpg",
@@ -38,7 +41,8 @@
       "artist": "guvo59",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/serene-serval-resting-in-lush-greenery-31651302/",
-      "breed": "savannah-cat"
+      "breed": "savannah-cat",
+      "thumb": "04-thumb.webp"
     },
     {
       "file": "05.jpg",
@@ -47,7 +51,8 @@
       "artist": "Molnar Tamas Photography",
       "license": "Pexels License (free for commercial use, attribution appreciated)",
       "source_url": "https://www.pexels.com/photo/a-serval-in-a-zoo-25956267/",
-      "breed": "savannah-cat"
+      "breed": "savannah-cat",
+      "thumb": "05-thumb.webp"
     }
   ]
 }
