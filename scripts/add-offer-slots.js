@@ -33,7 +33,8 @@ for (const f of walk(ROOT, [])) {
   s = s.replace(/<div class="affiliate">([\s\S]*?<a class="btn" href="([^"]*)")/g, (m, body, href) => {
     const h3 = (body.match(/<h3>([^<]*)<\/h3>/) || [])[1] || "";
     let slot = null;
-    if (rel === "pet-insurance-vs-savings/index.html") slot = "insurance-result";
+    if (/lemonade-vs-embrace/.test(rel)) slot = null; // insurer-vs-insurer page never carries a paid link (Lemonade terms bar recommending an insurer)
+    else if (rel === "pet-insurance-vs-savings/index.html") slot = "insurance-result";
     else if (/supplies/i.test(h3)) slot = "retail";
     else if (/insurance|carecredit|lemonade/i.test(h3)) slot = "insurance"; // heading must be about insurance, or a partner link would sit under an unrelated heading
     counts[slot || "editorial"]++;

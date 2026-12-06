@@ -84,7 +84,17 @@ function walk(dir, out) {
     if (String(o.active).toLowerCase() !== "true") return;
     if (!o.disclosure || !/^https:\/\//.test(o.url || "")) errs.push(`offers.csv ${o.offer_id}: active without disclosure text or https URL`);
     if (!(Date.now() - new Date(o.last_reviewed).getTime() < 90 * 864e5)) errs.push(`offers.csv ${o.offer_id}: last_reviewed missing or older than 90 days`);
+    if (!o.partner) errs.push(`offers.csv ${o.offer_id}: active without a partner name`);
+    // Insurance: an unlicensed publisher takes only fees that do not depend on a sale, unless counsel cleared it.
+    if (/^insurance/.test(o.slot) && !/^(click|lead)$/.test(o.payout_event) && o.counsel_cleared !== "true") errs.push(`offers.csv ${o.offer_id}: insurance offer paid on "${o.payout_event}" needs counsel_cleared=true`);
+    if (/amazon/i.test(o.partner + o.url) && !/As an Amazon Associate I earn from qualifying purchases/.test(o.disclosure)) errs.push(`offers.csv ${o.offer_id}: Amazon offer missing the required Associates statement`);
   });
+  // Pages say "no current affiliate partnerships" only while nothing is live.
+  if (rows.some(o => String(o.active).toLowerCase() === "true")) {
+    const stale = [];
+    (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (/^(node_modules|\.git|\.claude|docs|audit|scripts|tests|_research)$/.test(e.name)) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith(".html") && /no current affiliate partnerships|no active affiliate partnerships|are live today|carries a paid link today/i.test(fs.readFileSync(p, "utf8"))) stale.push(path.relative(ROOT, p)); } })(ROOT);
+    if (stale.length) errs.push(`active offer, but ${stale.length} page(s) still say there are no partnerships: ${stale.slice(0, 3).join(", ")}`);
+  }
 
   if (errs.length) { console.log(errs.join("\n")); console.log("\nCONSISTENCY: " + errs.length + " problem(s)"); process.exit(1); }
   console.log("CONSISTENCY: ok");

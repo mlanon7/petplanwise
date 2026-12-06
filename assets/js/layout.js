@@ -148,10 +148,14 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     document.head.appendChild(s);
   })();
 
-  /* Analytics events. GA4 only exists after cookie consent; without it this
-     is a no-op. No personal data, nothing in URLs. */
+  /* Analytics events. GA4 only exists after cookie consent, and consent can
+     be withdrawn later in the same page, so check the stored choice on every
+     event. No personal data, nothing in URLs. */
   function ppwTrack(name, params) {
-    try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {}
+    try {
+      if (localStorage.getItem("ppw_consent") !== "granted") return;
+      if (window.gtag) window.gtag("event", name, params || {});
+    } catch (e) {}
   }
   window.ppwTrack = ppwTrack;
   function pageType() {
@@ -625,17 +629,20 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         var gate = slot !== "insurance-result" || document.body.getAttribute("data-ins-verdict") === "insurance";
         var o = null;
         for (var i = 0; i < offers.length && gate; i++) {
-          if (offers[i].slot === slot && offers[i].active === "true" && offers[i].url) { o = offers[i]; break; }
+          // an offer not reviewed in 90 days switches itself off
+          if (offers[i].slot === slot && offers[i].active === "true" && /^https:\/\//.test(offers[i].url || "") && offers[i].disclosure && Date.now() - new Date(offers[i].last_reviewed).getTime() < 90 * 864e5) { o = offers[i]; break; }
         }
         var tag = block.querySelector(".affiliate-tag");
-        var old = block.querySelector(".affiliate-microcopy");
-        if (old) old.remove();
+        var note = block.previousElementSibling;
+        if (!(note && note.classList.contains("affiliate-disclosure-above"))) note = null;
+        if (note && !note.dataset.editorialHtml) note.dataset.editorialHtml = note.innerHTML;
         if (slot === "insurance-result") block.hidden = !gate;
         if (!o) {
           cta.setAttribute("href", block.dataset.editorialHref);
           cta.textContent = block.dataset.editorialLabel;
           cta.removeAttribute("rel"); cta.removeAttribute("target"); cta.removeAttribute("data-offer-id");
           if (tag) tag.textContent = "Editorial";
+          if (note) note.innerHTML = note.dataset.editorialHtml;
           return;
         }
         cta.setAttribute("href", o.url);
@@ -643,15 +650,14 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         cta.setAttribute("target", "_blank");
         cta.setAttribute("data-offer-id", o.offer_id);
         if (o.cta_label) cta.textContent = o.cta_label;
-        if (tag) tag.textContent = "Sponsored";
-        var micro = document.createElement("span");
-        micro.className = "affiliate-microcopy";
-        micro.textContent = o.disclosure + " ";
-        var lnk = document.createElement("a");
-        lnk.href = "/affiliate-disclosure/";
-        lnk.textContent = "How we handle partners.";
-        micro.appendChild(lnk);
-        cta.parentNode.appendChild(micro);
+        if (tag) tag.textContent = "Paid link";
+        if (note) {
+          // the note above the button becomes the disclosure, so it is next to the link
+          note.textContent = "";
+          var b = document.createElement("strong"); b.textContent = "Paid link: ";
+          var lnk = document.createElement("a"); lnk.href = "/affiliate-disclosure/"; lnk.textContent = "How we handle partners";
+          note.appendChild(b); note.appendChild(document.createTextNode(o.disclosure + " ")); note.appendChild(lnk); note.appendChild(document.createTextNode("."));
+        }
       });
     }
     if (affBlocks.length) {
@@ -772,16 +778,23 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     function setConsent(v) {
       try { localStorage.setItem("ppw_consent", v); } catch (e) {}
     }
-    window.PPW_resetConsent = function () {
-      try { localStorage.removeItem("ppw_consent"); } catch (e) {}
+    function stopGA4() {
+      var id = window.YPB_GA4_ID || "";
+      if (id) window["ga-disable-" + id] = true; // Google's documented opt-out switch
       try {
         document.cookie.split(";").forEach(function (c) {
           var name = c.split("=")[0].trim();
           if (/^_ga|^_gid|^_gat/.test(name)) {
             document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+            document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=." + location.hostname.replace(/^www\./, "");
           }
         });
       } catch (e) {}
+    }
+    window.PPW_optOut = function () { setConsent("denied"); stopGA4(); var b = document.getElementById("ppw-cookie-banner"); if (b) b.parentNode.removeChild(b); };
+    window.PPW_resetConsent = function () {
+      try { localStorage.removeItem("ppw_consent"); } catch (e) {}
+      stopGA4();
       location.reload();
     };
 
@@ -836,7 +849,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
           var choice = t.getAttribute("data-ppw-consent");
           setConsent(choice);
           bar.parentNode.removeChild(bar);
-          if (choice === "granted") loadGA4();
+          if (choice === "granted") { window["ga-disable-" + (window.YPB_GA4_ID || "")] = false; loadGA4(); }
+          else stopGA4();
         }
       });
     }
@@ -845,6 +859,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
        configured — otherwise there's nothing to consent to. */
     if (window.YPB_GA4_ID && /^G-/.test(window.YPB_GA4_ID)) {
       var c = getConsent();
+      // Global Privacy Control: treat as a decline unless the visitor chose otherwise here
+      if (!c && navigator.globalPrivacyControl) { c = "denied"; setConsent(c); }
       if (c === "granted") loadGA4();
       else if (c !== "denied") renderBanner();
     }

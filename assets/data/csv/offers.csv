@@ -1,4 +1,4 @@
-offer_id,slot,partner,url,cta_label,disclosure,active,source_url,last_reviewed
-insurance-primary,insurance,,,,"Sponsored link. PetPlanWise may earn a commission if you buy a policy; it does not change our cost estimates.",false,,2026-12
-insurance-result,insurance-result,,,,"Sponsored link. PetPlanWise may earn a commission if you buy a policy; it does not change this result.",false,,2026-12
-retail-supplies,retail,,,,"Sponsored link. PetPlanWise may earn a commission on purchases at no extra cost to you.",false,,2026-12
+offer_id,slot,partner,url,cta_label,disclosure,payout_event,counsel_cleared,active,source_url,last_reviewed
+insurance-primary,insurance,,,,"PetPlanWise receives a fixed referral fee from this insurer when you follow this link or request a quote. The fee does not depend on whether you buy, and it does not change our estimates.",lead,false,false,,2026-12-06
+insurance-result,insurance-result,,,,"PetPlanWise receives a fixed referral fee from this insurer when you follow this link or request a quote. The fee does not depend on whether you buy, and it does not change this result.",lead,false,false,,2026-12-06
+retail-supplies,retail,,,,"PetPlanWise earns a commission on purchases made through this link, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.",sale,false,false,,2026-12-06
