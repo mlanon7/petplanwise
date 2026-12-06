@@ -322,21 +322,48 @@
   /* Range visualization — Low ── Typical ── High as a gradient bar with a
      marker at the typical value. Makes the planning RANGE (the whole point of
      the site) visual instead of a line of grey text. Themed via CSS vars. */
-  function rangeBarEl(lo, typ, hi) {
+  var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* Feedback that the tool responded: the headline counts from the previous
+     value to the new one. Only on change, never on first paint. `host` is the
+     results panel, which survives re-renders and remembers the last value. */
+  function tweenAmount(host, node, target) {
+    var prev = host.__amt; host.__amt = target;
+    if (REDUCED || prev == null || prev === target || !window.requestAnimationFrame) return;
+    var t0 = null;
+    node.textContent = fmt(prev);
+    requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 280), e = 1 - Math.pow(1 - p, 3);
+      if (!node.isConnected) return;
+      node.textContent = fmt(prev + (target - prev) * e);
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+
+  /* `note` says in plain words what the two ends of the range assume.
+     `host` (optional) lets the marker glide from its previous position. */
+  function rangeBarEl(lo, typ, hi, note, host) {
     var span = hi - lo;
     var pct = span > 0 ? ((typ - lo) / span) * 100 : 50;
     pct = Math.max(5, Math.min(95, pct));
     var wrap = el("div", { class: "range-viz" });
     var track = el("div", { class: "range-viz-track" });
-    track.appendChild(el("div", { class: "range-viz-fill", style: "width:" + pct.toFixed(1) + "%" }));
     var mk = el("div", { class: "range-viz-marker", style: "left:" + pct.toFixed(1) + "%" });
-    mk.appendChild(el("span", { class: "range-viz-flag" }, fmt(typ)));
+    mk.appendChild(el("span", { class: "range-viz-flag" }, "Typical"));
     track.appendChild(mk);
     wrap.appendChild(track);
     wrap.appendChild(el("div", { class: "range-viz-ends" }, [
       el("span", { class: "lo" }, "Low " + fmt(lo)),
       el("span", { class: "hi" }, "High " + fmt(hi))
     ]));
+    if (note) wrap.appendChild(el("p", { class: "range-viz-note" }, note));
+    if (host) {
+      var prev = host.__pct; host.__pct = pct;
+      if (!REDUCED && prev != null && prev !== pct && mk.animate) {
+        mk.animate([{ left: prev.toFixed(1) + "%" }, { left: pct.toFixed(1) + "%" }], { duration: 280, easing: "cubic-bezier(.23,1,.32,1)" });
+      }
+    }
     return wrap;
   }
 
@@ -419,21 +446,25 @@
 
   function renderPetResults(host, species, opts, r) {
     var tabState = host.__tab || "first";
+    var RANGE_NOTE = "Low adds up the low end of every cost line: basic food and routine care only. High adds up the high end of every line, including premium choices and a costly vet year. Most owners land near typical.";
     var headlineMap = {
-      first:    { val: r.firstYear },
-      annual:   { val: r.annual },
-      monthly:  { val: r.monthly },
-      lifetime: { val: r.lifetime },
-      emergency:{ val: r.emergencyFund }
+      first:    { val: r.firstYear, label: "First year, typical", note: RANGE_NOTE },
+      annual:   { val: r.annual, label: "Per year, typical", note: RANGE_NOTE },
+      monthly:  { val: r.monthly, label: "Per month, typical", note: RANGE_NOTE },
+      lifetime: { val: r.lifetime, label: "Lifetime (" + r.years + " years), typical", note: "Low is a healthy pet on basic care for its whole life. High is premium care with expensive vet years throughout. Most owners land near typical." },
+      emergency:{ val: r.emergencyFund, label: "Suggested emergency fund", note: "Low covers one typical emergency visit. High covers a major surgery or hospital stay." }
     };
     var head = headlineMap[tabState] || headlineMap.first;
 
     host.innerHTML = "";
     host.appendChild(el("h2", null, "Your estimate"));
+    var amountEl = el("span", { class: "amount" }, fmt(head.val.typical));
     host.appendChild(el("div", { class: "result-headline" }, [
-      el("span", { class: "amount" }, fmt(head.val.typical))
+      amountEl,
+      el("span", { class: "range" }, head.label)
     ]));
-    host.appendChild(rangeBarEl(head.val.low, head.val.typical, head.val.high));
+    tweenAmount(host, amountEl, head.val.typical);
+    host.appendChild(rangeBarEl(head.val.low, head.val.typical, head.val.high, head.note, host));
 
     var tabs = el("div", { class: "result-tabs", role: "tablist" });
     [["first","First year"],["annual","Annual"],["monthly","Monthly"],["lifetime","Lifetime"],["emergency","Emergency fund"]].forEach(function (t) {
@@ -500,7 +531,7 @@
     host.appendChild(wrap);
 
     host.appendChild(el("p", { class: "note mt-2" },
-      "Sources: AVMA · NAPHIA 2024 · BLS CPI · AAHA. See full source list at /sources/."));
+      "Sources: AVMA · NAPHIA 2026 · BLS CPI · AAHA. See full source list at /sources/."));
 
     var breed = pickBreed(opts.breed);
     if (breed) {
@@ -721,11 +752,14 @@
         bar.update(null);
         return;
       }
+      var amountEl = el("span", { class: "amount" }, fmt(total.typical));
       results.appendChild(el("div", { class: "result-headline" }, [
-        el("span", { class: "amount" }, fmt(total.typical)),
+        amountEl,
         el("span", { class: "range" }, "typical, " + where)
       ]));
-      results.appendChild(rangeBarEl(total.low, total.typical, total.high));
+      tweenAmount(results, amountEl, total.typical);
+      results.appendChild(rangeBarEl(total.low, total.typical, total.high,
+        "Low and high are the published price range for each item. Where you land depends on the clinic, your pet's size and whether there are complications.", results));
       var wrap = el("div", { class: "breakdown" });
       var tbl = el("table");
       tbl.appendChild(el("thead", null, el("tr", null, [
@@ -784,8 +818,9 @@
       ["Ask for an itemized estimate", " and which items can wait, be staged, or be done as outpatient care."],
       ["Ask about a payment plan.", " Many clinics offer one, especially for established clients."],
       ["Compare financing before you sign.", null, "/guides/pet-insurance-vs-carecredit/", "Pet financing vs. insurance"],
-      ["Look for lower-cost care:", " nonprofit clinics, shelters and veterinary schools.", "/guides/affordable-vet-near-me/", "Affordable vet options"]
-    ].forEach(function (it) {
+      ["Look for lower-cost care:", " nonprofit clinics, shelters and veterinary schools.", "/guides/affordable-vet-near-me/", "Affordable vet options"],
+      ["Apply for help.", " Several charities help pay vet bills.", "/guides/cant-afford-vet-bill/", "Ways to pay a vet bill"]
+    ].filter(function (it) { return it[2] !== location.pathname; }).forEach(function (it) {
       var li = el("li", null, [el("strong", null, it[0])]);
       if (it[1]) li.appendChild(document.createTextNode(it[1]));
       if (it[2]) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("a", { href: it[2] }, it[3])); }

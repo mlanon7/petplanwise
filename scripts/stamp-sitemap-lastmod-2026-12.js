@@ -13,8 +13,8 @@ const path = require('path');
 const { execSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const DRY = process.argv.includes('--dry');
-const DATE = '2026-12-02';
-const CHILDREN = ['sitemap-guides.xml', 'sitemap-breeds.xml', 'sitemap-calculators.xml', 'sitemap-core.xml'];
+const DATE = process.env.STAMP_DATE || '2026-12-02';
+const CHILDREN = ['sitemap-guides.xml', 'sitemap-breeds.xml', 'sitemap-calculators.xml', 'sitemap-core.xml', 'sitemap-states.xml'];
 
 const status = execSync('git status --porcelain --untracked-files=all', { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
 const urls = new Set();

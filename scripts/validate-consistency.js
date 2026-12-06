@@ -58,6 +58,10 @@ function walk(dir, out) {
     if (life) check("lifetime FAQ", life.replace(/\$[\d,]+ purchase price/, ""), r.lifetime.typical);
     const lc = html.match(/Lifetime cost: ((?:about )?\$[\d,]+(?:[–-]\$[\d,]+)?)/);
     if (lc) check("lifetime summary", lc[1], r.lifetime.typical);
+    // Quick-answer box: "about <strong>$X/year</strong> to own and <strong>$Y</strong> over a N-year ..."
+    const qa = html.match(/<strong>(\$[\d,]+)\/year<\/strong> to own,? and <strong>(?:about )?(\$[\d,]+(?:[–-]\$[\d,]+)?)<\/strong> over/i);
+    if (qa) { check("quick-answer yearly", qa[1], r.annual.typical); check("quick-answer lifetime", qa[2], r.lifetime.typical); }
+    if (/[a-z,] <strong>About \$/.test(html)) errs.push(`${rel}: "About" capitalized mid-sentence`);
   }
 
   // (b) guide presets resolve

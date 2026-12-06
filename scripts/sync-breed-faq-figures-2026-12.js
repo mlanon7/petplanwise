@@ -61,6 +61,13 @@ const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       log.push("lifetime " + lc[1] + " -> " + neu + " x" + html.match(re).length);
       html = html.replace(re, () => neu);
     }
+    // Quick-answer box: "<strong>$X/year</strong> to own and <strong>$Y</strong> over"
+    const qa = html.match(/<strong>(\$[\d,]+)\/year<\/strong>( to own,? and <strong>)(?:about |About )?(\$[\d,]+(?:[–-]\$[\d,]+)?)(<\/strong> over)/);
+    if (qa) {
+      const y = usd(Math.round(r.annual.typical / 50) * 50), l = "about " + usd(Math.round(r.lifetime.typical / 100) * 100);
+      const fixed = "<strong>" + y + "/year</strong>" + qa[2] + l + qa[4];
+      if (fixed !== qa[0]) { log.push("quick answer -> " + y + "/year, " + l); html = html.replace(qa[0], () => fixed); }
+    }
     if (html !== before) { touched++; console.log(d + ": " + log.join("; ")); if (!DRY) fs.writeFileSync(f, html); }
   }
   console.log((DRY ? "dry run: " : "written: ") + touched + " pages");

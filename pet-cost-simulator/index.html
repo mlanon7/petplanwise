@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-ppw-inter>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261206b" />
-<script src="/assets/js/layout-20261206b.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206c" />
+<script src="/assets/js/layout-20261206c.js" defer></script>
 <style>
   .sim-hero { padding: 22px 0 6px; }
   .sim-hero h1 { margin: 4px 0 6px; }
@@ -106,7 +106,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://petplanwise.com/"},{"@type":"ListItem","position":2,"name":"Pet cost simulator","item":"https://petplanwise.com/pet-cost-simulator/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PetPlanWise Pet Cost Simulator","url":"https://petplanwise.com/pet-cost-simulator/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A Monte Carlo simulator that runs 10,000 possible lifetimes of a dog or cat to show the full distribution of likely lifetime costs, including the catastrophic tail, built from published incidence and cost data.","publisher":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a dog cost over its lifetime?","acceptedAnswer":{"@type":"Answer","text":"Most dogs cost roughly $22,000–$60,000 over a full lifetime (Synchrony Lifetime of Care, 2025), but the figure is highly variable. Routine care is predictable; the spread comes from rare, expensive health events. This simulator shows the whole range for your breed rather than a single average."}},{"@type":"Question","name":"Is pet insurance worth it?","acceptedAnswer":{"@type":"Answer","text":"Insurance rarely lowers your average lifetime cost — premiums (about $749/year for dogs, $386/year for cats per NAPHIA 2025) roughly offset reimbursements over a typical timeline. What it buys is a smaller worst case: it caps the catastrophic tail, trading a variable risk for a fixed cost. Whether that trade is worth it depends on your tolerance for a rare five-figure bill."}},{"@type":"Question","name":"How are these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"Each simulated lifetime sums predictable recurring costs (food, routine vet, preventives) across the pet's lifespan, then rolls a set of major health events using published incidence rates weighted by breed (from AVMA, OFA, the Glickman GDV studies, Morris Animal Foundation, Cornell, and others) and assigns each event a cost from published US ranges. Running 10,000 lifetimes produces the distribution. Figures are planning approximations, not predictions."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a dog cost over its lifetime?","acceptedAnswer":{"@type":"Answer","text":"Most dogs cost roughly $22,000–$60,000 over a full lifetime (Synchrony Lifetime of Care, 2025), but the figure is highly variable. Routine care is predictable; the spread comes from rare, expensive health events. This simulator shows the whole range for your breed rather than a single average."}},{"@type":"Question","name":"Is pet insurance worth it?","acceptedAnswer":{"@type":"Answer","text":"Insurance rarely lowers your average lifetime cost — premiums (about $836/year for dogs, $435/year for cats per NAPHIA 2026) roughly offset reimbursements over a typical timeline. What it buys is a smaller worst case: it caps the catastrophic tail, trading a variable risk for a fixed cost. Whether that trade is worth it depends on your tolerance for a rare five-figure bill."}},{"@type":"Question","name":"How are these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"Each simulated lifetime sums predictable recurring costs (food, routine vet, preventives) across the pet's lifespan, then rolls a set of major health events using published incidence rates weighted by breed (from AVMA, OFA, the Glickman GDV studies, Morris Animal Foundation, Cornell, and others) and assigns each event a cost from published US ranges. Running 10,000 lifetimes produces the distribution. Figures are planning approximations, not predictions."}}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -241,7 +241,7 @@
     ['Cat chronic-illness weighting — heart disease (HCM) in ~1 in 7 cats', 'Payne 2015, “CatScan” (J Vet Cardiol)', 'https://pubmed.ncbi.nlm.nih.gov/26776583/'],
     ['ACL (TPLO) surgery cost (~$2,800–$6,400)', 'CareCredit / Synchrony ASQ360°, 2025', 'https://www.carecredit.com/well-u/pet-care/dog-acl-surgery-cost/'],
     ['Cancer, GDV, blockage, dental, ER cost ranges', 'PetMD · Embrace · MetLife · Great Pet Care · Cornell · VetReceipt', 'https://www.petmd.com/'],
-    ['Insurance premiums (dog $749/yr, cat $386/yr) & claims', 'NAPHIA State of the Industry, 2025', 'https://naphia.org/news/naphia-news/soi-report-2025/']
+    ['Insurance premiums (dog $836/yr, cat $435/yr) & claims', 'NAPHIA State of the Industry, 2026', 'https://naphia.org/industry-data/']
   ];
 
   function rnd() { return Math.random(); }
@@ -262,7 +262,7 @@
       if (rnd() < p) { var c = tri(ev.a, ev.c, ev.b); evCost += c; nEv++; fired[ev.id] = 1; if (c > maxC) { maxC = c; maxEv = ev.label; } }
     }
     if (ins) {
-      total += (b.species === 'cat' ? 386 : 749) * years;     // NAPHIA 2025 avg A&I premium
+      total += (b.species === 'cat' ? 435 : 836) * years;     // NAPHIA 2026 avg A&I premium
       evCost = Math.min(evCost, evCost * 0.2 + 250 * nEv);     // ~80% reimbursed after $250/event
     }
     return { t: total + evCost, m: maxEv };

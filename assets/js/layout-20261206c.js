@@ -120,7 +120,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     '      </div>\n' +
     '      <div class="footer-bottom">\n' +
     '        <span>© <span id="yr"></span> PetPlanWise.com. Educational estimates only — not veterinary or financial advice.</span>\n' +
-    '        <span>Price sources last reviewed: <strong>May 2026</strong> · <a href="/sources/">Sources</a></span>\n' +
+    '        <span>Price sources last reviewed: <strong>December 2026</strong> · <a href="/sources/">Sources</a></span>\n' +
     '      </div>\n' +
     '    </div>\n' +
     '  </footer>';
@@ -369,7 +369,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       if (h1 && !document.querySelector(".last-updated-stamp") && !document.querySelector(".last-updated-static")) {
         var stamp = document.createElement("p");
         stamp.className = "last-updated-stamp";
-        stamp.innerHTML = 'Last updated: <strong>May 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a>';
+        stamp.innerHTML = 'Last updated: <strong>December 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a>';
         h1.parentNode.insertBefore(stamp, h1.nextSibling);
       }
     }

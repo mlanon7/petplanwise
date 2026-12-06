@@ -601,7 +601,7 @@ section { padding: 48px 0; }
 .chip {
   padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface); color: var(--ink-2); font-size: 14px; cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 @media (hover: hover) { .chip:hover { border-color: var(--primary); color: var(--primary-700); } }
 .chip:active { transform: scale(.97); transition-duration: var(--dur-press); }
@@ -838,7 +838,7 @@ section { padding: 48px 0; }
 .related-card {
   display: block; text-decoration: none; color: var(--ink);
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 12px 14px; transition: all var(--transition);
+  border-radius: 10px; padding: 12px 14px; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 .related-card:hover { border-color: var(--primary); transform: translateY(-1px); color: var(--ink); }
 .related-card strong { display: block; font-size: 14px; }
@@ -1666,7 +1666,7 @@ section { padding: 48px 0; }
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 .chip.is-active {
   background: var(--accent);
@@ -2596,3 +2596,47 @@ main .container.prose h2,
   .result-tab, .btn-sm, .btn-text, .faq summary, details > summary { min-height: 44px; }
   .btn-text { padding: 10px 2px; }
 }
+
+/* =========================================================
+   MOTION AND RESULT POLISH (2026-12)
+   ========================================================= */
+.range-viz-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 460px; }
+.range-viz-flag { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.result-headline .amount { font-variant-numeric: tabular-nums; }
+
+/* Linked cards: one calm hover (lift, border, arrow) instead of six effects. */
+.card-link::before { display: none; }
+@media (hover: hover) {
+  .card-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: var(--surface); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Desktop menus ease in from their trigger; they close instantly. */
+  @media (min-width: 821px) {
+    .nav-has-dropdown.open .nav-dropdown,
+    .nav-has-dropdown:hover .nav-dropdown { animation: ppw-pop var(--dur-fast) var(--ease-out); transform-origin: top left; }
+  }
+  /* New breakdown rows and the vet-bill estimate settle in rather than snapping. */
+  .calc-results-in .breakdown tbody tr { animation: ppw-rise var(--dur-base) var(--ease-out); }
+  .vb-empty { animation: ppw-fade var(--dur-base) var(--ease-out); }
+  /* FAQ answers open with a short fade and slide. */
+  details[open] > summary ~ * { animation: ppw-rise var(--dur-base) var(--ease-out); }
+  .vb-group[open] > .vb-row { animation: none; }
+}
+@keyframes ppw-pop { from { opacity: 0; transform: scale(.97) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes ppw-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ppw-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Dark mode for the inline-styled blocks that generators baked into pages
+   (related-guide pills, related-breed cards, callout boxes). One rule set
+   here instead of rewriting ~300 pages. */
+[data-theme="dark"] [style*="background:#FBF7EC"],
+[data-theme="dark"] [style*="background:#FBF6E8"] { background: var(--surface-2) !important; border-color: var(--border) !important; }
+[data-theme="dark"] [style*="background:#fff;"],
+[data-theme="dark"] [style*="background:#FFFFFF"] { background: var(--surface) !important; border-color: var(--border) !important; }
+[data-theme="dark"] [style*="border:1px solid #E8DFC7"] { border-color: var(--border) !important; }
+[data-theme="dark"] [style*="color:#115E59"] { color: var(--primary-700) !important; }
+[data-theme="dark"] [style*="color:#374151"],
+[data-theme="dark"] [style*="color:#1F2937"] { color: var(--ink-2) !important; }
+[data-theme="dark"] [style*="color:#6B7280"] { color: var(--muted) !important; }
+[data-theme="dark"] [style*="color:#0F766E"] { color: var(--primary-700) !important; }
