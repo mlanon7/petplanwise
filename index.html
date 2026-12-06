@@ -154,14 +154,8 @@
   /* Trust strip */
   .hp-trust { margin-top: 32px; background: var(--surface-2); border: 1px solid var(--border);
     border-radius: 16px; padding: 20px 24px; }
-  .hp-trust-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  .hp-trust-item { display: flex; gap: 12px; align-items: flex-start; }
-  .hp-trust-ico { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
-    background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center;
-    color: var(--primary-700); font-size: 0; line-height: 0; }
-  .hp-trust-ico svg { width: 18px; height: 18px; display: block; }
-  .hp-trust-item h4 { font-size: 0.95rem; font-weight: 700; margin: 0 0 2px; color: var(--ink); }
-  .hp-trust-item p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+  .hp-trust-text { margin: 0; max-width: 72ch; font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .hp-trust-text strong { font-weight: 650; }
   .hp-trust-links { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
     font-size: 13px; }
   .hp-trust-links a { color: var(--primary-700); text-decoration: none; font-weight: 500; margin-right: 14px; }
@@ -226,13 +220,13 @@
   [data-theme="dark"] .hp-h1, [data-theme="dark"] .hp-cats h2,
   [data-theme="dark"] .hp-form h2, [data-theme="dark"] .hp-why-body h2,
   [data-theme="dark"] .hp-cards .hp-card .v, [data-theme="dark"] .hp-drivers h3,
-  [data-theme="dark"] .hp-drivers li .val, [data-theme="dark"] .hp-trust-item h4,
+  [data-theme="dark"] .hp-drivers li .val, [data-theme="dark"] .hp-trust-text,
   [data-theme="dark"] .hp-ins-lbl, [data-theme="dark"] .hp-faq summary { color: var(--ink); }
   [data-theme="dark"] .hp-lede, [data-theme="dark"] .hp-cat .desc,
   [data-theme="dark"] .hp-why-body p, [data-theme="dark"] .hp-est-label,
   [data-theme="dark"] .hp-est-per, [data-theme="dark"] .hp-est-range,
   [data-theme="dark"] .hp-cards .hp-card .k, [data-theme="dark"] .hp-discl,
-  [data-theme="dark"] .hp-trust-item p { color: var(--muted); }
+  [data-theme="dark"] .hp-cat .desc { color: var(--muted); }
   [data-theme="dark"] .hp-field label.hp-label, [data-theme="dark"] .hp-drivers li .name,
   [data-theme="dark"] .hp-faq p { color: var(--ink-2); }
   [data-theme="dark"] .hp-form, [data-theme="dark"] .hp-est,
@@ -252,7 +246,6 @@
   [data-theme="dark"] .hp-est-range span:last-child strong { color: var(--warm); }
   [data-theme="dark"] .hp-drivers li { border-bottom-color: var(--border); }
   [data-theme="dark"] .hp-discl .ico { background: var(--surface-3); color: var(--muted); }
-  [data-theme="dark"] .hp-trust-ico { background: var(--surface-3); color: var(--primary-700); }
   [data-theme="dark"] .hp-trust-links { border-top-color: var(--border); }
   /* bare inline-teal links (popular guides, trust links, why-plan) → light teal */
   [data-theme="dark"] .hp-container a:not(.hp-cat):not(.hp-featured) { color: var(--primary-700); }
@@ -405,35 +398,7 @@
 
       <!-- Trust strip -->
       <div class="hp-trust">
-        <div class="hp-trust-row">
-          <div class="hp-trust-item">
-            <span class="hp-trust-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </span>
-            <div>
-              <h4>Source-Aligned</h4>
-              <p>Cost estimates align with AAHA, AVDC, and AVMA guidance.</p>
-            </div>
-          </div>
-          <div class="hp-trust-item">
-            <span class="hp-trust-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </span>
-            <div>
-              <h4>Data-Backed</h4>
-              <p>Based on real veterinary clinic pricing and surveys.</p>
-            </div>
-          </div>
-          <div class="hp-trust-item">
-            <span class="hp-trust-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <div>
-              <h4>No Email Required</h4>
-              <p>Free planning tools. No popups, no email gates, no tracking across the web.</p>
-            </div>
-          </div>
-        </div>
+        <p class="hp-trust-text"><strong>Where the numbers come from.</strong> Ranges follow AAHA, AVMA and AVDC guidance, NAPHIA insurance data and published veterinary price surveys, and each one is listed on the sources page. The calculators are free, with no sign-up and no email gate. They are planning estimates, not a vet quote.</p>
         <div class="hp-trust-links">
           <a href="/about/">Methodology</a>
           <a href="/sources/">Data Sources</a>
