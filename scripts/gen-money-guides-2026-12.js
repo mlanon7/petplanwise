@@ -9,7 +9,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const V = "20261206c"; // asset version; bump-cache-bust.js rewrites it later
+const V = "20261206d"; // asset version; bump-cache-bust.js rewrites it later
 const DATE = "2026-12-06";
 
 // ---- premiums from the CSV (single source of truth) ----
@@ -27,7 +27,6 @@ const catLife = Math.round((P["cat-kitten"].ty * 12 + cA.ty * 12 * 9 + P["cat-se
 console.assert(breakEven(dA.ty) > 1000 && dogLife > 8000, "sanity");
 
 const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
-const pillStyle = "display:inline-block;padding:8px 14px;border:1px solid #E8DFC7;border-radius:999px;background:#FBF7EC;color:#115E59;font-size:13.5px;font-weight:600;text-decoration:none;";
 
 function page(g) {
   const url = "https://petplanwise.com/guides/" + g.slug + "/";
@@ -78,7 +77,6 @@ ${ld({ "@context": "https://schema.org", "@type": "Article", headline: g.title, 
 <main>
   <div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span>${g.crumb}</nav></div>
   <section style="padding: 24px 0 12px;"><div class="container">
-    <span class="eyebrow">${g.eyebrow}</span>
     <h1>${g.h1}</h1>
       <p class="last-updated-stamp last-updated-static">Last updated: <strong>December 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a></p>
     <p class="lede prose">${g.lede}</p>
@@ -110,10 +108,10 @@ ${g.faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></deta
 
 <!-- related-guides -->
     <section><div class="container">
-      <h2 style="font-size:18px;margin:0 0 12px;">Related cost guides</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-${g.pills.map(([href, t]) => `        <a href="${href}" style="${pillStyle}">${t}</a>`).join("\n")}
-      </div>
+      <h2 class="related-h">Related cost guides</h2>
+      <ul class="related-list">
+${g.pills.map(([href, t]) => `        <li><a href="${href}">${t}</a></li>`).join("\n")}
+      </ul>
     </div></section>
 <!-- /related-guides -->
 <section><div class="container sources">
@@ -137,7 +135,6 @@ const INS = {
   title: "Is Pet Insurance Worth It? Costs and Break-Even Math (2026)",
   desc: `Pet insurance averages about ${$(dA.ty)}/month for dogs and ${$(cA.ty)}/month for cats. When it pays back, when it doesn't, and what policies exclude.`,
   crumb: "Is pet insurance worth it?",
-  eyebrow: "Guide · Pet insurance",
   h1: "Is pet insurance worth it? What it costs and when it pays back",
   preset: "emergency_exam,xray,foreign_object",
   lede: `Pet insurance costs about <strong>${$(dA.ty)} a month for an adult dog</strong> and <strong>${$(cA.ty)} a month for an adult cat</strong> (NAPHIA's 2026 report puts the average accident-and-illness premium at $836 a year for dogs and $435 for cats). For most owners it does not lower the average lifetime cost of a pet. What it buys is protection from the one large bill, such as a $3,000–$8,000 surgery, that would otherwise go on a credit card. It is worth it if a bill that size would strain your budget, and less useful if you could pay it from savings. These are planning figures, not a quote; prices vary by insurer, breed, age and ZIP code.`,
@@ -255,7 +252,6 @@ const CANT = {
   title: "Can't Afford a Vet Bill? 8 Ways to Pay or Get Help (2026)",
   desc: "What to do when you can't afford a vet bill: ask for a lower-cost plan, payment plans, financing terms, charities that help, and what to avoid.",
   crumb: "Can't afford a vet bill",
-  eyebrow: "Guide · Paying for vet care",
   h1: "Can't afford a vet bill? What to do, how to pay, and where to get help",
   preset: "emergency_exam,blood_work,xray",
   lede: `If you can't afford a vet bill, start by telling the vet. Ask for an itemized estimate with a low and a high figure, and ask whether a lower-cost treatment plan exists. Then work through the options below in order: a payment plan at the clinic, medical financing, help from a charity, and a lower-cost clinic for follow-up care. In an emergency, ask what it costs to stabilize your pet first; you can make the larger decision after that. This page does not refer you to individual clinics or lenders.`,

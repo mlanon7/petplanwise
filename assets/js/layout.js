@@ -385,17 +385,13 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     var main = document.querySelector("main");
     if (main && !main.id) main.id = "main";
 
-    /* Trust badges row above every calculator */
+    /* One plain line under every calculator: what it is and what it is not. */
     document.querySelectorAll("[data-calculator]").forEach(function (node) {
-      if (node.previousElementSibling && node.previousElementSibling.classList.contains("trust-badges")) return;
-      var row = document.createElement("div");
-      row.className = "trust-badges";
-      row.innerHTML =
-        '<span class="trust-badge">No email required</span>' +
-        '<span class="trust-badge">Runs in your browser</span>' +
-        '<span class="trust-badge">Source-backed ranges</span>' +
-        '<span class="trust-badge">Updated 2026</span>';
-      node.parentNode.insertBefore(row, node);
+      if (node.nextElementSibling && node.nextElementSibling.classList.contains("calc-note")) return;
+      var p = document.createElement("p");
+      p.className = "calc-note";
+      p.innerHTML = 'Free, no sign-up, and the math runs in your browser. Ranges come from published veterinary price data (<a href="/sources/">sources</a>). Planning estimates, not a vet quote.';
+      node.parentNode.insertBefore(p, node.nextSibling);
     });
 
     /* Searchable filter on hub pages.

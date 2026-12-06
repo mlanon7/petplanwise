@@ -377,12 +377,6 @@ body.nav-locked { overflow: hidden; }
 .hero h1 { max-width: 18ch; }
 .hero p.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 60ch; margin-top: -.4em; }
 .hero-cta { display: inline-flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--primary-50); color: var(--primary-700);
-  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-  margin-bottom: 12px;
-}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -1048,18 +1042,33 @@ section { padding: 48px 0; }
   .insight-strip { grid-template-columns: 1fr; }
 }
 
-/* ---------- Trust badges row above calculators ---------- */
-.trust-badges {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  margin: 0 0 14px;
+/* ---------- One-line note under every calculator (layout-<V>.js) ---------- */
+.calc-note { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 75ch; }
+.calc-note a { color: inherit; }
+
+/* ---------- Related guides: a plain list, not pills ---------- */
+.related-h { font-size: 1.05rem; margin: 0 0 6px; }
+.related-list { list-style: none; margin: 0; padding: 0; columns: 2 300px; column-gap: 40px; max-width: 880px; }
+.related-list li { break-inside: avoid; border-top: 1px solid var(--border); }
+.related-list a {
+  display: flex; justify-content: space-between; gap: 12px; padding: 11px 0;
+  color: var(--ink); font-weight: 500; text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
 }
-.trust-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--surface); border: 1px solid var(--border);
-  padding: 6px 12px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; color: var(--ink-2);
+.related-list a::after { content: "→"; color: var(--muted); transition: transform var(--dur-fast) var(--ease-out); }
+@media (hover: hover) {
+  .related-list a:hover { color: var(--primary-700); }
+  .related-list a:hover::after { color: var(--primary-700); transform: translateX(3px); }
 }
-.trust-badge::before { content: "✓"; color: var(--primary); font-weight: 800; }
+
+/* ---------- Nav: text labels only. The icon set mixed filled and stroked
+   glyphs; the words are clearer on their own. ---------- */
+.nav .nav-ico { display: none; }
+
+/* ---------- Browser surfaces ---------- */
+html { scrollbar-color: var(--border-2) transparent; }
+input, textarea { caret-color: var(--primary); }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--primary); }
 
 /* ---------- Sticky mobile result bar ---------- */
 .sticky-result {
@@ -1173,7 +1182,7 @@ section { padding: 48px 0; }
 /* Print stylesheet — hide nav, footer, trust strips; keep estimate readable */
 @media print {
   .site-header, .site-footer, .nav, .nav-toggle,
-  .trust-strip, .trust-badges, .hub-search, .skip-link,
+  .trust-strip, .calc-note, .hub-search, .skip-link,
   .affiliate, .affiliate-microcopy, .affiliate-disclosure-inline,
   .result-tabs, .result-actions, .calc-form { display: none !important; }
   body { background: #fff !important; color: #000 !important; }

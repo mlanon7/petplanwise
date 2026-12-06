@@ -862,7 +862,8 @@
   function mountEmergency(host) {
     var scen = D.emergencyScenarios || {};
     var keys = Object.keys(scen);
-    var state = { selected: keys[1] || keys[0], stateCode: "US", insurance: "no" };
+    var want = host.getAttribute("data-scenario"); // page topic, e.g. acl_surgery
+    var state = { selected: scen[want] ? want : (keys[1] || keys[0]), stateCode: "US", insurance: "no" };
 
     var form = el("div", { class: "calc-form" });
     form.appendChild(el("h2", null, "Emergency scenario"));
