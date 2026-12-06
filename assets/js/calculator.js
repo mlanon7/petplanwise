@@ -406,7 +406,7 @@
     phases.forEach(function (p, pi) {
       var x0 = sx(startYr), x1 = sx(startYr + p.years), midx = (x0 + x1) / 2;
       if (pi !== 1) S.push('<rect x="' + x0.toFixed(1) + '" y="' + padT + '" width="' + (x1 - x0).toFixed(1) + '" height="' + plotH + '" fill="' + (pi === 0 ? 'var(--surface-3)' : 'var(--surface-2)') + '" opacity="0.55"/>');
-      S.push('<text x="' + midx.toFixed(1) + '" y="' + (padT - 10) + '" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.05em" style="fill:var(--muted)">' + p.label.toUpperCase() + '</text>');
+      S.push('<text x="' + midx.toFixed(1) + '" y="' + (padT - 10) + '" text-anchor="middle" font-size="11" font-weight="500" style="fill:var(--muted)">' + p.label + '</text>');
       startYr += p.years;
     });
 
@@ -433,7 +433,7 @@
     });
 
     /* end-of-life total callout */
-    S.push('<text x="' + (W - padR).toFixed(1) + '" y="' + (sy(total) - 9).toFixed(1) + '" text-anchor="end" font-size="14" font-weight="800" style="fill:var(--ink)">' + fmt(total) + '</text>');
+    S.push('<text x="' + (W - padR).toFixed(1) + '" y="' + (sy(total) - 9).toFixed(1) + '" text-anchor="end" font-size="14" font-weight="600" style="fill:var(--ink)">' + fmt(total) + '</text>');
     S.push('</svg>');
 
     var box = el("div", { class: "timeline-chart" });

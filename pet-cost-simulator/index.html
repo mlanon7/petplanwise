@@ -20,66 +20,66 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-ppw-inter>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261206e" />
-<script src="/assets/js/layout-20261206e.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261206f" />
+<script src="/assets/js/layout-20261206f.js" defer></script>
 <style>
-  .sim-hero { padding: 22px 0 6px; }
-  .sim-hero h1 { margin: 4px 0 6px; }
+  .sim-hero { padding: 24px 0 8px; }
+  .sim-hero h1 { margin: 4px 0 8px; }
   .sim-byline { font-size: 13px; color: var(--muted); margin: 0 0 2px; }
 
   .sim-controls {
-    display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end;
+    display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-end;
     background: #fff; border: 1px solid var(--border); border-radius: 16px;
-    padding: 16px 18px; box-shadow: var(--shadow-sm); margin: 16px 0 20px;
+    padding: 16px 20px; box-shadow: var(--shadow-sm); margin: 16px 0 20px;
   }
-  .sim-field { display: flex; flex-direction: column; gap: 5px; }
-  .sim-field label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-  .sim-field select { padding: 9px 12px; border: 1px solid var(--border-2); border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--ink); background: #fff; min-width: 210px; }
-  .sim-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; padding-bottom: 9px; }
+  .sim-field { display: flex; flex-direction: column; gap: 4px; }
+  .sim-field label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
+  .sim-field select { padding: 8px 12px; border: 1px solid var(--border-2); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--ink); background: #fff; min-width: 210px; }
+  .sim-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; padding-bottom: 8px; }
   .sim-toggle input { width: 17px; height: 17px; accent-color: var(--accent); }
-  .sim-run { margin-left: auto; background: var(--accent); color: #fff; border: 0; border-radius: 11px; padding: 11px 18px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .sim-run { margin-left: auto; background: var(--accent); color: #fff; border: 0; border-radius: 11px; padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm); }
   .sim-run:hover { background: var(--accent-700); } .sim-run:active { transform: scale(.97); }
 
-  .sim-headline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 4px 0 2px; }
+  .sim-headline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 4px 0 2px; }
   .sim-headline .lab { font-size: 14px; font-weight: 600; color: var(--muted); }
-  .sim-headline .amt { font-size: 42px; font-weight: 800; color: var(--accent); letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .sim-headline .amt { font-size: 42px; font-weight: 600; color: var(--accent); letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .sim-narr { font-size: 15px; color: var(--ink-2); line-height: 1.55; margin: 2px 0 16px; max-width: 780px; }
-  .sim-narr b { color: var(--ink); } .sim-narr .hot { color: var(--hi-text); font-weight: 700; }
+  .sim-narr b { color: var(--ink); } .sim-narr .hot { color: var(--hi-text); font-weight: 600; }
 
-  .sim-chartwrap { position: relative; background: linear-gradient(180deg,var(--results-1),var(--results-2)); border: 1px solid var(--border); border-radius: 16px; padding: 14px 14px 8px; box-shadow: var(--shadow-md); }
+  .sim-chartwrap { position: relative; background: linear-gradient(180deg,var(--results-1),var(--results-2)); border: 1px solid var(--border); border-radius: 16px; padding: 16px 16px 8px; box-shadow: var(--shadow-md); }
   .sim-chartwrap svg { max-width: none !important; display: block; width: 100%; height: auto; }
-  .sim-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
-  .sim-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .sim-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .sim-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
+  .sim-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sim-sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
 
-  .sim-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0 6px; }
-  .sim-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 12px 13px; }
-  .sim-card .k { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-  .sim-card .v { font-size: 21px; font-weight: 800; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .sim-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 16px 0 8px; }
+  .sim-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 12px 12px; }
+  .sim-card .k { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
+  .sim-card .v { font-size: 21px; font-weight: 600; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; }
   .sim-card.amber { border-color: #FCD9A4; background: #FFFaf0; } .sim-card.amber .v { color: #B45309; }
   .sim-card.red   { border-color: #F3C0BC; background: #FEF5F4; } .sim-card.red .v { color: var(--danger); }
 
-  .sim-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 0; }
-  .sim-panel { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-  .sim-panel h3 { font-size: 15px; margin: 0 0 10px; }
-  .sim-driver { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .sim-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 0; }
+  .sim-panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+  .sim-panel h3 { font-size: 15px; margin: 0 0 12px; }
+  .sim-driver { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
   .sim-driver .name { font-size: 13.5px; color: var(--ink-2); width: 150px; flex: none; }
-  .sim-driver .bar { flex: 1; height: 12px; background: var(--surface-3); border-radius: 6px; overflow: hidden; }
-  .sim-driver .fill { display: block; height: 100%; min-width: 3px; background: #F59E0B; border-radius: 6px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
-  .sim-driver .pct { font-size: 12.5px; font-weight: 700; color: #B45309; width: 38px; text-align: right; }
+  .sim-driver .bar { flex: 1; height: 12px; background: var(--surface-3); border-radius: 8px; overflow: hidden; }
+  .sim-driver .fill { display: block; height: 100%; min-width: 3px; background: #F59E0B; border-radius: 8px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .sim-driver .pct { font-size: 12.5px; font-weight: 600; color: #B45309; width: 38px; text-align: right; }
   .sim-take { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
   .sim-take b { color: var(--ink); }
 
-  details.sim-meth { margin: 22px 0 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 4px 18px; }
-  details.sim-meth > summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 12px 0; font-size: 15px; }
+  details.sim-meth { margin: 24px 0 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 4px 20px; }
+  details.sim-meth > summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 12px 0; font-size: 15px; }
   details.sim-meth .prose { padding-bottom: 8px; }
   .sim-srctable { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
-  .sim-srctable th, .sim-srctable td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sim-srctable th, .sim-srctable td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
   .sim-srctable th { color: var(--muted); font-weight: 600; }
   .sim-srctable a { color: var(--accent); word-break: break-word; }
 
-  .sim-reviewer { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 18px 0 0; background: var(--surface-3); border-radius: 12px; padding: 12px 16px; line-height: 1.5; }
-  .sim-disc { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; line-height: 1.55; }
+  .sim-reviewer { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 20px 0 0; background: var(--surface-3); border-radius: 12px; padding: 12px 16px; line-height: 1.5; }
+  .sim-disc { font-size: 12.5px; color: var(--muted); margin: 16px 0 0; line-height: 1.55; }
 
   @media (max-width: 760px) {
     .sim-cards { grid-template-columns: repeat(2, 1fr); }
@@ -150,7 +150,7 @@
       <div class="sim-panel">
         <h3>What pet insurance actually changes</h3>
         <p class="sim-take" id="sim-take"></p>
-        <p style="margin:10px 0 0;font-size:13px;"><a href="/pet-insurance-vs-savings/">Run the break-even math →</a></p>
+        <p style="margin:12px 0 0;font-size:13px;"><a href="/pet-insurance-vs-savings/">Run the break-even math →</a></p>
       </div>
     </div>
 
@@ -164,7 +164,7 @@
         </ol>
         <p><strong>Calibration.</strong> The overall distribution is calibrated against Synchrony's <em>Lifetime of Care</em> study, which puts total lifetime cost at <strong>$22,125–$60,602 for dogs</strong> and <strong>$20,073–$47,106 for cats</strong> — our medians and tails land inside that envelope.</p>
         <p><strong>Honesty on the inputs.</strong> Costs and the headline incidence figures are sourced below. Where published data gives a breed-specific lifetime rate (bloat in Great Danes, hip dysplasia by breed) we <em>anchor</em> the model to it; otherwise the breed factor is <em>modeled</em> from documented predispositions (OFA screening rates, cancer-mortality studies, claims data) and is a transparent planning estimate, not a measured rate. For cats, kidney and heart disease dominate later-life costs, so we fold them into a breed-weighted chronic-illness event rather than modeling each separately. Several conditions are age-conditional, so probabilities scale with remaining lifespan. The insurance view is deliberately simple — a flat premium (real premiums rise with age) and roughly 80% reimbursement after a small per-event deductible, with no annual payout cap — enough to show the shape of the trade-off, not to price a specific policy. This is a planning model that shows a <em>range of possibilities</em> — not a prediction for any individual pet, and not veterinary or financial advice.</p>
-        <h3 style="margin-top:14px;">Key sources</h3>
+        <h3 style="margin-top:16px;">Key sources</h3>
         <table class="sim-srctable">
           <thead><tr><th>What it informs</th><th>Source</th></tr></thead>
           <tbody id="sim-sources"></tbody>

@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206e" />
-  <script src="/assets/data/csv-loader-20261206e.js" defer></script>
-  <script src="/assets/js/layout-20261206e.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206f" />
+  <script src="/assets/data/csv-loader-20261206f.js" defer></script>
+  <script src="/assets/js/layout-20261206f.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -55,7 +55,7 @@
     }
     .fmb-hero h1 {
       font-size: clamp(1.85rem, 4vw, 2.6rem);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       letter-spacing: -0.02em;
     }
     .fmb-hero p.lede {
@@ -70,12 +70,12 @@
       display: flex;
       gap: 8px;
       justify-content: center;
-      margin: 22px 0 18px;
+      margin: 24px 0 20px;
     }
     .fmb-dot {
       width: 28px;
       height: 6px;
-      border-radius: 3px;
+      border-radius: 4px;
       background: var(--fmb-border);
       transition: background 0.2s ease, transform 0.2s ease;
     }
@@ -111,22 +111,22 @@
     .fmb-step-label {
       font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      text-transform: none;
+      letter-spacing: 0;
       color: var(--fmb-teal);
       margin-bottom: 4px;
     }
     .fmb-question {
       font-size: clamp(1.4rem, 3vw, 1.7rem);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       color: var(--fmb-ink);
     }
     .fmb-hint {
       font-size: 0.95rem;
       color: var(--fmb-ink-2);
-      margin: 0 0 22px;
+      margin: 0 0 24px;
     }
 
     /* Big visual choice tiles (species + space) */
@@ -139,8 +139,8 @@
     .fmb-tile {
       background: var(--surface);
       border: 2px solid var(--fmb-border);
-      border-radius: 14px;
-      padding: 22px 14px;
+      border-radius: 12px;
+      padding: 24px 16px;
       cursor: pointer;
       text-align: center;
       font: inherit;
@@ -166,7 +166,7 @@
     }
 
     /* Sliders */
-    .fmb-slider-group { margin: 0 0 22px; }
+    .fmb-slider-group { margin: 0 0 24px; }
     .fmb-slider-group:last-child { margin-bottom: 0; }
     .fmb-slider-label {
       display: flex;
@@ -178,7 +178,7 @@
       margin: 0 0 8px;
     }
     .fmb-slider-value {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--fmb-teal);
       font-size: 14px;
     }
@@ -217,19 +217,19 @@
       font-size: 11px;
       font-weight: 500;
       color: var(--fmb-muted);
-      margin: 6px 2px 0;
+      margin: 8px 2px 0;
     }
 
     /* Yes/No toggle pair */
     .fmb-yesno {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 8px 0 22px;
+      gap: 12px;
+      margin: 8px 0 24px;
     }
     .fmb-yesno button {
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
       border: 2px solid var(--fmb-border);
       background: var(--surface);
       font: inherit;
@@ -249,7 +249,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 16px 0;
       border-bottom: 1px solid var(--fmb-border);
     }
     .fmb-toggle-row:last-child { border-bottom: 0; }
@@ -265,10 +265,10 @@
     }
     .fmb-mini-toggle {
       display: inline-flex;
-      gap: 6px;
+      gap: 8px;
     }
     .fmb-mini-toggle button {
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1.5px solid var(--fmb-border);
       background: var(--surface);
@@ -289,11 +289,11 @@
     .fmb-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 8px 0 6px;
+      gap: 12px;
+      margin: 8px 0 8px;
     }
     .fmb-chip {
-      padding: 10px 16px;
+      padding: 12px 16px;
       border-radius: 999px;
       border: 2px solid var(--fmb-border);
       background: var(--surface);
@@ -305,7 +305,7 @@
       transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .fmb-chip:hover { border-color: var(--fmb-teal); }
     .fmb-chip.selected {
@@ -322,13 +322,13 @@
     /* Nav buttons */
     .fmb-nav {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       margin-top: 24px;
       justify-content: space-between;
     }
     .fmb-btn {
-      padding: 12px 22px;
-      border-radius: 10px;
+      padding: 12px 24px;
+      border-radius: 8px;
       font: inherit;
       font-size: 15px;
       font-weight: 600;
@@ -355,15 +355,15 @@
       position: sticky;
       bottom: 12px;
       max-width: 720px;
-      margin: 14px auto 0;
+      margin: 16px auto 0;
       background: var(--surface);
       border: 1px solid var(--fmb-teal-mid);
       border-radius: 12px;
       box-shadow: 0 8px 22px rgba(15,118,110,0.12);
-      padding: 10px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-size: 14px;
     }
     .fmb-preview-label {
@@ -372,7 +372,7 @@
       flex: 1;
     }
     .fmb-preview-match {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--fmb-teal);
     }
     .fmb-preview.hidden { display: none; }
@@ -380,11 +380,11 @@
     /* Results */
     .fmb-results-hero {
       text-align: center;
-      padding: 12px 0 18px;
+      padding: 12px 0 20px;
     }
     .fmb-results-hero h2 {
       font-size: clamp(1.6rem, 3vw, 2.2rem);
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       letter-spacing: -0.02em;
     }
     .fmb-results-hero p { color: var(--fmb-ink-2); margin: 0; }
@@ -392,7 +392,7 @@
     .fmb-result-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       margin-top: 8px;
     }
     .fmb-result-card {
@@ -401,8 +401,8 @@
       gap: 16px;
       background: var(--surface);
       border: 1px solid var(--fmb-border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       position: relative;
       overflow: hidden;
@@ -420,9 +420,9 @@
       background: var(--fmb-teal);
       color: var(--on-primary);
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
+      font-weight: 600;
+      letter-spacing: 0;
+      padding: 4px 12px;
       border-radius: 999px;
       z-index: 2;
     }
@@ -437,7 +437,7 @@
     .fmb-result-info { min-width: 0; }
     .fmb-result-name {
       font-size: 1.2rem;
-      font-weight: 700;
+      font-weight: 600;
       margin: 0 0 4px;
       color: var(--fmb-ink);
     }
@@ -449,12 +449,12 @@
     .fmb-result-reasons {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .fmb-reason {
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--fmb-teal-soft);
       color: var(--fmb-teal-700);
@@ -490,7 +490,7 @@
     }
     .fmb-score {
       font-size: 2rem;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--fmb-teal);
       line-height: 1;
       letter-spacing: -0.02em;
@@ -499,8 +499,8 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--fmb-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
       margin-top: 2px;
     }
     .fmb-result-card.top .fmb-score { font-size: 2.5rem; }
@@ -524,10 +524,10 @@
 
     .fmb-disclaimer {
       max-width: 720px;
-      margin: 18px auto 0;
-      padding: 14px 16px;
+      margin: 20px auto 0;
+      padding: 16px 16px;
       background: var(--fmb-cream);
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 13px;
       color: var(--fmb-ink-2);
       line-height: 1.5;
@@ -776,7 +776,7 @@
   function heroImg(slug) {
     /* Cache-bust appended so swapped hero photos refresh on the CDN.
        Bump when bump-cache-bust.js bumps the site version. */
-    return breedPagePath(slug) + "hero.jpg?v=20261206e";
+    return breedPagePath(slug) + "hero.jpg?v=20261206f";
   }
 
   /* ===== Tiny CSV parser ===== */

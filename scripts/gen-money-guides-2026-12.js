@@ -9,7 +9,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const V = "20261206e"; // asset version; bump-cache-bust.js rewrites it later
+const V = "20261206f"; // asset version; bump-cache-bust.js rewrites it later
 const DATE = "2026-12-06";
 
 // ---- premiums from the CSV (single source of truth) ----
