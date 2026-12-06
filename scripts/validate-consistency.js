@@ -82,7 +82,7 @@ function walk(dir, out) {
   const rows = D._parseCSV(fs.readFileSync(path.join(ROOT, "assets/data/csv/offers.csv"), "utf8"));
   rows.forEach(o => {
     if (String(o.active).toLowerCase() !== "true") return;
-    if (!o.disclosure_text || !/^https:\/\//.test(o.url || "")) errs.push(`offers.csv ${o.offer_id}: active without disclosure text or https URL`);
+    if (!o.disclosure || !/^https:\/\//.test(o.url || "")) errs.push(`offers.csv ${o.offer_id}: active without disclosure text or https URL`);
     if (!(Date.now() - new Date(o.last_reviewed).getTime() < 90 * 864e5)) errs.push(`offers.csv ${o.offer_id}: last_reviewed missing or older than 90 days`);
   });
 
