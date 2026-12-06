@@ -21,7 +21,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
   var HEADER = '\n  <header class="site-header">\n' +
     '    <div class="container">\n' +
     '      <a href="/" class="brand" aria-label="PetPlanWise.com home">\n' +
-    '        <img src="/logo/petplanwise-logo.png?v=20260515m" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo" width="157" height="58" />\n' +
+    '        <img src="/logo/petplanwise-logo-web.png?v=20261206a" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo brand-logo-light" width="173" height="44" />' +
+    '<img src="/logo/petplanwise-logo-web-dark.png?v=20261206a" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo brand-logo-dark" width="173" height="44" />\n' +
     '      </a>\n' +
     '      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">\n' +
     '        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>\n' +
@@ -119,7 +120,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     '      </div>\n' +
     '      <div class="footer-bottom">\n' +
     '        <span>© <span id="yr"></span> PetPlanWise.com. Educational estimates only — not veterinary or financial advice.</span>\n' +
-    '        <span>Cost data last reviewed: <strong>May 2026</strong></span>\n' +
+    '        <span>Price sources last reviewed: <strong>May 2026</strong> · <a href="/sources/">Sources</a></span>\n' +
     '      </div>\n' +
     '    </div>\n' +
     '  </footer>';
@@ -147,6 +148,23 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     document.head.appendChild(s);
   })();
 
+  /* Analytics events. GA4 only exists after cookie consent; without it this
+     is a no-op. No personal data, nothing in URLs. */
+  function ppwTrack(name, params) {
+    try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {}
+  }
+  window.ppwTrack = ppwTrack;
+  function pageType() {
+    var p = location.pathname;
+    if (p === "/") return "home";
+    if (/^\/breeds\/.+-cost/.test(p)) return "breed";
+    if (/^\/guides\/.+/.test(p)) return "guide";
+    if (/^\/states\/.+/.test(p)) return "state";
+    if (/calculator|insurance-vs-savings|simulator/.test(p)) return "calculator";
+    return "other";
+  }
+  window.ppwPageType = pageType;
+
   document.addEventListener("DOMContentLoaded", function () {
     var h = document.getElementById("site-header");
     if (h) h.outerHTML = HEADER;
@@ -157,12 +175,20 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
 
     /* Theme toggle — flips <html data-theme> and remembers the choice. The
        effective theme is set pre-paint by an inline <head> script. */
+    /* Browser chrome (phone status bar) follows the page background. */
+    function syncThemeColor() {
+      var m = document.querySelector("meta[name=theme-color]");
+      if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+      m.content = getComputedStyle(document.body).backgroundColor;
+    }
+    syncThemeColor();
     var themeBtn = document.querySelector(".theme-toggle");
     if (themeBtn) themeBtn.addEventListener("click", function () {
       var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       var next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       try { localStorage.setItem("ppw-theme", next); } catch (e) {}
+      syncThemeColor();
     });
 
     /* Nav toggle (mobile hamburger) — slide-in panel with backdrop, scroll-lock */
@@ -190,6 +216,11 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       var navOriginalParent = nav.parentNode;
       var navOriginalNextSibling = nav.nextSibling;
 
+      /* The closed off-canvas panel stays out of the tab order and screen-reader tree. */
+      var mq = window.matchMedia ? window.matchMedia("(max-width: 820px)") : null;
+      function syncInert() { nav.inert = !!(mq && mq.matches) && !nav.classList.contains("open"); }
+      syncInert();
+
       function openMobileNav() {
         /* Lift the panel out of the header's stacking context so the
            backdrop doesn't end up on top of the nav */
@@ -200,12 +231,14 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         backdrop.classList.add("is-active");
         document.body.classList.add("nav-locked");
         tog.setAttribute("aria-expanded", "true");
+        syncInert();
       }
       function closeMobileNav() {
         nav.classList.remove("open");
         backdrop.classList.remove("is-active");
         document.body.classList.remove("nav-locked");
         tog.setAttribute("aria-expanded", "false");
+        syncInert();
         /* Also collapse any expanded dropdowns inside the panel so the
            next open starts clean */
         nav.querySelectorAll(".nav-has-dropdown.open").forEach(function (item) {
@@ -249,6 +282,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       /* If viewport grows back above 820px while menu is open, reset state +
          move nav back to header so desktop flex layout renders correctly. */
       window.addEventListener("resize", function () {
+        syncInert();
         if (window.innerWidth > 820) {
           if (nav.classList.contains("open")) closeMobileNav();
           if (nav.parentNode === document.body && navOriginalParent) {
@@ -448,7 +482,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
 
         var section = document.createElement("section");
         section.className = "breed-gallery";
-        section.style.cssText = "padding:24px 0 32px;background:#FBF6E8;border-top:1px solid #E8DFC7;margin-top:32px;";
+        section.style.cssText = "padding:24px 0 32px;background:var(--surface-2);border-top:1px solid var(--border);margin-top:32px;";
 
         var container = document.createElement("div");
         container.className = "container";
@@ -456,7 +490,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
 
         var h2 = document.createElement("h2");
         h2.textContent = "More photos of the " + (data.breed || "breed").replace(/-/g, " ");
-        h2.style.cssText = "font-size:1.5rem;font-weight:700;margin:0 0 16px;color:#1F2937;";
+        h2.style.cssText = "font-size:1.5rem;font-weight:700;margin:0 0 16px;color:var(--ink);";
         container.appendChild(h2);
 
         var grid = document.createElement("div");
@@ -480,7 +514,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
           btn.className = "breed-gallery-item";
           btn.setAttribute("aria-label", "Open photo: " + altText);
           btn.setAttribute("data-gallery-index", String(idx));
-          btn.style.cssText = "margin:0;padding:0;background:#fff;border:1px solid #E8DFC7;border-radius:12px;overflow:hidden;aspect-ratio:1/1;position:relative;cursor:zoom-in;display:block;width:100%;font:inherit;color:inherit;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1),border-color 180ms cubic-bezier(.2,.8,.2,1);";
+          btn.style.cssText = "margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;aspect-ratio:1/1;position:relative;cursor:zoom-in;display:block;width:100%;font:inherit;color:inherit;transition:transform 180ms cubic-bezier(.2,.8,.2,1),box-shadow 180ms cubic-bezier(.2,.8,.2,1),border-color 180ms cubic-bezier(.2,.8,.2,1);";
           var im = document.createElement("img");
           im.src = fullSrc;
           im.alt = altText;
@@ -568,20 +602,68 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       btnClose.focus();
     }
 
-    /* Affiliate microcopy near every CTA */
-    document.querySelectorAll(".affiliate").forEach(function (block) {
-      if (block.querySelector(".affiliate-microcopy") || block.querySelector(".affiliate-disclosure-inline")) return;
-      var cta = block.querySelector(".btn");
-      if (!cta) return;
-      var micro = document.createElement("span");
-      micro.className = "affiliate-microcopy";
-      micro.textContent = "Affiliate partner — we may earn a commission, at no extra cost to you. ";
-      var lnk = document.createElement("a");
-      lnk.href = "/affiliate-disclosure/";
-      lnk.textContent = "Learn more.";
-      lnk.style.cssText = "color:rgba(255,255,255,0.85);text-decoration:underline;";
-      micro.appendChild(lnk);
-      cta.parentNode.appendChild(micro);
+    /* Offers: affiliate CTAs are data-driven from /assets/data/csv/offers.csv.
+       Each .affiliate block carries data-offer-slot (insurance | retail |
+       insurance-result). With no active offer for a slot, the block stays an
+       editorial link to our own analysis and gets no "commission" microcopy.
+       With an active offer, the CTA becomes a sponsored outbound link with
+       its disclosure printed next to it. insurance-result slots only switch on
+       when the insurance-vs-savings tool says insurance comes out ahead
+       (body[data-ins-verdict="insurance"]), never when saving wins. */
+    var affBlocks = document.querySelectorAll(".affiliate[data-offer-slot]");
+    function applyOffers(offers) {
+      affBlocks.forEach(function (block) {
+        var slot = block.getAttribute("data-offer-slot");
+        var cta = block.querySelector(".btn");
+        if (!cta) return;
+        if (!block.dataset.editorialHref) {
+          block.dataset.editorialHref = cta.getAttribute("href");
+          block.dataset.editorialLabel = cta.textContent;
+        }
+        var gate = slot !== "insurance-result" || document.body.getAttribute("data-ins-verdict") === "insurance";
+        var o = null;
+        for (var i = 0; i < offers.length && gate; i++) {
+          if (offers[i].slot === slot && offers[i].active === "true" && offers[i].url) { o = offers[i]; break; }
+        }
+        var tag = block.querySelector(".affiliate-tag");
+        var old = block.querySelector(".affiliate-microcopy");
+        if (old) old.remove();
+        if (slot === "insurance-result") block.hidden = !gate;
+        if (!o) {
+          cta.setAttribute("href", block.dataset.editorialHref);
+          cta.textContent = block.dataset.editorialLabel;
+          cta.removeAttribute("rel"); cta.removeAttribute("target"); cta.removeAttribute("data-offer-id");
+          if (tag) tag.textContent = "Editorial";
+          return;
+        }
+        cta.setAttribute("href", o.url);
+        cta.setAttribute("rel", "sponsored nofollow noopener");
+        cta.setAttribute("target", "_blank");
+        cta.setAttribute("data-offer-id", o.offer_id);
+        if (o.cta_label) cta.textContent = o.cta_label;
+        if (tag) tag.textContent = "Sponsored";
+        var micro = document.createElement("span");
+        micro.className = "affiliate-microcopy";
+        micro.textContent = o.disclosure + " ";
+        var lnk = document.createElement("a");
+        lnk.href = "/affiliate-disclosure/";
+        lnk.textContent = "How we handle partners.";
+        micro.appendChild(lnk);
+        cta.parentNode.appendChild(micro);
+      });
+    }
+    if (affBlocks.length) {
+      fetch("/assets/data/csv/offers.csv").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+        var parse = window.PETCOST_DATA && window.PETCOST_DATA._parseCSV;
+        var offers = parse ? parse(t) : [];
+        applyOffers(offers);
+        document.addEventListener("ppw:ins-verdict", function () { applyOffers(offers); });
+      }).catch(function () {});
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest(".affiliate .btn");
+      if (!a) return;
+      ppwTrack("cta_click", { offer_id: a.getAttribute("data-offer-id") || "editorial", slot: (a.closest(".affiliate").getAttribute("data-offer-slot") || ""), page_type: pageType() });
     });
 
     /* Cross-cluster Related-pages section. Auto-injected on breed / state /
@@ -596,6 +678,9 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       var isCalcPage = /^\/(dog-cost-calculator|cat-cost-calculator|vet-bill-calculator|emergency-vet-cost-calculator|pet-insurance-vs-savings)\/?$/.test(p);
       var isGuidePage = /^\/guides\/[^/]+\/?$/.test(p);
       if (!isBreedPage && !isBreedStatePage && !isStatePage && !isCalcPage && !isGuidePage) return;
+      // one related block per page: skip when the page already has a static one
+      var hs = document.querySelectorAll("main h2");
+      for (var hi = 0; hi < hs.length; hi++) if (/^Related/.test(hs[hi].textContent.trim())) return;
 
       var links = [];
       if (isBreedPage || isBreedStatePage) {
@@ -639,16 +724,16 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
 
       var section = document.createElement("section");
       section.className = "related-cluster";
-      section.style.cssText = "padding:24px 0 32px;background:#FBF6E8;border-top:1px solid #E8DFC7;margin-top:32px;";
+      section.style.cssText = "padding:24px 0 32px;background:var(--surface-2);border-top:1px solid var(--border);margin-top:32px;";
       var container = document.createElement("div");
       container.className = "container";
       section.appendChild(container);
       var h2x = document.createElement("h2");
       h2x.textContent = "Related cost guides";
-      h2x.style.cssText = "font-size:1.4rem;font-weight:700;margin:0 0 6px;color:#1F2937;";
+      h2x.style.cssText = "font-size:1.4rem;font-weight:700;margin:0 0 6px;color:var(--ink);";
       container.appendChild(h2x);
       var sub = document.createElement("p");
-      sub.style.cssText = "font-size:14px;color:#6B7280;margin:0 0 18px;";
+      sub.style.cssText = "font-size:14px;color:var(--muted);margin:0 0 18px;";
       sub.textContent = "Continue planning your pet budget with these related calculators and guides.";
       container.appendChild(sub);
       var ul = document.createElement("ul");
@@ -660,8 +745,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         var a = document.createElement("a");
         a.href = lk.href;
         a.textContent = lk.text;
-        a.style.cssText = "color:#0F766E;font-size:15px;line-height:1.5;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;";
-        a.addEventListener("mouseover", function () { a.style.borderBottomColor = "#0F766E"; });
+        a.style.cssText = "color:var(--primary-700);font-size:15px;line-height:1.5;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;";
+        a.addEventListener("mouseover", function () { a.style.borderBottomColor = "currentColor"; });
         a.addEventListener("mouseout", function () { a.style.borderBottomColor = "transparent"; });
         li.appendChild(a);
         ul.appendChild(li);
@@ -736,8 +821,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       bar.setAttribute("role", "dialog");
       bar.setAttribute("aria-label", "Cookie preferences");
       bar.innerHTML = '<div class="ppw-cookie-inner">' +
-        '<div class="ppw-cookie-msg">We use a single analytics cookie (Google Analytics 4, IP-anonymized) to understand which pages are useful. We do not sell or share personal information. ' +
-        '<a href="/privacy/">Read our privacy policy</a>.</div>' +
+        '<div class="ppw-cookie-msg">One analytics cookie (Google Analytics, IP-anonymized) tells us which pages help. We never sell your data. ' +
+        '<a href="/privacy/">Privacy policy</a></div>' +
         '<div class="ppw-cookie-actions">' +
           '<button type="button" class="btn-cookie btn-cookie-decline" data-ppw-consent="denied">Decline</button>' +
           '<button type="button" class="btn-cookie btn-cookie-accept" data-ppw-consent="granted">Accept</button>' +

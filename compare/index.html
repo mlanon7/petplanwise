@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260625d" />
-  <script src="/assets/data/csv-loader-20260625d.js" defer></script>
-  <script src="/assets/js/layout-20260625d.js" defer></script>
-  <script src="/assets/js/calculator-20260625d.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206a" />
+  <script src="/assets/data/csv-loader-20261206a.js" defer></script>
+  <script src="/assets/js/layout-20261206a.js" defer></script>
+  <script src="/assets/js/calculator-20261206a.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -38,7 +38,7 @@
   <style>
     /* --- Compare page styles --- */
     :root {
-      --cmp-a: #0F766E;
+      --cmp-a: var(--primary);
       --cmp-a-soft: rgba(15,118,110,0.10);
       --cmp-a-strong: rgba(15,118,110,0.85);
       --cmp-b: #B91C5C;
@@ -77,7 +77,7 @@
       padding: 10px 22px;
       border-radius: 999px;
       border: 1.5px solid var(--border-2, #D9CFB5);
-      background: #fff;
+      background: var(--surface);
       font: inherit;
       font-size: 14px;
       font-weight: 600;
@@ -96,10 +96,10 @@
     .cmp-species-filter button.is-active {
       background: var(--primary, #0F766E);
       border-color: var(--primary, #0F766E);
-      color: #fff;
+      color: var(--on-primary);
       box-shadow: 0 4px 10px rgba(15,118,110,0.18);
     }
-    .cmp-species-filter button.is-active:hover { color: #fff; }
+    .cmp-species-filter button.is-active:hover { color: var(--on-primary); }
     .cmp-species-filter button svg { flex-shrink: 0; }
     .cmp-species-filter .count {
       font-size: 11px;
@@ -109,7 +109,7 @@
       background: rgba(0,0,0,0.08);
       color: inherit;
     }
-    .cmp-species-filter button.is-active .count { background: rgba(255,255,255,0.22); }
+    .cmp-species-filter button.is-active .count { background: rgba(0,0,0,0.16); }
 
     /* Picker row */
     .cmp-pickers {
@@ -117,7 +117,7 @@
       grid-template-columns: 1fr auto 1fr;
       gap: 14px;
       align-items: end;
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border, #E8DFC7);
       border-radius: 18px;
       padding: 20px;
@@ -146,7 +146,7 @@
       font-family: inherit;
       border: 1.5px solid var(--border-2, #D9CFB5);
       border-radius: 10px;
-      background: #fff;
+      background: var(--surface);
       color: var(--ink, #1F2937);
       cursor: pointer;
       transition: border-color 150ms, box-shadow 150ms;
@@ -158,7 +158,7 @@
       height: 44px;
       border-radius: 50%;
       border: 1.5px solid var(--border-2, #D9CFB5);
-      background: #fff;
+      background: var(--surface);
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -183,7 +183,7 @@
     .cmp-breed-card {
       border-radius: 16px;
       overflow: hidden;
-      background: #fff;
+      background: var(--surface);
       border: 2px solid transparent;
       box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 8px 20px rgba(15,23,42,0.06);
       transition: transform 200ms, box-shadow 200ms;
@@ -244,7 +244,7 @@
 
     /* Bar comparison */
     .cmp-bars {
-      background: #fff;
+      background: var(--surface);
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 8px 20px rgba(15,23,42,0.06);
@@ -334,7 +334,7 @@
       justify-content: center;
       padding: 3px 8px;
       background: var(--cmp-a, #0F766E);
-      color: #fff;
+      color: var(--on-primary);
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -346,6 +346,7 @@
     .cmp-trait-bar.is-b .cmp-trait-badge {
       background: var(--cmp-b, #B91C5C);
       box-shadow: 0 2px 4px rgba(185,28,92,0.20);
+      color: #fff;
     }
     /* Hide the empty-slot badge entirely so the bar can use the freed space */
     .cmp-trait-badge.is-empty { display: none; }
@@ -358,7 +359,7 @@
 
     /* Cost block */
     .cmp-cost-block {
-      background: linear-gradient(135deg, #FBF6E8 0%, #F1EAD3 100%);
+      background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
       border-radius: 16px;
       padding: 24px;
       margin-bottom: 28px;
@@ -371,7 +372,7 @@
       gap: 14px;
     }
     .cmp-cost-card {
-      background: #fff;
+      background: var(--surface);
       border-radius: 12px;
       padding: 16px 18px;
       box-shadow: 0 1px 2px rgba(15,23,42,0.05);
@@ -401,7 +402,7 @@
 
     /* Verdict */
     .cmp-verdict {
-      background: #fff;
+      background: var(--surface);
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 1px 3px rgba(15,23,42,0.04), 0 8px 20px rgba(15,23,42,0.06);
@@ -436,7 +437,7 @@
       margin-bottom: 28px;
     }
     .cmp-health-card {
-      background: #fff;
+      background: var(--surface);
       border-radius: 14px;
       padding: 20px;
       box-shadow: 0 1px 3px rgba(15,23,42,0.04);
@@ -466,7 +467,7 @@
       font-weight: 600;
       transition: transform 150ms, box-shadow 150ms;
     }
-    .cmp-action-btn.is-a { background: var(--cmp-a); color: #fff; }
+    .cmp-action-btn.is-a { background: var(--cmp-a); color: var(--on-primary); }
     .cmp-action-btn.is-a:hover { background: var(--primary-700, #115E59); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15,118,110,0.25); }
     .cmp-action-btn.is-b { background: var(--cmp-b); color: #fff; }
     .cmp-action-btn.is-b:hover { background: #9D1751; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(185,28,92,0.25); }
@@ -511,6 +512,10 @@
     @media (prefers-reduced-motion: reduce) {
       .cmp-trait-fill, .cmp-swap-btn, .cmp-action-btn, .cmp-breed-card { transition: none; }
     }
+    /* breed B pink is too dark to read as text on the dark theme */
+    [data-theme="dark"] .cmp-breed-card.is-b .cmp-breed-tag,
+    [data-theme="dark"] .cmp-cost-pair.is-b .breed,
+    [data-theme="dark"] .cmp-verdict-card.is-b h3 { color: #FDA4AF; }
   </style>
 </head>
 <body>
@@ -526,11 +531,11 @@
   <section><div class="container">
     <div class="cmp-species-filter" role="tablist" aria-label="Compare by species">
       <button type="button" data-species="dog" class="is-active" role="tab" aria-selected="true">
-        <img class="species-ico" src="/logo/dog-svgrepo-com.svg?v=20260625d" alt="Dog icon" width="32" height="32" aria-hidden="true">
+        <img class="species-ico" src="/logo/dog-svgrepo-com.svg?v=20261206a" alt="Dog icon" width="32" height="32" aria-hidden="true">
         Dogs <span class="count" id="species-count-dog">—</span>
       </button>
       <button type="button" data-species="cat" role="tab" aria-selected="false">
-        <img class="species-ico" src="/logo/cat-svgrepo-com.svg?v=20260625d" alt="Cat icon" width="32" height="32" aria-hidden="true">
+        <img class="species-ico" src="/logo/cat-svgrepo-com.svg?v=20261206a" alt="Cat icon" width="32" height="32" aria-hidden="true">
         Cats <span class="count" id="species-count-cat">—</span>
       </button>
     </div>
@@ -844,7 +849,7 @@
     function heroCard(side, breed, traits) {
       /* Cache-bust appended so swapped hero photos refresh on the CDN.
          Bump when bump-cache-bust.js bumps the site version. */
-      var img = breedPagePath(breed) + "hero.jpg?v=20260625d";
+      var img = breedPagePath(breed) + "hero.jpg?v=20261206a";
       var purchase = (breed.purchase && breed.purchase.typical)
         ? "$" + parseInt(breed.purchase.low, 10).toLocaleString() + "–$" + parseInt(breed.purchase.high, 10).toLocaleString()
         : "—";

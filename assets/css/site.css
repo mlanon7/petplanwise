@@ -31,10 +31,20 @@
   --maxw: 1120px;
   --readw: 720px;
   --transition: 180ms cubic-bezier(.2,.8,.2,1);
+  --dur-press: 120ms; --dur-fast: 160ms; --dur-base: 220ms; --dur-slow: 360ms;
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --results-1: #FCFBF6;      /* calculator results panel gradient */
+  --results-2: #F4F2EC;
+  --on-primary: #FFFFFF;     /* text on teal fills */
+  --hi-text: #9A4108;        /* high end of a range, as text (#B45309 is 4.45:1 on cream) */
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+button, input, select, textarea { font: inherit; }
+a, button, summary, label, .chip { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 720px) { select { font-size: 16px; } }
 body {
   margin: 0;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
@@ -381,7 +391,7 @@ body.nav-locked { overflow: hidden; }
   cursor: pointer; border: 1px solid transparent; text-decoration: none;
   transition: transform var(--transition), background var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: scale(.97); transition-duration: var(--dur-press); }
 .btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
 .btn-primary:hover { background: var(--primary-700); color: #fff; box-shadow: var(--shadow-md); }
 .btn-accent { background: var(--accent); color: var(--ink); }
@@ -573,7 +583,7 @@ section { padding: 48px 0; }
 @media (max-width: 900px) { .calculator { grid-template-columns: 1fr; } }
 .calc-form { padding: 22px; border-right: 1px solid var(--border); }
 @media (max-width: 900px) { .calc-form { border-right: 0; border-bottom: 1px solid var(--border); } }
-.calc-results { padding: 22px; background: linear-gradient(180deg, #FCFBF6 0%, #F4F2EC 100%); }
+.calc-results { padding: 22px; background: linear-gradient(180deg, var(--results-1) 0%, var(--results-2) 100%); }
 .calc-form h2, .calc-results h2 { font-size: 1.05rem; margin-bottom: 14px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .field { margin-bottom: 14px; }
 .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--ink); }
@@ -593,7 +603,8 @@ section { padding: 48px 0; }
   background: var(--surface); color: var(--ink-2); font-size: 14px; cursor: pointer;
   transition: all var(--transition);
 }
-.chip:hover { border-color: var(--primary); color: var(--primary-700); }
+@media (hover: hover) { .chip:hover { border-color: var(--primary); color: var(--primary-700); } }
+.chip:active { transform: scale(.97); transition-duration: var(--dur-press); }
 .chip.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
 .toggle-row { display: flex; gap: 10px; align-items: center; }
 .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
@@ -675,6 +686,11 @@ section { padding: 48px 0; }
 .cost-table th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
 .cost-table tr:last-child td { border-bottom: 0; }
 .cost-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  /* Wide tables scroll inside themselves instead of widening the page. */
+  .cost-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; }
+  .cost-table th, .cost-table td { padding: 10px 10px; }
+}
 
 /* ---------- FAQ ---------- */
 .faq details {
@@ -704,16 +720,12 @@ section { padding: 48px 0; }
 
 /* ---------- Affiliate CTA block ---------- */
 .affiliate {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-700) 100%);
-  color: #fff; border-radius: var(--radius-lg); padding: 22px;
+  border-radius: var(--radius-lg); padding: 22px;
   display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
 }
 .affiliate .affiliate-disclosure-inline { grid-column: 1 / -1; margin-top: 4px; }
-.affiliate h3 { color: #fff; margin: 0 0 4px; }
-.affiliate p { color: rgba(255,255,255,.86); margin: 0; }
-.affiliate .btn { background: #fff; color: var(--primary-700); }
-.affiliate .btn:hover { background: var(--surface-2); color: var(--primary-700); }
-.affiliate-tag { font-size: 11px; opacity: .8; text-transform: uppercase; letter-spacing: .12em; }
+.affiliate h3 { margin: 0 0 4px; }
+.affiliate p { margin: 0; }
 @media (max-width: 600px) { .affiliate { grid-template-columns: 1fr; } }
 
 /* ---------- Breadcrumbs ---------- */
@@ -807,8 +819,10 @@ section { padding: 48px 0; }
 
 /* ---------- Affiliate microcopy near CTAs ---------- */
 .affiliate-microcopy {
-  font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 6px;
+  font-size: 12px; color: var(--muted); margin-top: 6px;
   display: block;
+}
+.affiliate-microcopy a { color: var(--primary-700);
 }
 
 /* ---------- Related cost cards ---------- */
@@ -890,10 +904,10 @@ section { padding: 48px 0; }
 
 /* ---------- Near-CTA affiliate disclosure (raw HTML) ---------- */
 .affiliate-disclosure-inline {
-  font-size: 12px; color: rgba(255,255,255,0.85);
+  font-size: 12px; color: var(--muted);
   margin-top: 8px; line-height: 1.5;
 }
-.affiliate-disclosure-inline a { color: rgba(255,255,255,0.95); text-decoration: underline; }
+.affiliate-disclosure-inline a { color: var(--primary-700); text-decoration: underline; }
 
 /* ---------- Breed hero image ---------- */
 .breed-hero-image {
@@ -1659,9 +1673,11 @@ section { padding: 48px 0; }
   border-color: var(--accent);
   color: #fff;
 }
-.chip:hover:not(.is-active) {
-  border-color: var(--accent);
-  color: var(--accent);
+@media (hover: hover) {
+  .chip:hover:not(.is-active) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 
@@ -1948,24 +1964,23 @@ section { padding: 48px 0; }
 /* ============================================================
    Brand logo (new PetPlanWise.com SVG)
    ============================================================ */
+/* Transparent 2x PNGs built by scripts/gen-logo-web.js; the dark variant
+   swaps in under [data-theme=dark]. */
 .brand-logo {
-  height: 58px;
+  height: 44px;
   width: auto;
   display: block;
-  max-width: 320px;
-  /* Logo PNG has a solid white background. Multiply blend collapses
-     white pixels into whatever sits behind them (cream page bg, white
-     mobile menu panel, etc.), so it blends correctly everywhere
-     without re-exporting the asset. */
-  mix-blend-mode: multiply;
 }
+.brand-logo-dark { display: none; }
+[data-theme="dark"] .brand-logo-light { display: none; }
+[data-theme="dark"] .brand-logo-dark { display: block; }
 .site-header .brand {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
 }
 @media (max-width: 720px) {
-  .brand-logo { height: 46px; max-width: 240px; }
+  .brand-logo { height: 36px; }
 }
 
 
@@ -2032,8 +2047,8 @@ h1 { font-size: clamp(1.85rem, 4vw, 2.4rem); }
 /* Affiliate visual treatment: white card + amber left rail (Sponsored) */
 .affiliate {
   position: relative;
-  background: #fff !important;
-  color: var(--ink) !important;
+  background: var(--surface);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-left: 4px solid var(--warm, #F59E0B);
 }
@@ -2051,9 +2066,10 @@ h1 { font-size: clamp(1.85rem, 4vw, 2.4rem); }
 .affiliate p { color: var(--ink-2); }
 .affiliate .btn,
 .affiliate a.btn {
-  background: var(--accent, #0F766E);
-  color: #fff !important;
+  background: var(--accent);
+  color: var(--on-primary);
 }
+.affiliate .btn:hover { background: var(--accent-700); color: var(--on-primary); }
 
 /* Pet Type tile keyboard focus — outset shadow, since the tile already has a 2px border */
 .hp-pet-btn:focus-visible,
@@ -2187,22 +2203,22 @@ main .container.prose h2,
    FTC-compliant affiliate disclosure ABOVE the CTA (May 2026)
    ============================================================ */
 .affiliate-disclosure-above {
-  background: #FBF6E8;
-  border: 1px solid #E8DFC7;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 10px 10px 0 0;
   padding: 10px 16px;
   font-size: 13px;
-  color: #6B7280;
+  color: var(--muted);
   line-height: 1.5;
   margin: 18px 0 -1px 0;
   max-width: 100%;
 }
 .affiliate-disclosure-above strong {
-  color: #1F2937;
+  color: var(--ink);
   font-weight: 700;
 }
 .affiliate-disclosure-above a {
-  color: #0F766E;
+  color: var(--primary-700);
   text-decoration: underline;
 }
 /* When the disclosure precedes an .affiliate block, fuse the corners */
@@ -2223,11 +2239,11 @@ main .container.prose h2,
   right: 0;
   bottom: 0;
   z-index: 9000;
-  background: #111827;
-  color: #F9FAFB;
-  border-top: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 -8px 24px rgba(0,0,0,0.18);
-  padding: 14px 16px;
+  background: var(--surface);
+  color: var(--ink-2);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
 }
 .ppw-cookie-inner {
   max-width: 1100px;
@@ -2240,11 +2256,11 @@ main .container.prose h2,
 }
 .ppw-cookie-msg {
   flex: 1 1 380px;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
 }
 .ppw-cookie-msg a {
-  color: #FBBF24;
+  color: var(--primary-700);
   text-decoration: underline;
 }
 .ppw-cookie-actions {
@@ -2264,15 +2280,21 @@ main .container.prose h2,
 }
 .btn-cookie-decline {
   background: transparent;
-  color: #F9FAFB;
-  border: 1px solid rgba(255,255,255,0.4);
+  color: var(--ink);
+  border: 1px solid var(--border-2);
 }
-.btn-cookie-decline:hover { background: rgba(255,255,255,0.08); }
+.btn-cookie-decline:hover { background: var(--surface-2); }
 .btn-cookie-accept {
-  background: #0F766E;
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-primary);
 }
-.btn-cookie-accept:hover { background: #115E59; }
+.btn-cookie-accept:hover { background: var(--primary-700); }
+@media (max-width: 600px) {
+  .ppw-cookie-inner { flex-wrap: nowrap; gap: 10px; }
+  .ppw-cookie-msg { flex: 1 1 auto; font-size: 12px; }
+  .ppw-cookie-actions { flex-direction: column; gap: 6px; }
+  .btn-cookie { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+}
 @media print {
   #ppw-cookie-banner { display: none; }
 }
@@ -2431,6 +2453,10 @@ main .container.prose h2,
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.4);
   --shadow-lg: 0 18px 40px -12px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.45);
+  --results-1: #241F18;
+  --results-2: #1F1A14;
+  --on-primary: #08110F;
+  --hi-text: #FBBF24;
 }
 
 /* theme toggle button (lives at the end of the nav) */
@@ -2481,3 +2507,78 @@ main .container.prose h2,
 [data-theme="dark"] .cost-chart span[style*="color:#115E59"] { color: var(--primary-700) !important; }
 [data-theme="dark"] .cost-chart div[style*="background:#F1EAD3"] { background: var(--surface-3) !important; }
 [data-theme="dark"] .cost-chart div[style*="background:#0F766E"] { background: var(--primary) !important; }
+
+/* =========================================================
+   VET-BILL BUILDER (2026-12): grouped procedure list, empty
+   state, "can't pay" next steps, phone summary bar.
+   ========================================================= */
+.calc-form-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.calc-form-head h2 { margin-bottom: 14px; }
+.btn-text {
+  background: none; border: 0; padding: 6px 2px; font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--primary-700); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
+.btn-text:hover { color: var(--primary); }
+.vb-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.vb-group { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.vb-group > summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 48px; padding: 10px 14px; cursor: pointer; list-style: none;
+  font-weight: 600; font-size: 15px; color: var(--ink);
+}
+.vb-group > summary::-webkit-details-marker { display: none; }
+.vb-group > summary::after {
+  content: ""; width: 8px; height: 8px; flex: none; margin-left: 4px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-fast) var(--ease-out);
+}
+.vb-group[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.vb-count { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--muted); }
+.vb-row {
+  display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px;
+  min-height: 48px; padding: 8px 14px; border-top: 1px solid var(--border);
+  font-size: 14px; color: var(--ink); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.vb-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+.vb-row:has(input:checked) { background: var(--surface-2); }
+@media (hover: hover) { .vb-row:hover { background: var(--surface-2); } }
+.vb-name { line-height: 1.35; }
+.vb-rng { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vb-empty { margin: 8px 0 0; padding: 18px; border: 1px dashed var(--border-2); border-radius: 12px; color: var(--ink-2); font-size: 15px; }
+
+.cant-pay { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.cant-pay > summary { cursor: pointer; font-weight: 600; color: var(--primary-700); min-height: 44px; display: flex; align-items: center; }
+.cant-pay ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+.cant-pay li { margin-bottom: 8px; }
+
+.calc-sticky { display: none; }
+@media (max-width: 720px) {
+  .calc-sticky {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 40; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto;
+    column-gap: 12px; align-items: center; text-align: left;
+    padding: 10px 16px; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg);
+    font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .calc-sticky[hidden] { display: none; }
+  .calc-sticky-lbl { grid-row: 1 / 3; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .calc-sticky-amt { font-size: 1.25rem; font-weight: 700; color: var(--primary-700); font-variant-numeric: tabular-nums; }
+  .calc-sticky-rng { grid-column: 2; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .calc-sticky-go { grid-row: 1 / 3; grid-column: 3; font-weight: 600; font-size: 14px; color: var(--primary-700); }
+  .calc-sticky:active { transform: scale(.98); }
+  .calc-sticky.is-bump .calc-sticky-amt { animation: ppw-bump var(--dur-base) var(--ease-out); }
+}
+@keyframes ppw-bump { from { transform: translateY(3px); opacity: .5; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .calc-sticky.is-bump .calc-sticky-amt { animation: none; }
+  .vb-row, .vb-group > summary::after { transition: none; }
+}
+@media print {
+  .calc-sticky, .calc-form, .site-header, .site-footer, .cant-pay, .result-actions { display: none !important; }
+}
+
+/* Hold space for a calculator until the script mounts it, so the page does not jump. */
+[data-calculator]:empty { min-height: 560px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+@media (max-width: 900px) { [data-calculator]:empty { min-height: 900px; } }

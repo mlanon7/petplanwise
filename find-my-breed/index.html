@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260625d" />
-  <script src="/assets/data/csv-loader-20260625d.js" defer></script>
-  <script src="/assets/js/layout-20260625d.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206a" />
+  <script src="/assets/data/csv-loader-20261206a.js" defer></script>
+  <script src="/assets/js/layout-20261206a.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -36,15 +36,15 @@
 
   <style>
     :root {
-      --fmb-teal: #0F766E;
-      --fmb-teal-700: #115E59;
+      --fmb-teal: var(--primary);
+      --fmb-teal-700: var(--primary-700);
       --fmb-teal-soft: rgba(15,118,110,0.08);
       --fmb-teal-mid: rgba(15,118,110,0.18);
-      --fmb-cream: #FAF7EE;
-      --fmb-ink: #1F2937;
-      --fmb-ink-2: #4B5563;
-      --fmb-muted: #6B7280;
-      --fmb-border: #E5E7EB;
+      --fmb-cream: var(--surface-2);
+      --fmb-ink: var(--ink);
+      --fmb-ink-2: var(--ink-2);
+      --fmb-muted: var(--muted);
+      --fmb-border: var(--border);
       --fmb-success: #059669;
       --fmb-danger: #B91C5C;
     }
@@ -100,7 +100,7 @@
     }
 
     .fmb-card {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--fmb-border);
       border-radius: 16px;
       padding: 28px;
@@ -137,7 +137,7 @@
       margin: 8px 0 4px;
     }
     .fmb-tile {
-      background: #fff;
+      background: var(--surface);
       border: 2px solid var(--fmb-border);
       border-radius: 14px;
       padding: 22px 14px;
@@ -197,7 +197,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #fff;
+      background: var(--surface);
       border: 3px solid var(--fmb-teal);
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(15,118,110,0.25);
@@ -206,7 +206,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #fff;
+      background: var(--surface);
       border: 3px solid var(--fmb-teal);
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(15,118,110,0.25);
@@ -231,7 +231,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       border: 2px solid var(--fmb-border);
-      background: #fff;
+      background: var(--surface);
       font: inherit;
       font-weight: 600;
       color: var(--fmb-ink);
@@ -271,7 +271,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       border: 1.5px solid var(--fmb-border);
-      background: #fff;
+      background: var(--surface);
       font: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -282,7 +282,7 @@
     .fmb-mini-toggle button.selected {
       background: var(--fmb-teal);
       border-color: var(--fmb-teal);
-      color: #fff;
+      color: var(--on-primary);
     }
 
     /* Trait chips */
@@ -296,7 +296,7 @@
       padding: 10px 16px;
       border-radius: 999px;
       border: 2px solid var(--fmb-border);
-      background: #fff;
+      background: var(--surface);
       font: inherit;
       font-size: 14px;
       font-weight: 600;
@@ -311,7 +311,7 @@
     .fmb-chip.selected {
       background: var(--fmb-teal);
       border-color: var(--fmb-teal);
-      color: #fff;
+      color: var(--on-primary);
     }
     .fmb-chip-counter {
       font-size: 12px;
@@ -338,7 +338,7 @@
     }
     .fmb-btn-primary {
       background: var(--fmb-teal);
-      color: #fff;
+      color: var(--on-primary);
       border-color: var(--fmb-teal);
     }
     .fmb-btn-primary:hover { background: var(--fmb-teal-700); border-color: var(--fmb-teal-700); }
@@ -356,7 +356,7 @@
       bottom: 12px;
       max-width: 720px;
       margin: 14px auto 0;
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--fmb-teal-mid);
       border-radius: 12px;
       box-shadow: 0 8px 22px rgba(15,118,110,0.12);
@@ -399,7 +399,7 @@
       display: grid;
       grid-template-columns: 140px 1fr auto;
       gap: 16px;
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--fmb-border);
       border-radius: 14px;
       padding: 14px;
@@ -418,7 +418,7 @@
       top: 10px;
       right: 10px;
       background: var(--fmb-teal);
-      color: #fff;
+      color: var(--on-primary);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -782,7 +782,7 @@
   function heroImg(slug) {
     /* Cache-bust appended so swapped hero photos refresh on the CDN.
        Bump when bump-cache-bust.js bumps the site version. */
-    return breedPagePath(slug) + "hero.jpg?v=20260625d";
+    return breedPagePath(slug) + "hero.jpg?v=20261206a";
   }
 
   /* ===== Tiny CSV parser ===== */
@@ -1032,7 +1032,7 @@
     list.innerHTML = "";
     var top5 = computeRankings().slice(0, 5);
     if (!top5.length) {
-      list.innerHTML = '<p style="text-align:center;color:#6B7280;padding:40px 0;">No matches — try widening your species filter.</p>';
+      list.innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px 0;">No matches — try widening your species filter.</p>';
       return;
     }
     top5.forEach(function (r, idx) {

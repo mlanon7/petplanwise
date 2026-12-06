@@ -210,7 +210,8 @@
           low: num(r.low),
           typical: num(r.typical),
           high: num(r.high),
-          species: r.species || "any"
+          species: r.species || "any",
+          group: r.group || ""
         };
         if (r.emergency_note) entry.emergency = r.emergency_note;
         procs[r.key] = entry;

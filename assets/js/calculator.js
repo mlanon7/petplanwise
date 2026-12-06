@@ -205,6 +205,7 @@
   function track(name, props) {
     try {
       if (window.__petcostDebug) console.log("[track]", name, props);
+      if (window.ppwTrack) window.ppwTrack(name, Object.assign({ page_type: window.ppwPageType ? window.ppwPageType() : "" }, props || {}));
     } catch (e) {}
   }
   function updateUrlState(opts) {
@@ -271,10 +272,15 @@
     });
     return w;
   }
+  var STATE_NAMES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+  /* "US" = national average (no state multiplier). Options sort by full name. */
   function stateSelect(selected, onChange) {
     var sel = el("select", { onchange: function (e) { onChange(e.target.value); } });
-    Object.keys(D.stateMultipliers || {}).sort().forEach(function (code) {
-      var o = el("option", { value: code }, code);
+    var us = el("option", { value: "US" }, "U.S. average");
+    if (!selected || selected === "US") us.setAttribute("selected", "selected");
+    sel.appendChild(us);
+    Object.keys(D.stateMultipliers || {}).sort(function (x, y) { return (STATE_NAMES[x] || x).localeCompare(STATE_NAMES[y] || y); }).forEach(function (code) {
+      var o = el("option", { value: code }, (STATE_NAMES[code] || code) + " (" + code + ")");
       if (code === selected) o.setAttribute("selected", "selected");
       sel.appendChild(o);
     });
@@ -529,7 +535,7 @@
   function mountPet(host, species, prefill) {
     var saved = loadOpts(species) || {};
     var opts = Object.assign({
-      size: "medium", stage: "adult", state: "TX",
+      size: "medium", stage: "adult", state: "US",
       lifestyle: "standard", insurance: "no", indoor: "indoor"
     }, saved, prefill || {});
     if (opts.breed && D.breeds && D.breeds[opts.breed] && !(prefill && prefill.size)) {
@@ -539,8 +545,10 @@
     var form = el("div", { class: "calc-form" });
     form.appendChild(el("h2", null, "Tell us about your " + species));
 
+    var breedKnown = !!(opts.breed && D.breeds && D.breeds[opts.breed]);
     if (species === "dog") {
-      form.appendChild(formField("Size", chips([
+      // The engine always uses the breed size on breed pages, so the size control would do nothing there.
+      if (!breedKnown) form.appendChild(formField("Size", chips([
         ["toy","Toy (<10 lb)"],["small","Small"],["medium","Medium"],["large","Large"],["giant","Giant (90+ lb)"]
       ], opts.size, function (v) { opts.size = v; sync(); })));
       form.appendChild(formField("Age stage", chips([
@@ -604,39 +612,100 @@
 
   function mountVetBill(host) {
     var procs = D.procedures || {};
-    var state = { items: { physical_exam: 1, vaccines: 1 }, stateCode: "TX" };
+    var GROUPS = ["Routine care", "Tests and imaging", "Dental", "Medication", "Surgery", "Emergency", "Ongoing condition"];
+    var presetAttr = host.getAttribute("data-preset");
+    // Only the standalone calculator page writes its selection to the URL.
+    var urlState = presetAttr == null && /^\/vet-bill-calculator\/?$/.test(location.pathname);
+    var qs = urlState ? new URLSearchParams(location.search) : null;
+    var initial = presetAttr != null ? presetAttr : "exam_only,vaccines_dog_year";
+    if (qs && qs.get("items") != null) initial = qs.get("items");
+    var state = {
+      items: {},
+      species: (qs && qs.get("species")) || host.getAttribute("data-species") || "dog",
+      stateCode: (qs && qs.get("state")) || "US"
+    };
+    if (state.species !== "cat") state.species = "dog";
+    initial.split(",").forEach(function (k) { if (procs[k]) state.items[k] = 1; });
+    var touched = false;
+
+    function visible(k) { var s = procs[k].species || "any"; return s === "any" || s === state.species; }
 
     var form = el("div", { class: "calc-form" });
-    form.appendChild(el("h2", null, "Build your estimate"));
-    form.appendChild(formField("Your state", stateSelect(state.stateCode, function (v) { state.stateCode = v; sync(); })));
-    form.appendChild(locationDisclaimer());
-    var list = el("div");
-    Object.keys(procs).forEach(function (key) {
-      var p = procs[key];
-      var row = el("div", { class: "field toggle-row", style: "border-bottom:1px solid var(--border);padding:8px 0;" });
-      var cb = el("input", {
-        type: "checkbox", id: "vb-" + key,
-        onchange: function (e) { state.items[key] = e.target.checked ? 1 : 0; sync(); }
-      });
-      if (state.items[key]) cb.checked = true;
-      var lbl = el("label", { for: "vb-" + key, style: "flex:1;font-weight:500;" }, p.name);
-      var rng = el("span", { class: "muted text-sm" }, fmtRange(p.low, p.high));
-      row.appendChild(cb); row.appendChild(lbl); row.appendChild(rng);
-      list.appendChild(row);
-    });
+    var head = el("div", { class: "calc-form-head" });
+    head.appendChild(el("h2", null, "Build your estimate"));
+    var clearBtn = el("button", { type: "button", class: "btn-text", onclick: function () {
+      state.items = {}; renderList(); changed();
+    } }, "Clear selection");
+    head.appendChild(clearBtn);
+    form.appendChild(head);
+    form.appendChild(formField("Pet", chips([["dog", "Dog"], ["cat", "Cat"]], state.species, function (v) {
+      state.species = v;
+      Object.keys(state.items).forEach(function (k) { if (!visible(k)) delete state.items[k]; });
+      renderList(); changed();
+    })));
+    form.appendChild(formField("Your state", stateSelect(state.stateCode, function (v) { state.stateCode = v; changed(); }, true)));
+    var list = el("div", { class: "vb-list" });
     form.appendChild(list);
+    form.appendChild(el("p", { class: "hint mt-2" }, [
+      "Not on the list? ",
+      el("a", { href: "/guides/" }, "Browse every procedure and condition guide"),
+      "."
+    ]));
+
+    function renderList() {
+      list.innerHTML = "";
+      GROUPS.forEach(function (g) {
+        var keys = Object.keys(procs).filter(function (k) { return (procs[k].group || "Other") === g && visible(k); });
+        if (!keys.length) return;
+        var picked = keys.filter(function (k) { return state.items[k]; }).length;
+        var det = el("details", { class: "vb-group" });
+        if (picked || g === "Routine care") det.open = true;
+        var countEl = el("span", { class: "vb-count" });
+        function setCount() {
+          var n = keys.filter(function (k) { return state.items[k]; }).length;
+          countEl.textContent = n ? n + " selected" : keys.length + (keys.length === 1 ? " item" : " items");
+        }
+        setCount();
+        det.appendChild(el("summary", null, [el("span", null, g), countEl]));
+        keys.forEach(function (key) {
+          var p = procs[key];
+          var cb = el("input", { type: "checkbox", id: "vb-" + key, onchange: function (e) {
+            if (e.target.checked) state.items[key] = 1; else delete state.items[key];
+            setCount(); changed();
+          } });
+          if (state.items[key]) cb.checked = true;
+          det.appendChild(el("label", { class: "vb-row", for: "vb-" + key }, [cb,
+            el("span", { class: "vb-name" }, p.name),
+            el("span", { class: "vb-rng" }, fmtRange(p.low, p.high))]));
+        });
+        list.appendChild(det);
+      });
+    }
 
     var results = el("div", { class: "calc-results", "aria-live": "polite" });
     host.innerHTML = "";
     host.appendChild(form);
     host.appendChild(results);
+    var bar = stickyBar(host, results);
+
+    function changed() {
+      if (!touched) { touched = true; track("calc_interact", { calculator: "vet-bill" }); }
+      if (urlState && window.history && history.replaceState) {
+        var q = new URLSearchParams();
+        q.set("species", state.species); q.set("state", state.stateCode);
+        q.set("items", Object.keys(state.items).join(","));
+        history.replaceState(null, "", location.pathname + "?" + q.toString());
+      }
+      sync();
+    }
 
     function sync() {
-      var sm = D.stateMultipliers[state.stateCode] || 1;
+      var sm = state.stateCode === "US" ? 1 : (D.stateMultipliers[state.stateCode] || 1);
+      var where = state.stateCode === "US" ? "U.S. average" : (STATE_NAMES[state.stateCode] || state.stateCode) + " prices";
       var total = { low: 0, typical: 0, high: 0 };
       var rows = [];
       Object.keys(state.items).forEach(function (k) {
-        if (!state.items[k]) return;
+        if (!state.items[k] || !procs[k]) return;
         var p = procs[k];
         var c = { low: p.low * sm, typical: p.typical * sm, high: p.high * sm };
         total = combine(total, c);
@@ -644,41 +713,118 @@
       });
       results.innerHTML = "";
       results.appendChild(el("h2", null, "Estimated bill"));
+      if (!rows.length) {
+        results.appendChild(el("p", { class: "vb-empty" }, "Tick the procedures your vet mentioned to see a low, typical and high cost."));
+        bar.update(null);
+        return;
+      }
       results.appendChild(el("div", { class: "result-headline" }, [
-        el("span", { class: "amount" }, fmt(total.typical))
+        el("span", { class: "amount" }, fmt(total.typical)),
+        el("span", { class: "range" }, "typical, " + where)
       ]));
       results.appendChild(rangeBarEl(total.low, total.typical, total.high));
-      if (rows.length) {
-        var wrap = el("div", { class: "breakdown" });
-        var tbl = el("table");
-        tbl.appendChild(el("thead", null, el("tr", null, [
-          el("th", null, "Line item"),
-          el("th", { class: "num" }, "Low"),
-          el("th", { class: "num" }, "Typical"),
-          el("th", { class: "num" }, "High")
-        ])));
-        var tb = el("tbody");
-        rows.forEach(function (r) {
-          tb.appendChild(el("tr", null, [
-            el("td", null, r.name),
-            el("td", { class: "num" }, fmt(r.c.low)),
-            el("td", { class: "num" }, fmt(r.c.typical)),
-            el("td", { class: "num" }, fmt(r.c.high))
-          ]));
-        });
-        tbl.appendChild(tb);
-        wrap.appendChild(tbl);
-        results.appendChild(wrap);
-      }
-      results.appendChild(el("div", { class: "disclaimer" }, "Educational estimate only. Confirm with a written estimate from your veterinarian."));
+      var wrap = el("div", { class: "breakdown" });
+      var tbl = el("table");
+      tbl.appendChild(el("thead", null, el("tr", null, [
+        el("th", null, "Line item"),
+        el("th", { class: "num" }, "Low"),
+        el("th", { class: "num" }, "Typical"),
+        el("th", { class: "num" }, "High")
+      ])));
+      var tb = el("tbody");
+      rows.forEach(function (r) {
+        tb.appendChild(el("tr", null, [
+          el("td", null, r.name),
+          el("td", { class: "num" }, fmt(r.c.low)),
+          el("td", { class: "num" }, fmt(r.c.typical)),
+          el("td", { class: "num" }, fmt(r.c.high))
+        ]));
+      });
+      tbl.appendChild(tb);
+      wrap.appendChild(tbl);
+      results.appendChild(wrap);
+      results.appendChild(el("div", { class: "disclaimer" }, "Planning estimate, not a vet quote. Ask your clinic for a written, itemized estimate before treatment."));
+
+      var actions = el("div", { class: "result-actions" });
+      var copyBtn = el("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: function () {
+        var txt = ["Vet bill estimate (" + where + ")"].concat(rows.map(function (r) {
+          return "- " + r.name + ": " + fmt(r.c.low) + " to " + fmt(r.c.high) + " (typical " + fmt(r.c.typical) + ")";
+        }), ["Total: " + fmt(total.low) + " to " + fmt(total.high) + " (typical " + fmt(total.typical) + ")",
+             "Planning estimate from PetPlanWise, not a vet quote: " + location.origin + location.pathname]).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copyBtn.textContent = "Copied";
+            track("estimate_copied", { type: "vet-bill" });
+            setTimeout(function () { copyBtn.textContent = "Copy estimate"; }, 1800);
+          }).catch(function () { copyBtn.textContent = "Copy failed"; });
+        }
+      } }, "Copy estimate");
+      actions.appendChild(copyBtn);
+      actions.appendChild(el("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: function () {
+        track("estimate_printed", { type: "vet-bill" }); window.print();
+      } }, "Print for your vet"));
+      results.appendChild(actions);
+      results.appendChild(cantPayEl());
+      bar.update(fmt(total.typical), fmt(total.low) + " – " + fmt(total.high));
     }
+    renderList();
     sync();
+  }
+
+  /* "What if I can't pay this?" — the next step for anyone looking at a bill
+     they can't cover. Links only; no figures here, so nothing goes stale. */
+  function cantPayEl() {
+    var d = el("details", { class: "cant-pay" });
+    d.appendChild(el("summary", null, "What if I can't pay this?"));
+    var ul = el("ul");
+    [
+      ["Ask for an itemized estimate", " and which items can wait, be staged, or be done as outpatient care."],
+      ["Ask about a payment plan.", " Many clinics offer one, especially for established clients."],
+      ["Compare financing before you sign.", null, "/guides/pet-insurance-vs-carecredit/", "Pet financing vs. insurance"],
+      ["Look for lower-cost care:", " nonprofit clinics, shelters and veterinary schools.", "/guides/affordable-vet-near-me/", "Affordable vet options"]
+    ].forEach(function (it) {
+      var li = el("li", null, [el("strong", null, it[0])]);
+      if (it[1]) li.appendChild(document.createTextNode(it[1]));
+      if (it[2]) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("a", { href: it[2] }, it[3])); }
+      ul.appendChild(li);
+    });
+    d.appendChild(ul);
+    d.addEventListener("toggle", function () { if (d.open) track("cant_pay_open", {}); });
+    return d;
+  }
+
+  /* Phone-only summary bar: while the form is on screen but the result panel
+     is not, show the current typical figure pinned to the bottom of the view. */
+  function stickyBar(host, results) {
+    var b = el("button", { type: "button", class: "calc-sticky", hidden: "hidden", onclick: function () {
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    } });
+    var main = el("span", { class: "calc-sticky-amt" });
+    var sub = el("span", { class: "calc-sticky-rng" });
+    b.appendChild(el("span", { class: "calc-sticky-lbl" }, "Estimate"));
+    b.appendChild(main); b.appendChild(sub);
+    b.appendChild(el("span", { class: "calc-sticky-go" }, "View"));
+    host.appendChild(b);
+    var hostIn = false, resIn = false, has = false;
+    function show() { b.hidden = !(has && hostIn && !resIn); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { hostIn = e[0].isIntersecting; show(); }).observe(host);
+      new IntersectionObserver(function (e) { resIn = e[0].isIntersecting; show(); }, { threshold: 0.25 }).observe(results);
+    }
+    return { update: function (amt, rng) {
+      has = !!amt;
+      if (amt) {
+        if (main.textContent && main.textContent !== amt) { b.classList.remove("is-bump"); void b.offsetWidth; b.classList.add("is-bump"); }
+        main.textContent = amt; sub.textContent = rng || "";
+      }
+      show();
+    } };
   }
 
   function mountEmergency(host) {
     var scen = D.emergencyScenarios || {};
     var keys = Object.keys(scen);
-    var state = { selected: keys[1] || keys[0], stateCode: "TX", insurance: "no" };
+    var state = { selected: keys[1] || keys[0], stateCode: "US", insurance: "no" };
 
     var form = el("div", { class: "calc-form" });
     form.appendChild(el("h2", null, "Emergency scenario"));
@@ -696,7 +842,7 @@
 
     function sync() {
       var p = scen[state.selected];
-      var m = D.stateMultipliers[state.stateCode] || 1;
+      var m = (D.stateMultipliers || {})[state.stateCode] || 1;
       var cost = { low: p.low * m, typical: p.typical * m, high: p.high * m };
       var oop = cost, savings = null;
       if (state.insurance === "yes") {
@@ -784,13 +930,19 @@
         stat("OOP with insurance", fmt(oopWith)),
         stat("OOP without", fmt(oopWithout))
       ]));
+      // the partner slot under this tool only switches on when insurance wins
+      var verdict = winner === "Insurance" ? "insurance" : "savings";
+      if (document.body.getAttribute("data-ins-verdict") !== verdict) {
+        document.body.setAttribute("data-ins-verdict", verdict);
+        document.dispatchEvent(new CustomEvent("ppw:ins-verdict"));
+      }
     }
     setDefaultPremium();
     rerender();
   }
 
   function mountGeneral(host, prefill) {
-    var opts = Object.assign({ species: "dog", size: "medium", stage: "adult", state: "TX", lifestyle: "standard", insurance: "no", indoor: "indoor" }, prefill || {});
+    var opts = Object.assign({ species: "dog", size: "medium", stage: "adult", state: "US", lifestyle: "standard", insurance: "no", indoor: "indoor" }, prefill || {});
     var form = el("div", { class: "calc-form" });
     form.appendChild(el("h2", null, "Quick estimate"));
     form.appendChild(formField("Pet", chips([["dog","Dog"],["cat","Cat"]], opts.species, function (v) { opts.species = v; redraw(); sync(); })));
@@ -841,7 +993,7 @@
   function mountHomeHero(host, prefill) {
     var opts = Object.assign({
       species: "dog", size: "medium", stage: "adult",
-      state: "TX", lifestyle: "standard", insurance: "no", indoor: "indoor"
+      state: "US", lifestyle: "standard", insurance: "no", indoor: "indoor"
     }, prefill || {});
 
     /* Result panel — stays separate from form, both rendered in two-col grid */

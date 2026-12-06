@@ -1,26 +1,60 @@
-key,name,low,typical,high,species,emergency_note,source_url,last_reviewed
-physical_exam,Wellness physical (annual),80,150,300,any,,https://www.aaha.org/resources/,2026-05
-vaccines,Core vaccines (annual),80,200,400,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-dental_cleaning,Dental cleaning,200,600,1200,any,,https://avdc.org/,2026-05
-microchip,Microchip insertion,25,60,150,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-spay_neuter,Spay / neuter,200,600,1500,any,,https://www.aaha.org/resources/,2026-05
-xray,X-ray (single view),80,200,500,any,,https://www.acvr.org/,2026-05
-ultrasound,Ultrasound,200,500,1000,any,,https://www.acvr.org/,2026-05
-blood_work,Blood work / panel,80,250,600,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-urinalysis,Urinalysis,50,150,300,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-antibiotics,Antibiotic course,30,100,300,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-pain_relief,Pain management (week),20,80,200,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-thyroid_meds,Thyroid medication (month),15,50,150,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-emergency_exam,ER exam (after hours),100,200,400,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-wound_repair,Wound / laceration repair,400,1100,2800,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-toxin_ingestion,Toxin ingestion treatment,250,1100,4500,any,Call ASPCA Poison Control 888-426-4435 or your nearest ER immediately.,https://www.carecredit.com/vetmed/costs/,2026-05
-foreign_object,Foreign object removal,800,3500,8000,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-urinary_blockage,Urinary blockage (cat),1200,2800,5500,cat,A blocked male cat is a life-threatening emergency. Go to the ER now.,https://www.carecredit.com/vetmed/costs/,2026-05
-broken_bone,Fracture repair,800,3500,7500,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-bloat_gdv,Bloat / GDV surgery,1800,5000,10000,dog,Bloat is a surgical emergency. Do not delay.,https://www.carecredit.com/vetmed/costs/,2026-05
-parvo,Parvo treatment (puppy),600,2200,6500,dog,Suspected parvo in unvaccinated puppies — call your vet immediately.,https://www.carecredit.com/vetmed/costs/,2026-05
-hbc,Hit-by-car trauma,1000,4000,12000,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-seizure_workup,Seizure diagnostics,500,1400,3500,any,,https://www.carecredit.com/vetmed/costs/,2026-05
-heatstroke,Heatstroke treatment,400,1500,4500,any,"Move to shade, apply cool (not cold) water, drive to ER.",https://www.carecredit.com/vetmed/costs/,2026-05
-acl_surgery,ACL/CCL surgery (dog),2000,4500,7500,dog,,https://www.carecredit.com/vetmed/costs/,2026-05
-ivdd_surgery,IVDD spinal surgery,3500,7000,12000,dog,,https://www.acvim.org/,2026-05
+key,name,low,typical,high,species,emergency_note,source_url,last_reviewed,group
+physical_exam,Wellness physical (annual),80,150,300,any,,https://www.aaha.org/resources/,2026-05,Routine care
+vaccines,Core vaccines (annual),80,200,400,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Routine care
+dental_cleaning,Dental cleaning,200,600,1200,any,,https://avdc.org/,2026-05,Dental
+microchip,Microchip insertion,25,60,150,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Routine care
+spay_neuter,Spay / neuter,200,600,1500,any,,https://www.aaha.org/resources/,2026-05,Surgery
+xray,X-ray (single view),80,200,500,any,,https://www.acvr.org/,2026-05,Tests and imaging
+ultrasound,Ultrasound,200,500,1000,any,,https://www.acvr.org/,2026-05,Tests and imaging
+blood_work,Blood work / panel,80,250,600,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Tests and imaging
+urinalysis,Urinalysis,50,150,300,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Tests and imaging
+antibiotics,Antibiotic course,30,100,300,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Medication
+pain_relief,Pain management (week),20,80,200,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Medication
+thyroid_meds,Thyroid medication (month),15,50,150,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Medication
+emergency_exam,ER exam (after hours),100,200,400,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+wound_repair,Wound / laceration repair,400,1100,2800,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+toxin_ingestion,Toxin ingestion treatment,250,1100,4500,any,Call ASPCA Poison Control 888-426-4435 or your nearest ER immediately.,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+foreign_object,Foreign object removal,800,3500,8000,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Surgery
+urinary_blockage,Urinary blockage (cat),1200,2800,5500,cat,A blocked male cat is a life-threatening emergency. Go to the ER now.,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+broken_bone,Fracture repair,800,3500,7500,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Surgery
+bloat_gdv,Bloat / GDV surgery,1800,5000,10000,dog,Bloat is a surgical emergency. Do not delay.,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+parvo,Parvo treatment (puppy),600,2200,6500,dog,Suspected parvo in unvaccinated puppies — call your vet immediately.,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+hbc,Hit-by-car trauma,1000,4000,12000,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+seizure_workup,Seizure diagnostics,500,1400,3500,any,,https://www.carecredit.com/vetmed/costs/,2026-05,Tests and imaging
+heatstroke,Heatstroke treatment,400,1500,4500,any,"Move to shade, apply cool (not cold) water, drive to ER.",https://www.carecredit.com/vetmed/costs/,2026-05,Emergency
+acl_surgery,ACL/CCL surgery (dog),2000,4500,7500,dog,,https://www.carecredit.com/vetmed/costs/,2026-05,Surgery
+ivdd_surgery,IVDD spinal surgery,3500,7000,12000,dog,,https://www.acvim.org/,2026-05,Surgery
+exam_only,Exam fee only,45,65,80,any,,https://www.bls.gov/cpi/,2026-12,Routine care
+vaccines_cat_year,"Vaccines, adult cat (per year)",60,110,160,cat,,https://www.aaha.org/resources/2020-aahaaafp-feline-vaccination-guidelines/,2026-12,Routine care
+vaccines_dog_year,"Vaccines, adult dog (per year)",80,190,300,dog,,https://www.aaha.org/resources/2022-aaha-canine-vaccination-guidelines/,2026-12,Routine care
+spay_private_cat,"Spay, private vet (cat)",200,350,500,cat,,https://www.aspca.org/pet-care/general-pet-care/spayneuter-your-pet,2026-12,Surgery
+neuter_private_dog,"Neuter, private vet (dog)",150,325,500,dog,,https://www.aspca.org/pet-care/general-pet-care/spayneuter-your-pet,2026-12,Surgery
+xray_region_cat,"X-ray, one region (cat)",100,250,400,cat,,https://www.bls.gov/cpi/,2026-12,Tests and imaging
+xray_region_dog,"X-ray, one region (dog)",100,220,450,dog,,https://www.bls.gov/cpi/,2026-12,Tests and imaging
+ultrasound_abdominal,Abdominal ultrasound,250,500,800,any,,https://www.merckvetmanual.com/,2026-12,Tests and imaging
+mri,MRI scan,1500,2500,3500,any,,https://www.merckvetmanual.com/,2026-12,Tests and imaging
+ct_scan,CT scan,1000,1750,2500,any,,https://www.merckvetmanual.com/,2026-12,Tests and imaging
+allergy_testing,Allergy testing (dog),200,600,1000,dog,,https://www.merckvetmanual.com/,2026-12,Tests and imaging
+cancer_diagnosis,"Cancer diagnosis (biopsy, staging)",500,1000,1500,any,,https://www.vet.cornell.edu/departments-centers-and-institutes/sprecher-institute-comparative-cancer-research,2026-12,Tests and imaging
+histopathology,Histopathology on removed tissue,150,225,300,any,,https://www.merckvetmanual.com/,2026-12,Tests and imaging
+sedation,Sedation (light to heavy),40,220,400,any,,https://www.aaha.org/aaha-guidelines/2020-aaha-anesthesia-and-monitoring-guidelines-for-dogs-and-cats/,2026-12,Tests and imaging
+anesthesia,General anesthesia (anesthesia portion),90,395,700,any,,https://www.aaha.org/aaha-guidelines/2020-aaha-anesthesia-and-monitoring-guidelines-for-dogs-and-cats/,2026-12,Surgery
+ear_infection,Ear infection visit,80,200,400,any,,https://www.merckvetmanual.com/,2026-12,Medication
+uti_dog,UTI treatment (dog),150,400,650,dog,,https://www.merckvetmanual.com/,2026-12,Medication
+abscess_cat,Abscess treatment (cat),300,600,2000,cat,,https://www.cornell.edu/,2026-12,Medication
+dental_extraction_cat,Tooth extraction (cat),150,300,1500,cat,,https://www.merckvetmanual.com/,2026-12,Dental
+tumor_removal_cat,Tumor removal (cat),500,1500,4000,cat,,https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/mammary-tumors,2026-12,Surgery
+tumor_removal_dog,Tumor removal (dog),200,1000,3500,dog,,https://www.merckvetmanual.com/,2026-12,Surgery
+acl_cat,"ACL/CCL repair, extracapsular (cat)",1200,1800,3000,cat,,https://www.merckvetmanual.com/,2026-12,Surgery
+fho_surgery,"Hip surgery, FHO (per hip)",1000,2000,3500,any,,https://www.acvs.org/small-animal/canine-hip-dysplasia/,2026-12,Surgery
+hip_replacement_dog,"Total hip replacement (dog, per hip)",4500,5750,7000,dog,,https://www.acvs.org/small-animal/canine-hip-dysplasia/,2026-12,Surgery
+cherry_eye,Cherry eye surgery (per eye),300,850,2500,dog,,https://www.acvo.org/common-conditions,2026-12,Surgery
+c_section_planned,"C-section, planned (dog)",700,1300,2000,dog,,https://www.acvs.org/small-animal/,2026-12,Surgery
+c_section_emergency,"C-section, emergency (dog)",1500,2500,4000,dog,,https://www.acvs.org/small-animal/,2026-12,Emergency
+parvo_hospital,"Parvo hospital stay, 3-5 days (dog)",1000,1800,3500,dog,,https://www.avma.org/resources/pet-owners/petcare/canine-parvovirus,2026-12,Emergency
+heartworm,Heartworm treatment (dog),600,1000,3000,dog,,https://www.heartwormsociety.org/,2026-12,Ongoing condition
+chemo_cat,Chemotherapy course (cat),2000,5000,8000,cat,,https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center,2026-12,Ongoing condition
+diabetes_cat_month,"Diabetes management (cat, per month)",100,200,300,cat,,https://www.aaha.org/aaha-guidelines/diabetes-management/,2026-12,Ongoing condition
+kidney_cat_year,"Kidney disease care (cat, per year)",600,2050,3500,cat,,https://www.aaha.org/aaha-guidelines/2021-aaha-aafp-feline-life-stage-guidelines/,2026-12,Ongoing condition
+hyperthyroid_workup,Hyperthyroidism workup (cat),200,300,400,cat,,https://www.merckvetmanual.com/,2026-12,Tests and imaging
+radioiodine,Radioiodine therapy (cat),1500,2000,2500,cat,,https://www.merckvetmanual.com/,2026-12,Ongoing condition
