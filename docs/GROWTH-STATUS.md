@@ -86,6 +86,8 @@ DR 0, even 5–10 quality ones visibly move rankings.
     scaled-content / quality-signal liability for a DR-0 domain.
   - *How:* `noindex,follow` on all 150 (`scripts/prune-breed-state.js`) +
     removed `sitemap-breed-state.xml` from the index and deleted it. **Reversible.**
+  - *Retired 2026-12-06:* zero GSC clicks/impressions, so all 150 were deleted and
+    301-redirected to their breed pages (`scripts/retire-breed-state-2026-12.js`).
   - *Future:* re-launch a **focused, differentiated** subset (top ~15–20 demand
     combos, with real per-state data) once DR > 0 and core pages rank. Not before.
 - **P1a — Sitemap parity.** Added the 17 indexable standalone breeds that were in

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206f" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206g" />
 
   <style id="home-page-styles">
   /* ============================================================
@@ -288,9 +288,9 @@
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost to own a dog?","acceptedAnswer":{"@type":"Answer","text":"Most U.S. dog owners spend $1,200–$4,500 per year. Size, breed, age, and lifestyle drive most of the variation."}},{"@type":"Question","name":"How much does it cost to own a cat?","acceptedAnswer":{"@type":"Answer","text":"Cats typically cost $700–$2,000 per year."}},{"@type":"Question","name":"How accurate are these calculators?","acceptedAnswer":{"@type":"Answer","text":"They reflect current national survey averages and peer-reviewed price data, then add state, breed, age, and lifestyle adjustments. Each result shows a low / typical / high range so you see the spread rather than a falsely precise single number. For important decisions, get a written quote from your vet."}},{"@type":"Question","name":"Do you collect any personal data?","acceptedAnswer":{"@type":"Answer","text":"No. The calculators run entirely in your browser. We don't ask for an email, we don't track you across the web, and your inputs never leave your device."}},{"@type":"Question","name":"How often are the numbers updated?","acceptedAnswer":{"@type":"Answer","text":"We review every cost table at least quarterly against AVMA, NAPHIA, BLS CPI, and Banfield's State of Pet Health. Last full review: December 2026."}},{"@type":"Question","name":"Should I get pet insurance?","acceptedAnswer":{"@type":"Answer","text":"Insurance is most useful as protection against large unexpected accident or illness bills. If your pet has even one major event over its lifetime, insurance often pays back many times over. Healthy pets may come out ahead with self-savings — use the Insurance vs Savings calculator to model both for your specific case."}}]}</script>
 
-  <script src="/assets/data/csv-loader-20261206f.js" defer></script>
-  <script src="/assets/js/layout-20261206f.js" defer></script>
-  <script src="/assets/js/calculator-20261206f.js" defer></script>
+  <script src="/assets/data/csv-loader-20261206g.js" defer></script>
+  <script src="/assets/js/layout-20261206g.js" defer></script>
+  <script src="/assets/js/calculator-20261206g.js" defer></script>
 </head>
 
 <body class="hp-page">
@@ -301,7 +301,7 @@
     <div class="hp-container">
       <h1 class="hp-h1">How much does a pet really cost?</h1>
       <p class="hp-lede">Low, typical and high cost ranges for owning a dog or cat, built from published veterinary price data and U.S. averages. Planning numbers, not a vet quote.</p>
-      <a class="hp-strip" href="#hp-result">Typical cost now: <strong id="hp-strip-amt">$177</strong>/month <span id="hp-strip-rng">(low $62, high $523)</span></a>
+      <a class="hp-strip" href="#hp-result">Typical cost now: <strong id="hp-strip-amt">$158</strong>/month <span id="hp-strip-rng">(low $58, high $511)</span></a>
 
       <div class="hp-grid">
         <!-- LEFT: form -->
@@ -312,11 +312,11 @@
             <label class="hp-label">Pet Type</label>
             <div class="hp-pet-row">
               <button type="button" class="hp-pet-btn is-active" data-species="dog" aria-pressed="true">
-                <img class="hp-pet-ico" src="/assets/images/pet-dog.webp?v=20261206f" alt="" width="56" height="56" />
+                <img class="hp-pet-ico" src="/assets/images/pet-dog.webp?v=20261206g" alt="" width="56" height="56" />
                 <span class="lbl">Dog</span>
               </button>
               <button type="button" class="hp-pet-btn" data-species="cat" aria-pressed="false">
-                <img class="hp-pet-ico" src="/assets/images/pet-cat.webp?v=20261206f" alt="" width="56" height="56" />
+                <img class="hp-pet-ico" src="/assets/images/pet-cat.webp?v=20261206g" alt="" width="56" height="56" />
                 <span class="lbl">Cat</span>
               </button>
             </div>
@@ -362,13 +362,13 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
               Monthly Cost Estimate
             </div>
-            <span class="hp-est-amount" id="hp-monthly">$177</span><span class="hp-est-per">/month</span>
+            <span class="hp-est-amount" id="hp-monthly">$158</span><span class="hp-est-per">/month</span>
             <div class="hp-range" aria-hidden="true">
-              <div class="hp-range-track"><span class="hp-range-marker" id="hp-range-marker" data-v="$177" style="left:24.9%"></span></div>
+              <div class="hp-range-track"><span class="hp-range-marker" id="hp-range-marker" data-v="$158" style="left:22.1%"></span></div>
             </div>
             <div class="hp-est-range">
-              <span>Low: <strong id="hp-low">$62</strong></span>
-              <span>High: <strong id="hp-high">$523</strong></span>
+              <span>Low: <strong id="hp-low">$58</strong></span>
+              <span>High: <strong id="hp-high">$511</strong></span>
             </div>
             <div class="hp-est-ins" id="hp-ins-line" hidden>
               <span class="hp-ins-icon" aria-hidden="true">+</span>
@@ -377,8 +377,8 @@
           </div>
 
           <div class="hp-cards">
-            <div class="hp-card"><div class="k">Annual Cost</div><div class="v" id="hp-annual">$2,120</div></div>
-            <div class="hp-card"><div class="k" id="hp-life-k">Lifetime (12 yr)</div><div class="v" id="hp-lifetime">$28,043</div></div>
+            <div class="hp-card"><div class="k">Annual Cost</div><div class="v" id="hp-annual">$1,900</div></div>
+            <div class="hp-card"><div class="k" id="hp-life-k">Lifetime (12 yr)</div><div class="v" id="hp-lifetime">$25,185</div></div>
           </div>
 
           <div class="hp-drivers">
@@ -547,7 +547,7 @@
   <section>
     <div class="hp-container">
       <div class="hp-why">
-        <span class="hp-why-img" style="background-image: url('/breeds/labrador-retriever-cost/hero.webp?v=20261206f'); background-size: cover; background-position: center;" role="img" aria-label="A Labrador Retriever"></span>
+        <span class="hp-why-img" style="background-image: url('/breeds/labrador-retriever-cost/hero.webp?v=20261206g'); background-size: cover; background-position: center;" role="img" aria-label="A Labrador Retriever"></span>
         <div class="hp-why-body">
           <h2>Why plan for pet costs?</h2>
           <p>Food and routine care are predictable. Emergencies are not: one surgery can cost more than a year of everything else. Knowing the range ahead of time lets you set aside the right amount, or decide whether insurance makes sense.</p>

@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206f" />
-  <script src="/assets/js/layout-20261206f.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206g" />
+  <script src="/assets/js/layout-20261206g.js" defer></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -54,7 +54,8 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
       <li><strong>AVMA</strong> — U.S. Pet Ownership and Demographics Sourcebook</li>
       <li><strong>ASPCA</strong> — Annual cost-of-pet-ownership estimates</li>
       <li><strong>BLS CPI</strong> — Veterinary services index, regional breakdowns</li>
-      <li><strong>NAPHIA</strong> — 2024 State of the Industry (pet insurance premiums)</li>
+      <li><strong>BEA and BLS OEWS</strong> — Regional price parities (2024) and veterinary technician wages by state (May 2025), for state multipliers</li>
+      <li><strong>NAPHIA</strong> — 2026 State of the Industry (pet insurance premiums)</li>
       <li><strong>Synchrony</strong> — Lifetime of Care studies (cats and dogs)</li>
       <li><strong>Banfield Pet Hospital</strong> — State of Pet Health</li>
       <li><strong>AAHA / AVDC</strong> — Veterinary care guidelines (dental, anesthesia)</li>
@@ -67,7 +68,7 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
 
     <h2>What we deliberately don't do</h2>
     <ul>
-      <li>We don't publish ZIP-level prices as if they're exact. State multipliers approximate vet labor cost-of-living differences.</li>
+      <li>We don't publish ZIP-level prices as if they're exact. State multipliers blend regional price levels with veterinary technician wages; they are state averages, not local prices.</li>
       <li>We don't give veterinary or financial advice. Estimates are educational only.</li>
       <li>We don't accept paid placements from insurance carriers. Affiliate links (when we add them) are clearly labeled.</li>
       <li>We don't pretend a single dataset captures every breed, every clinic, or every individual pet's situation.</li>
@@ -89,17 +90,17 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
     <table class="cost-table">
       <thead><tr><th>Category</th><th class="num">Low</th><th class="num">Typical</th><th class="num">High</th><th>Source</th></tr></thead>
       <tbody>
-        <tr><td>Food</td><td class="num">$240</td><td class="num">$480</td><td class="num">$1,200</td><td>AVMA + ASPCA</td></tr>
-        <tr><td>Treats</td><td class="num">$60</td><td class="num">$120</td><td class="num">$300</td><td>APPA</td></tr>
-        <tr><td>Routine vet</td><td class="num">$150</td><td class="num">$300</td><td class="num">$600</td><td>AAHA + Banfield</td></tr>
-        <tr><td>Vaccines</td><td class="num">$80</td><td class="num">$150</td><td class="num">$300</td><td>AAHA</td></tr>
-        <tr><td>Preventatives (flea/tick/heartworm)</td><td class="num">$120</td><td class="num">$240</td><td class="num">$420</td><td>AVMA + American Heartworm Society</td></tr>
-        <tr><td>Grooming</td><td class="num">$0</td><td class="num">$240</td><td class="num">$1,200</td><td>APPA</td></tr>
-        <tr><td>Training</td><td class="num">$0</td><td class="num">$150</td><td class="num">$900</td><td>APPA</td></tr>
-        <tr><td>Boarding</td><td class="num">$0</td><td class="num">$240</td><td class="num">$900</td><td>APPA</td></tr>
-        <tr><td>Pet insurance (optional)</td><td class="num">$300</td><td class="num">$836</td><td class="num">$1,350</td><td>NAPHIA 2026 (about $70/mo dogs)</td></tr>
-        <tr><td>Supplies</td><td class="num">$80</td><td class="num">$180</td><td class="num">$420</td><td>APPA</td></tr>
-        <tr><td>License</td><td class="num">$10</td><td class="num">$20</td><td class="num">$40</td><td>Municipal averages</td></tr>
+        <tr><td>Food</td><td class="num">$240</td><td class="num">$420</td><td class="num">$1,200</td><td><a href="https://www.iii.org/fact-statistic/facts-statistics-pet-ownership-and-insurance" rel="noopener" target="_blank">APPA 2024-2025 survey (via Insurance Information Institute)</a></td></tr>
+        <tr><td>Treats</td><td class="num">$60</td><td class="num">$80</td><td class="num">$300</td><td><a href="https://www.iii.org/fact-statistic/facts-statistics-pet-ownership-and-insurance" rel="noopener" target="_blank">APPA 2024-2025 survey (via Insurance Information Institute)</a></td></tr>
+        <tr><td>Routine vet</td><td class="num">$100</td><td class="num">$180</td><td class="num">$450</td><td><a href="https://www.iii.org/fact-statistic/facts-statistics-pet-ownership-and-insurance" rel="noopener" target="_blank">APPA total vet spend minus our vaccine figure</a></td></tr>
+        <tr><td>Vaccines</td><td class="num">$80</td><td class="num">$150</td><td class="num">$300</td><td>Our estimate (no public source states a comparable figure)</td></tr>
+        <tr><td>Preventatives (flea/tick/heartworm)</td><td class="num">$120</td><td class="num">$240</td><td class="num">$420</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
+        <tr><td>Grooming</td><td class="num">$0</td><td class="num">$240</td><td class="num">$1,200</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
+        <tr><td>Training</td><td class="num">$0</td><td class="num">$150</td><td class="num">$900</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
+        <tr><td>Boarding</td><td class="num">$0</td><td class="num">$240</td><td class="num">$900</td><td>Our estimate (no public source states a comparable figure)</td></tr>
+        <tr><td>Pet insurance (optional)</td><td class="num">$300</td><td class="num">$840</td><td class="num">$1,080</td><td><a href="https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf" rel="noopener" target="_blank">NAPHIA 2026 average premium</a></td></tr>
+        <tr><td>Supplies</td><td class="num">$80</td><td class="num">$180</td><td class="num">$420</td><td>Our estimate (no public source states a comparable figure)</td></tr>
+        <tr><td>License</td><td class="num">$10</td><td class="num">$20</td><td class="num">$40</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
       </tbody>
     </table>
     <p class="muted text-sm">Multipliers (size, age, state, lifestyle, breed) are applied on top of these base ranges. See <a href="/sources/">sources</a> for citations.</p>
@@ -108,16 +109,16 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
     <table class="cost-table">
       <thead><tr><th>Category</th><th class="num">Low</th><th class="num">Typical</th><th class="num">High</th><th>Source</th></tr></thead>
       <tbody>
-        <tr><td>Food</td><td class="num">$180</td><td class="num">$360</td><td class="num">$720</td><td>AVMA + ASPCA</td></tr>
-        <tr><td>Treats</td><td class="num">$40</td><td class="num">$80</td><td class="num">$180</td><td>APPA</td></tr>
-        <tr><td>Litter</td><td class="num">$120</td><td class="num">$240</td><td class="num">$480</td><td>APPA</td></tr>
-        <tr><td>Routine vet</td><td class="num">$120</td><td class="num">$240</td><td class="num">$480</td><td>AAHA/AAFP feline guidelines</td></tr>
-        <tr><td>Vaccines</td><td class="num">$60</td><td class="num">$100</td><td class="num">$220</td><td>AAHA/AAFP</td></tr>
-        <tr><td>Preventatives</td><td class="num">$80</td><td class="num">$160</td><td class="num">$280</td><td>AVMA</td></tr>
-        <tr><td>Dental</td><td class="num">$0</td><td class="num">$100</td><td class="num">$600</td><td>AVDC + AAHA dental guidelines</td></tr>
-        <tr><td>Pet insurance (optional)</td><td class="num">$240</td><td class="num">$435</td><td class="num">$780</td><td>NAPHIA 2026 (about $36/mo cats)</td></tr>
-        <tr><td>Supplies</td><td class="num">$60</td><td class="num">$120</td><td class="num">$280</td><td>APPA</td></tr>
-        <tr><td>Grooming</td><td class="num">$0</td><td class="num">$60</td><td class="num">$300</td><td>APPA</td></tr>
+        <tr><td>Food</td><td class="num">$180</td><td class="num">$310</td><td class="num">$720</td><td><a href="https://www.iii.org/fact-statistic/facts-statistics-pet-ownership-and-insurance" rel="noopener" target="_blank">APPA 2024-2025 survey (via Insurance Information Institute)</a></td></tr>
+        <tr><td>Treats</td><td class="num">$35</td><td class="num">$55</td><td class="num">$180</td><td><a href="https://www.iii.org/fact-statistic/facts-statistics-pet-ownership-and-insurance" rel="noopener" target="_blank">APPA 2024-2025 survey (via Insurance Information Institute)</a></td></tr>
+        <tr><td>Litter</td><td class="num">$120</td><td class="num">$210</td><td class="num">$480</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
+        <tr><td>Routine vet</td><td class="num">$50</td><td class="num">$80</td><td class="num">$300</td><td><a href="https://www.iii.org/fact-statistic/facts-statistics-pet-ownership-and-insurance" rel="noopener" target="_blank">APPA total vet spend minus our vaccine figure</a></td></tr>
+        <tr><td>Vaccines</td><td class="num">$60</td><td class="num">$100</td><td class="num">$220</td><td>Our estimate (no public source states a comparable figure)</td></tr>
+        <tr><td>Preventatives (flea/tick/heartworm)</td><td class="num">$80</td><td class="num">$160</td><td class="num">$280</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
+        <tr><td>Dental</td><td class="num">$0</td><td class="num">$100</td><td class="num">$600</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
+        <tr><td>Pet insurance (optional)</td><td class="num">$240</td><td class="num">$420</td><td class="num">$720</td><td><a href="https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf" rel="noopener" target="_blank">NAPHIA 2026 average premium</a></td></tr>
+        <tr><td>Supplies</td><td class="num">$60</td><td class="num">$120</td><td class="num">$280</td><td>Our estimate (no public source states a comparable figure)</td></tr>
+        <tr><td>Grooming</td><td class="num">$0</td><td class="num">$60</td><td class="num">$300</td><td>Our estimate (no public source states a comparable figure)</td></tr>
       </tbody>
     </table>
 
@@ -126,8 +127,8 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
       <li><strong>Size (dogs only):</strong> toy 0.70 · small 0.85 · medium 1.00 · large 1.25 · giant 1.55 — scales food, grooming, boarding, preventatives, supplies, vaccines, and routine vet.</li>
       <li><strong>Age stage:</strong> puppy/kitten 1.10–1.15 default with vaccine multipliers 2.10–2.20 in the first year; senior 1.05 default with routine-vet escalation to 1.50–1.60.</li>
       <li><strong>Lifestyle:</strong> basic 0.80 · standard 1.00 · premium 1.40 default. Category-specific overrides (e.g. premium grooming 2.00, premium training 2.20) are applied where the spend gap is meaningful.</li>
-      <li><strong>State:</strong> 0.88 (MS) to 1.32 (DC). Applied only to cost-of-living-sensitive categories: routine vet, vaccines, grooming, boarding, insurance, spay/neuter.</li>
-      <li><strong>City:</strong> optional metro override (e.g. Manhattan 1.45) replaces the state multiplier when chosen.</li>
+      <li><strong>State:</strong> 0.81 (LA) to 1.22 (DC). Each is half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Applied only to cost-of-living-sensitive categories: routine vet, vaccines, grooming, boarding, insurance, spay/neuter.</li>
+      <li><strong>City:</strong> optional metro override (e.g. Manhattan 1.29) replaces the state multiplier when chosen. City values are our estimates.</li>
       <li><strong>Breed:</strong> a health-risk multiplier from <code>breeds.csv</code> (e.g. French Bulldog 1.55, Bulldog 1.70) scales routine_vet to reflect known breed-typical conditions. Sources: OFA, AKC Canine Health Foundation, Royal Veterinary College BOAS research.</li>
     </ul>
     <p class="muted text-sm">Multipliers compound. A premium-lifestyle giant senior dog in Manhattan will see annual cost roughly 3.5–4× the small adult standard-lifestyle Texas baseline. That matches real-world spread observed in Synchrony's Lifetime of Care studies.</p>

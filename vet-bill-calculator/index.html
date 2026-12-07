@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vet Bill Calculator: Vet Cost Estimator by State (2026)</title>
-  <meta name="description" content="Budget $150–$600 a year for a dog's routine vet care, $120–$480 for a cat. Add exams, X-rays, bloodwork or dental to estimate any vet bill by state." />
-  <meta property="og:description" content="Budget $150–$600 a year for a dog's routine vet care, $120–$480 for a cat. Add exams, X-rays, bloodwork or dental to estimate any vet bill by state." />
+  <meta name="description" content="Budget $180–$750 a year for a dog's routine vet care and vaccines, $110–$520 for a cat. Add exams, X-rays, bloodwork or dental to estimate any vet bill by state." />
+  <meta property="og:description" content="Budget $180–$750 a year for a dog's routine vet care and vaccines, $110–$520 for a cat. Add exams, X-rays, bloodwork or dental to estimate any vet bill by state." />
   <meta property="og:title" content="Vet Bill Calculator: Vet Cost Estimator by State (2026)" />
   <link rel="canonical" href="https://petplanwise.com/vet-bill-calculator/" />
 <meta property="og:site_name" content="PetPlanWise" />
@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206f" />
-  <script src="/assets/data/csv-loader-20261206f.js" defer></script>
-  <script src="/assets/js/layout-20261206f.js" defer></script>
-  <script src="/assets/js/calculator-20261206f.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206g" />
+  <script src="/assets/data/csv-loader-20261206g.js" defer></script>
+  <script src="/assets/js/layout-20261206g.js" defer></script>
+  <script src="/assets/js/calculator-20261206g.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -36,9 +36,9 @@
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"How do I estimate future vet costs for my pet?","acceptedAnswer":{"@type":"Answer","text":"Start with routine care, which runs about $150–$600 a year for a dog and $120–$480 for a cat. Then add the procedures your pet is likely to need at its age, such as bloodwork, X-rays, or a dental cleaning, using the line items in the calculator on this page. It returns a low, typical, and high range adjusted for your state."}},
-    {"@type":"Question","name":"How much should I budget for vet bills?","acceptedAnswer":{"@type":"Answer","text":"For routine care, plan on about $300 a year for a dog ($150–$600) and $240 a year for a cat ($120–$480). Keep a separate cushion for unplanned visits: an after-hours ER exam alone runs $100–$400 before any tests or treatment. The pet insurance vs. savings calculator compares the two ways to cover those bills."}},
-    {"@type":"Question","name":"How much is a routine vet visit?","acceptedAnswer":{"@type":"Answer","text":"$50–$150 for the exam itself. A typical wellness visit with vaccines, fecal, and basic bloodwork runs $150–$350."}},
+    {"@type":"Question","name":"How do I estimate future vet costs for my pet?","acceptedAnswer":{"@type":"Answer","text":"Start with routine care and vaccines, which run about $180–$750 a year for a dog and $110–$520 for a cat. Then add the procedures your pet is likely to need at its age, such as bloodwork, X-rays, or a dental cleaning, using the line items in the calculator on this page. It returns a low, typical, and high range adjusted for your state."}},
+    {"@type":"Question","name":"How much should I budget for vet bills?","acceptedAnswer":{"@type":"Answer","text":"For routine care including vaccines, plan on about $330 a year for a dog ($180–$750) and $180 a year for a cat ($110–$520). Keep a separate cushion for unplanned visits: an after-hours ER exam alone runs $100–$400 before any tests or treatment. The pet insurance vs. savings calculator compares the two ways to cover those bills."}},
+    {"@type":"Question","name":"How much is a routine vet visit?","acceptedAnswer":{"@type":"Answer","text":"$55–$130 for the exam itself. A typical wellness visit with vaccines, fecal, and basic bloodwork runs $150–$350."}},
     {"@type":"Question","name":"Why do vet bills vary so much?","acceptedAnswer":{"@type":"Answer","text":"Pricing depends on geography, clinic type (general practice vs specialty vs ER), pet size, anesthesia time, and whether bloodwork or imaging is required. The same procedure can range 3–4× in cost between regions and clinic types."}},
     {"@type":"Question","name":"Why is my emergency bill so much higher?","acceptedAnswer":{"@type":"Answer","text":"Emergency clinics charge premium pricing for after-hours staffing and rapid-response capability. Use our Emergency Vet Calculator for those scenarios."}},
     {"@type":"Question","name":"Will pet insurance cover this bill?","acceptedAnswer":{"@type":"Answer","text":"Most accident-and-illness policies reimburse 70–90% after a deductible — but only on covered items, with no pre-existing conditions. Wellness exams and vaccines are usually only covered with an add-on."}}
@@ -84,12 +84,12 @@
       <table class="cost-table">
         <thead><tr><th>Procedure</th><th class="num">Low</th><th class="num">Typical</th><th class="num">High</th></tr></thead>
         <tbody>
-          <tr><td>Office exam</td><td class="num">$50</td><td class="num">$75</td><td class="num">$150</td></tr>
+          <tr><td>Office exam</td><td class="num">$55</td><td class="num">$65</td><td class="num">$130</td></tr>
           <tr><td>Core vaccine (each)</td><td class="num">$20</td><td class="num">$35</td><td class="num">$60</td></tr>
           <tr><td>Basic bloodwork (CBC)</td><td class="num">$80</td><td class="num">$150</td><td class="num">$250</td></tr>
           <tr><td>X-ray (per region)</td><td class="num">$100</td><td class="num">$220</td><td class="num">$450</td></tr>
           <tr><td>Ultrasound</td><td class="num">$250</td><td class="num">$500</td><td class="num">$800</td></tr>
-          <tr><td>Dog dental cleaning</td><td class="num">$300</td><td class="num">$600</td><td class="num">$1,200</td></tr>
+          <tr><td>Dog dental cleaning</td><td class="num">$300</td><td class="num">$380</td><td class="num">$1,200</td></tr>
           <tr><td>Cat dental cleaning</td><td class="num">$250</td><td class="num">$500</td><td class="num">$900</td></tr>
           <tr><td>Hospitalization (per day)</td><td class="num">$200</td><td class="num">$600</td><td class="num">$2,000</td></tr>
         </tbody>
@@ -115,9 +115,9 @@
     <div class="container">
       <h2>FAQ</h2>
       <div class="faq" style="max-width: var(--readw)">
-        <details><summary>How do I estimate future vet costs for my pet?</summary><p>Start with routine care, which runs about $150–$600 a year for a dog and $120–$480 for a cat. Then add the procedures your pet is likely to need at its age, such as bloodwork, X-rays, or a dental cleaning, using the line items in the calculator on this page. It returns a low, typical, and high range adjusted for your state.</p></details>
-        <details><summary>How much should I budget for vet bills?</summary><p>For routine care, plan on about $300 a year for a dog ($150–$600) and $240 a year for a cat ($120–$480). Keep a separate cushion for unplanned visits: an after-hours ER exam alone runs $100–$400 before any tests or treatment. The <a href="/pet-insurance-vs-savings/">pet insurance vs. savings calculator</a> compares the two ways to cover those bills.</p></details>
-        <details><summary>How much is a routine vet visit?</summary><p>$50–$150 for the exam itself. A typical wellness visit with vaccines, fecal, and basic bloodwork runs $150–$350.</p></details>
+        <details><summary>How do I estimate future vet costs for my pet?</summary><p>Start with routine care and vaccines, which run about $180–$750 a year for a dog and $110–$520 for a cat. Then add the procedures your pet is likely to need at its age, such as bloodwork, X-rays, or a dental cleaning, using the line items in the calculator on this page. It returns a low, typical, and high range adjusted for your state.</p></details>
+        <details><summary>How much should I budget for vet bills?</summary><p>For routine care including vaccines, plan on about $330 a year for a dog ($180–$750) and $180 a year for a cat ($110–$520). Keep a separate cushion for unplanned visits: an after-hours ER exam alone runs $100–$400 before any tests or treatment. The <a href="/pet-insurance-vs-savings/">pet insurance vs. savings calculator</a> compares the two ways to cover those bills.</p></details>
+        <details><summary>How much is a routine vet visit?</summary><p>$55–$130 for the exam itself. A typical wellness visit with vaccines, fecal, and basic bloodwork runs $150–$350.</p></details>
         <details><summary>Why do vet bills vary so much?</summary><p>Pricing depends on geography, clinic type (general practice vs specialty vs ER), pet size, anesthesia time, and whether bloodwork or imaging is required. The same procedure can range 3–4× in cost between regions and clinic types.</p></details>
         <details><summary>Why is my emergency bill so much higher?</summary><p>Emergency clinics charge premium pricing for after-hours staffing and rapid-response capability. Use our <a href="/emergency-vet-cost-calculator/">Emergency Vet Calculator</a> for those scenarios.</p></details>
         <details><summary>Will pet insurance cover this bill?</summary><p>Most accident-and-illness policies reimburse 70–90% after a deductible — but only on covered items, with no pre-existing conditions. Wellness exams and vaccines are usually only covered with an add-on.</p></details>

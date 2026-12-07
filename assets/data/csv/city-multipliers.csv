@@ -1,21 +1,21 @@
-slug,name,state,multiplier
-new-york-ny,New York City,NY,1.36
-manhattan-ny,Manhattan,NY,1.45
-brooklyn-ny,Brooklyn,NY,1.30
-los-angeles-ca,Los Angeles,CA,1.30
-san-francisco-ca,San Francisco,CA,1.45
-san-diego-ca,San Diego,CA,1.20
-miami-fl,Miami,FL,1.18
-tampa-fl,Tampa,FL,1.04
-orlando-fl,Orlando,FL,1.05
-austin-tx,Austin,TX,1.06
-dallas-tx,Dallas-Fort Worth,TX,1.00
-houston-tx,Houston,TX,0.98
-san-antonio-tx,San Antonio,TX,0.92
-chicago-il,Chicago,IL,1.10
-boston-ma,Boston,MA,1.28
-seattle-wa,Seattle,WA,1.22
-denver-co,Denver,CO,1.14
-phoenix-az,Phoenix,AZ,1.04
-atlanta-ga,Atlanta,GA,1.02
-washington-dc,Washington DC,DC,1.34
+slug,name,state,multiplier,last_reviewed,notes
+new-york-ny,New York City,NY,1.21,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+manhattan-ny,Manhattan,NY,1.29,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+brooklyn-ny,Brooklyn,NY,1.16,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+los-angeles-ca,Los Angeles,CA,1.20,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+san-francisco-ca,San Francisco,CA,1.34,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+san-diego-ca,San Diego,CA,1.11,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+miami-fl,Miami,FL,1.10,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+tampa-fl,Tampa,FL,0.97,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+orlando-fl,Orlando,FL,0.98,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+austin-tx,Austin,TX,1.00,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+dallas-tx,Dallas-Fort Worth,TX,0.94,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+houston-tx,Houston,TX,0.92,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+san-antonio-tx,San Antonio,TX,0.86,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+chicago-il,Chicago,IL,1.07,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+boston-ma,Boston,MA,1.12,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+seattle-wa,Seattle,WA,1.21,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+denver-co,Denver,CO,1.09,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+phoenix-az,Phoenix,AZ,1.01,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+atlanta-ga,Atlanta,GA,0.99,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier
+washington-dc,Washington DC,DC,1.24,2026-12,Unsourced estimate: old city/state ratio kept and rescaled to the 2026-12 state multiplier

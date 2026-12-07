@@ -4,6 +4,21 @@
 // never drift from the data layer. Re-run after a CSV change to refresh.
 //
 // Usage: node scripts/gen-vet-costs-by-state.js
+//
+// DO NOT RUN (2026-12). This template is out of date: it writes the old
+// 20260516z asset names (breaking the calculator and nav) and drops the
+// theme-init script, og:site_name, the calculator CTA, related links, the
+// BEA/BLS sources, the CareCredit methodology FAQ and the cite-block polish.
+// The published page is now maintained in place by
+// apply-base-audit-2026-12.js, apply-procedure-audit-2026-12.js and
+// fix-audit-review-2026-12.js; the posted clinic-price section (between the
+// <!-- observed-prices --> markers) is written by gen-observed-prices-2026-12.js.
+// Fold the current page back into this template
+// (and confirm a byte-identical re-run) before removing this guard.
+if (!process.argv.includes('--force')) {
+  console.error('gen-vet-costs-by-state.js is out of date and would regress the published page; see the comment at the top. Refusing to run.');
+  process.exit(1);
+}
 
 const fs = require('fs');
 const path = require('path');
@@ -30,8 +45,11 @@ const er = proc('emergency_exam');         // 100 / 200 / 400
 const dental = proc('dental_cleaning');    // 200 / 600 / 1200
 
 const base = rows(CSV('base-costs.csv')).slice(1);
-const dogRoutine = base.find(r => r[0] === 'dog' && r[1] === 'routine_vet'); // 150/300/600
-const dogAnnual = { low: +dogRoutine[2], typical: +dogRoutine[3], high: +dogRoutine[4] };
+// Annual routine care = routine_vet + vaccines (APPA's total veterinary spend includes vaccines)
+const row = (sp, k) => { const r = base.find(x => x[0] === sp && x[1] === k); return { low: +r[2], typical: +r[3], high: +r[4] }; };
+const addR = (a, b) => ({ low: a.low + b.low, typical: a.typical + b.typical, high: a.high + b.high });
+const dogAnnual = addR(row('dog', 'routine_vet'), row('dog', 'vaccines'));
+const catAnnual = addR(row('cat', 'routine_vet'), row('cat', 'vaccines'));
 
 const STATE_NAMES = {
   AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California',
@@ -73,6 +91,14 @@ const states = multipliers.map(({ abbr, m }) => {
 const sorted = [...states].sort((a, b) => b.m - a.m);
 const top5 = sorted.slice(0, 5);
 const bottom5 = sorted.slice(-5).reverse();
+const pctOf = m => Math.round(Math.abs(m - 1) * 100);
+const prose = x => x.abbr === 'WA' ? 'Washington state' : x.name;
+const listOf = xs => xs.slice(0, -1).map(prose).join(', ') + ', and ' + prose(xs[xs.length - 1]);
+const SPREAD = Math.round((sorted[0].m / sorted[sorted.length - 1].m - 1) * 10) * 10;
+const MOST = `${top5[0].name} (about ${pctOf(top5[0].m)}% above the national average), followed by ${listOf(top5.slice(1))}`;
+const LEAST = `${bottom5[0].name} (about ${pctOf(bottom5[0].m)}% below the national average), followed by ${listOf(bottom5.slice(1, 4))}`;
+const mOf = a => multipliers.find(x => x.abbr === a).m;
+const METHOD = `Each state figure is a national benchmark cost multiplied by a per-state cost index: half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Annual routine care is our base routine vet care plus vaccines for a dog. Figures are planning ranges, not quotes; individual clinics vary.`;
 
 const stateCell = s => {
   const sl = slug(s.name);
@@ -98,7 +124,7 @@ const NATIONAL = `$${exam.typical} for a routine exam, $${er.typical} for an aft
    for: generic "how much is a vet visit / how much are vet bills" queries (~90K
    impressions in Aug–Nov 2026; only ~99 were state queries). See
    scripts/ctr-rewrite-2026-11.js, which applied the same copy to the live page. */
-const TITLE = `How Much Is a Vet Visit? $${exam.typical} Average, All 50 States (2026)`;
+const TITLE = `How Much Is a Vet Visit? About $${exam.typical}, All 50 States (2026)`;
 const DESC = `A routine vet visit costs about $${exam.typical} in the U.S. ($${exam.low}–$${exam.high}), an ER exam about $${er.typical}, and routine care about $${dogAnnual.typical} a year for a dog. Compare all 50 states.`;
 const FAQ_VISIT_Q = 'How much does a vet visit cost?';
 const FAQ_VISIT_A = `A routine vet exam costs about $${exam.typical} in the U.S., with a typical range of $${exam.low}–$${exam.high} depending on the clinic and where you live. An after-hours emergency exam averages about $${er.typical} before any tests or treatment. Find your state in the table above for a local estimate.`;
@@ -135,7 +161,7 @@ const html = `<!doctype html>
   <script src="/assets/js/layout-20260516z.js" defer></script>
   <script src="/assets/js/calculator-20260516z.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://petplanwise.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://petplanwise.com/guides/"},{"@type":"ListItem","position":3,"name":"Vet costs by state","item":"https://petplanwise.com/guides/vet-costs-by-state/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"${FAQ_VISIT_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_VISIT_A}"}},{"@type":"Question","name":"${FAQ_BILLS_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_BILLS_A}"}},{"@type":"Question","name":"Which state has the most expensive vet care?","acceptedAnswer":{"@type":"Answer","text":"Washington, D.C. has the highest veterinary costs in the U.S. (about 32% above the national average), followed by New York and Hawaii (~30% above), California (~28%), and Massachusetts (~22%). A routine exam that averages $${exam.typical} nationally runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)} typical in these markets."}},{"@type":"Question","name":"Which state has the cheapest vet care?","acceptedAnswer":{"@type":"Answer","text":"Mississippi has the lowest veterinary costs (about 12% below the national average), followed by Arkansas, Oklahoma, and West Virginia (~10% below). A routine exam in these states typically costs around ${fmt(bottom5[0].examTyp)}."}},{"@type":"Question","name":"How much does a vet visit cost in my state?","acceptedAnswer":{"@type":"Answer","text":"Nationally, a routine vet exam runs $${exam.low}–$${exam.high} ($${exam.typical} typical). Multiply by your state's cost index: in California (index 128) a typical exam is about ${fmt(exam.typical * 1.28)}, while in Mississippi (index 88) it is about ${fmt(exam.typical * 0.88)}. The full sortable table on this page lists all 50 states plus D.C."}},{"@type":"Question","name":"Why do vet costs vary so much by state?","acceptedAnswer":{"@type":"Answer","text":"Veterinary pricing tracks local cost of living: clinic rent, staff wages, and insurance overhead are all higher in coastal metros. Demand also matters — dense urban areas support more specialty and emergency hospitals, which price higher than rural general practices. The spread between the cheapest and most expensive states is roughly 50%."}},{"@type":"Question","name":"How were these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"Each state figure is a national benchmark cost (sourced from AAHA guidance, CareCredit published procedure ranges, and BLS CPI veterinary-services data) multiplied by a state cost index derived from regional cost-of-living differences. Figures are planning ranges, not quotes — individual clinics vary."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"${FAQ_VISIT_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_VISIT_A}"}},{"@type":"Question","name":"${FAQ_BILLS_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_BILLS_A}"}},{"@type":"Question","name":"Which state has the most expensive vet care?","acceptedAnswer":{"@type":"Answer","text":"${MOST}. A routine exam that averages $${exam.typical} nationally runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)} typical in these markets."}},{"@type":"Question","name":"Which state has the cheapest vet care?","acceptedAnswer":{"@type":"Answer","text":"${LEAST}. A routine exam in these states typically costs around ${fmt(bottom5[0].examTyp)}."}},{"@type":"Question","name":"How much does a vet visit cost in my state?","acceptedAnswer":{"@type":"Answer","text":"Nationally, a routine vet exam runs $${exam.low}–$${exam.high} ($${exam.typical} typical). Multiply by your state's cost index: in California (index ${Math.round(mOf('CA') * 100)}) a typical exam is about ${fmt(exam.typical * mOf('CA'))}, while in Mississippi (index ${Math.round(mOf('MS') * 100)}) it is about ${fmt(exam.typical * mOf('MS'))}. The full sortable table on this page lists all 50 states plus D.C."}},{"@type":"Question","name":"Why do vet costs vary so much by state?","acceptedAnswer":{"@type":"Answer","text":"Veterinary pricing tracks local cost of living: clinic rent, staff wages, and insurance overhead are all higher in coastal metros. Demand also matters — dense urban areas support more specialty and emergency hospitals, which price higher than rural general practices. The spread between the cheapest and most expensive states is roughly ${SPREAD}%."}},{"@type":"Question","name":"How were these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"${METHOD}"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"U.S. Veterinary Costs by State (2026)","description":"Comparison of routine vet exam, emergency exam, and annual routine veterinary care costs across all 50 U.S. states and Washington, D.C., indexed to the national average.","url":"https://petplanwise.com/guides/vet-costs-by-state/","keywords":["vet costs by state","veterinary prices","pet care costs","vet visit cost"],"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/"},"temporalCoverage":"2026","spatialCoverage":{"@type":"Place","name":"United States"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"${TITLE}","datePublished":"2026-06-11","dateModified":"2026-06-11","author":{"@type":"Organization","name":"PetPlanWise Editorial","url":"https://petplanwise.com/about/"},"publisher":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/","logo":{"@type":"ImageObject","url":"https://petplanwise.com/assets/og-image.png"}},"mainEntityOfPage":"https://petplanwise.com/guides/vet-costs-by-state/","image":"https://petplanwise.com/assets/og-image.png"}</script>
 </head>
@@ -147,7 +173,7 @@ const html = `<!doctype html>
     <span class="eyebrow">Data · All 50 states</span>
     <h1>How much does a vet visit cost? Averages for all 50 states</h1>
     <p class="last-updated-stamp last-updated-static">Last updated: <strong>June 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a></p>
-    <p class="lede prose">A routine vet visit costs about <strong>$${exam.typical}</strong> in the U.S. (typically $${exam.low}–$${exam.high}), an after-hours ER exam about <strong>$${er.typical}</strong>, and routine care for a dog about <strong>$${dogAnnual.typical} a year</strong>. Prices vary by roughly 50% across states: the same visit costs <strong>${fmt(exam.typical * sorted[0].m)}</strong> typical in ${sorted[0].name} and <strong>${fmt(exam.typical * sorted[sorted.length - 1].m)}</strong> in ${sorted[sorted.length - 1].name}. The sortable table below compares every state, indexed to the national average (index 100).</p>
+    <p class="lede prose">A routine vet visit costs about <strong>$${exam.typical}</strong> in the U.S. (typically $${exam.low}–$${exam.high}), an after-hours ER exam about <strong>$${er.typical}</strong>, and routine care for a dog about <strong>$${dogAnnual.typical} a year</strong>. Prices vary by roughly ${SPREAD}% across states: the same visit costs <strong>${fmt(exam.typical * sorted[0].m)}</strong> typical in ${sorted[0].name} and <strong>${fmt(exam.typical * sorted[sorted.length - 1].m)}</strong> in ${sorted[sorted.length - 1].name}. The sortable table below compares every state, indexed to the national average (index 100).</p>
   </div></section>
 
   <section><div class="container prose">
@@ -168,7 +194,7 @@ ${tableRows}
       </tbody>
     </table>
     </div>
-    <p class="muted" style="font-size:14px;">Annual routine vet care covers wellness exams, core vaccines, and routine bloodwork for a healthy adult dog — it excludes emergencies, dental cleanings, and chronic conditions. Cat routine care runs roughly 20% less. Estimate your own total in the <a href="/dog-cost-calculator/">dog</a> or <a href="/cat-cost-calculator/">cat cost calculator</a>.</p>
+    <p class="muted" style="font-size:14px;">Annual routine vet care covers wellness exams, core vaccines, and routine bloodwork for a healthy adult dog — it excludes emergencies, dental cleanings, and chronic conditions. Cat routine care runs roughly ${Math.round((1 - catAnnual.typical / dogAnnual.typical) * 20) * 5}% less. Estimate your own total in the <a href="/dog-cost-calculator/">dog</a> or <a href="/cat-cost-calculator/">cat cost calculator</a>.</p>
 
     <h2>The most and least expensive states for vet care</h2>
     <ul>
@@ -204,11 +230,11 @@ ${tableRows}
     <div class="faq" style="max-width: var(--readw)">
       <details><summary>${FAQ_VISIT_Q}</summary><p>${FAQ_VISIT_A}</p></details>
       <details><summary>${FAQ_BILLS_Q}</summary><p>${FAQ_BILLS_HTML}</p></details>
-      <details><summary>Which state has the most expensive vet care?</summary><p>Washington, D.C. (about 32% above the national average), followed by New York, Hawaii, California, and Massachusetts. A routine exam in these markets typically runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)}.</p></details>
-      <details><summary>Which state has the cheapest vet care?</summary><p>Mississippi (about 12% below the national average), followed by Arkansas, Oklahoma, and West Virginia. A typical routine exam there costs around ${fmt(bottom5[0].examTyp)}.</p></details>
+      <details><summary>Which state has the most expensive vet care?</summary><p>${MOST}. A routine exam in these markets typically runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)}.</p></details>
+      <details><summary>Which state has the cheapest vet care?</summary><p>${LEAST}. A typical routine exam there costs around ${fmt(bottom5[0].examTyp)}.</p></details>
       <details><summary>How much does a vet visit cost in my state?</summary><p>Find your state in the table above — the routine-exam column shows the low–high range for a standard wellness visit. Nationally it is $${exam.low}–$${exam.high}, with $${exam.typical} typical.</p></details>
-      <details><summary>Why do vet costs vary so much by state?</summary><p>Clinic rent, staff wages, insurance overhead, and the local mix of specialty/ER hospitals all track regional cost of living. The cheapest-to-most-expensive spread is roughly 50%.</p></details>
-      <details><summary>How were these numbers calculated?</summary><p>National benchmark costs (AAHA guidance, CareCredit published ranges, BLS CPI veterinary-services data) multiplied by a per-state cost index derived from regional cost-of-living differences. Planning ranges, not quotes.</p></details>
+      <details><summary>Why do vet costs vary so much by state?</summary><p>Clinic rent, staff wages, insurance overhead, and the local mix of specialty/ER hospitals all track regional cost of living. The cheapest-to-most-expensive spread is roughly ${SPREAD}%.</p></details>
+      <details><summary>How were these numbers calculated?</summary><p>${METHOD}</p></details>
     </div>
   </div></section>
 

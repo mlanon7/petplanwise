@@ -22,7 +22,9 @@ const prem = {};
 rd("assets/data/csv/insurance-monthly-premium.csv").trim().split(/\r?\n/).slice(1).forEach(l => {
   const [sp, st, lo, ty, hi] = l.split(","); if (st === "adult") prem[sp] = { lo, ty, hi };
 });
-const avg = sp => `NAPHIA's 2026 report puts a typical adult ${sp} accident-and-illness premium at about $${prem[sp].lo}–$${prem[sp].hi} a month ($${prem[sp].ty} typical)`;
+// NAPHIA 2026 highlights: 2025 average accident-and-illness premium per year (all ages; NAPHIA publishes no per-age table)
+const NAPHIA_AVG = { dog: 836, cat: 435 };
+const avg = sp => `NAPHIA's 2026 report puts the average ${sp} accident-and-illness premium at $${NAPHIA_AVG[sp]} a year, about $${Math.round(NAPHIA_AVG[sp] / 12)} a month; our planning range for an adult ${sp} is $${prem[sp].lo}–$${prem[sp].hi} a month`;
 const PREEX = "Anything that shows signs before coverage starts is excluded, so enrolling young keeps more of the breed's risks covered.";
 
 let changed = 0;

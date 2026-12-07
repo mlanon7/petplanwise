@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const TODAY = "2026-12-06";
-const V = "20261206f"; // current asset version on every guide; bump-cache-bust.js rewrites it later
+const V = "20261206g"; // current asset version on every guide; bump-cache-bust.js rewrites it later
 
 // quote-aware CSV parser (procedures.csv has quoted names)
 function parse(text) {
@@ -192,7 +192,7 @@ ${ld(articleLd)}
     <table class="cost-table"><thead><tr><th>Item</th><th class="num">Typical cost</th></tr></thead><tbody>
       <tr><td>A year of omega-3 fish oil (50 lb dog)</td><td class="num">${$(omegaYear)}</td></tr>
       <tr><td>A year of daily dental chews (50 lb dog)</td><td class="num">${$(dentalYear)}</td></tr>
-      <tr><td>One week of prescription pain management</td><td class="num">${$(P.pain_relief.typical)}</td></tr>
+      <tr><td>One prescription pain medication (carprofen)</td><td class="num">${$(P.pain_relief.typical)}</td></tr>
       <tr><td>Dental cleaning under anesthesia</td><td class="num">${$(P.dental_cleaning.typical)} (${range(P.dental_cleaning.low, P.dental_cleaning.high)})</td></tr>
       <tr><td>Hip surgery, FHO (per hip)</td><td class="num">${$(P.fho_surgery.typical)} (${range(P.fho_surgery.low, P.fho_surgery.high)})</td></tr>
       <tr><td>ACL/CCL surgery</td><td class="num">${$(P.acl_surgery.typical)} (${range(P.acl_surgery.low, P.acl_surgery.high)})</td></tr>

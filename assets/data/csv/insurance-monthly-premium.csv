@@ -1,7 +1,7 @@
 species,stage,low,typical,high,source_url,last_reviewed
-dog,puppy,31,56,89,https://naphia.org/industry-data/,2026-12
-dog,adult,39,70,112,https://naphia.org/industry-data/,2026-12
-dog,senior,78,117,195,https://naphia.org/industry-data/,2026-12
-cat,kitten,16,27,47,https://naphia.org/industry-data/,2026-12
-cat,adult,20,36,65,https://naphia.org/industry-data/,2026-12
-cat,senior,38,68,107,https://naphia.org/industry-data/,2026-12
+dog,puppy,31,56,89,,2026-12
+dog,adult,39,70,112,https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf,2026-12
+dog,senior,78,117,195,,2026-12
+cat,kitten,16,27,47,,2026-12
+cat,adult,20,36,65,https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf,2026-12
+cat,senior,38,68,107,,2026-12

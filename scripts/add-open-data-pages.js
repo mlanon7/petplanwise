@@ -75,6 +75,7 @@ const FILES = {
   "state-adjusted-categories.csv": "The cost categories the state and city multipliers apply to. Categories not listed use national prices.",
   "supplements.csv": "Monthly cost range for common dog supplements at a 50 lb label dose, from retailer prices. Used by the dog supplements guide, not the calculators.",
   "life-expectancy.csv": "Average years of life by dog size class and cat environment, used for lifetime totals.",
+  "observed-clinic-prices.csv": "Prices 65 veterinary clinics in five states post on their own websites (December 2026), as medians, middle-half and low-high by state, service and clinic type (full-service or low-cost/nonprofit), with the number of clinics behind each figure. Clinic names are withheld, and figures from fewer than 3 clinics are left out. Used by the vet costs by state guide, not the calculators. Each row also carries a <code>source_note</code>; its <code>source_url</code> points to the method on that guide, since clinic pages are not linked.",
 };
 const csvRows = f => rd("assets/data/csv/" + f).replace(/\0/g, "").split(/\r?\n/).filter(l => l.trim()).length - 1;
 const hasSource = f => /(^|,)source_url(,|$)/.test(rd("assets/data/csv/" + f).split(/\r?\n/)[0]);
@@ -85,10 +86,10 @@ const unlisted = fs.readdirSync(path.join(ROOT, "assets/data/csv")).filter(f => 
 if (unlisted.length) console.warn("New CSVs not on /data/ yet (add a description):", unlisted.join(", "));
 
 const rows = files.map(f => `        <tr><td><code>${f}</code></td><td>${FILES[f]}${hasSource(f) ? " Each row carries <code>source_url</code> and <code>last_reviewed</code>." : ""}</td><td class="num">${csvRows(f)}</td><td><a href="/assets/data/csv/${f}" download>Download</a></td></tr>`).join("\n");
-const unsourced = files.filter(f => !hasSource(f)).map(f => `<code>${f}</code>`);
+const unsourced = files.filter(f => !hasSource(f) && !/(^|,)source_note(,|$)/.test(rd("assets/data/csv/" + f).split(/\r?\n/)[0])).map(f => `<code>${f}</code>`);
 
 const dataBody = `    <h2>What the dataset is</h2>
-    <p>Every cost range, multiplier and premium our calculators use lives in one of the CSV files below, along with the supplement prices from our dog supplements guide. Some guide tables state figures that are not in these files; those figures cite their own sources on the page. The site reads these same files at runtime, so a download matches what the calculators show today. Figures are U.S. planning ranges in dollars, not vet quotes.</p>
+    <p>Every cost range, multiplier and premium our calculators use lives in one of the CSV files below, along with the supplement prices from our dog supplements guide and the posted clinic prices in our <a href="/guides/vet-costs-by-state/#posted-clinic-prices">vet costs by state</a> guide. Some guide tables state figures that are not in these files; those figures cite their own sources on the page. The calculators read their files at runtime, so a download matches what the calculators show today; the supplement and clinic-price files are read only when their guide pages are built. Figures are U.S. planning ranges in dollars, not vet quotes.</p>
 
     <h2>Files</h2>
     <div style="overflow-x:auto;">
@@ -110,10 +111,11 @@ ${rows}
     <ul>
       <li><strong>National base ranges.</strong> Each spending category starts from a national low, typical and high annual cost (<code>base-costs.csv</code>).</li>
       <li><strong>Multipliers.</strong> The calculators multiply that base by size, life stage, care level, breed and location multipliers. Lifetime totals add up the puppy or kitten, adult and senior years separately.</li>
-      <li><strong>Sourced rows.</strong> Procedure, premium, breed and supplement rows link to the source they were checked against (for example CareCredit published cost ranges, the Merck Veterinary Manual, the American Heartworm Society and NAPHIA).</li>
-      <li><strong>State and city multipliers.</strong> These approximate regional differences in prices and veterinary labor costs. They are our estimates, not figures taken from a government table, and they are being re-sourced.</li>
+      <li><strong>Sourced rows.</strong> Base cost, procedure, premium, breed and supplement rows link to the source they were checked against (for example the APPA survey figures reproduced by the Insurance Information Institute, the ASPCA cost sheet, CareCredit published cost ranges, the Merck Veterinary Manual and NAPHIA). A row with an empty <code>source_url</code> has no public page that states a comparable figure; it is our estimate and says so.</li>
+      <li><strong>State multipliers.</strong> Each state's multiplier is half the Bureau of Economic Analysis regional price parity for all items (2024) and half the ratio of the state's mean wage for veterinary technologists and technicians to the U.S. mean (BLS Occupational Employment and Wage Statistics, May 2025), rounded to two decimals. The price parity covers rent and supplies; vet techs are most of a clinic's staff. The two inputs sit in their own columns in <code>state-multipliers.csv</code>.</li>
+      <li><strong>City multipliers.</strong> These are our estimates, not figures from a government table. Each keeps its earlier ratio to its state's multiplier.</li>
     </ul>
-    <p>${unsourced.join(", ")} do not yet carry a per-row source. We are re-checking every figure against its source; see the <a href="/changelog/">changelog</a>.</p>
+    <p>${unsourced.length ? unsourced.join(", ") + " do not yet carry a per-row source. " : ""}We are re-checking every figure against its source; see the <a href="/changelog/">changelog</a>.</p>
 
     <h2>How to cite</h2>
     <div style="${CITE_STYLE}">
@@ -136,14 +138,15 @@ const dataset = { "@context": "https://schema.org", "@type": "Dataset", name: "P
 wr("data/index.html", page({ slug: "data", title: "Open Pet Cost Data (CSV, CC BY 4.0) — PetPlanWise",
   desc: "Download the CSV files behind every PetPlanWise calculator: vet procedure prices, annual pet costs, insurance premiums and breed data. Free to reuse under CC BY 4.0.",
   crumb: "Data", h1: "Open data: the numbers behind our calculators",
-  lede: `Download the ${files.length} CSV files our calculators run on. The data is free to reuse with credit under CC BY 4.0.`,
+  lede: `Download the ${files.length} CSV files behind our calculators and data guides. The data is free to reuse with credit under CC BY 4.0.`,
   body: dataBody, ld: [crumbLd("Data", "data"), dataset] }), contact);
 
 /* ---------- 2. /changelog/ from git history ---------- */
 // Reader-language rewrites keyed by commit; null = not a change to a published number.
 const NOTES = {
   fce06779: null,
-  "62445f6c": "Pet insurance premiums rescaled to NAPHIA's 2026 average annual premiums ($836 for dogs, $435 for cats). A typical adult dog premium rose from $62 to $70 a month, and a typical adult cat premium from $32 to $36. The insurance calculator's example premiums were updated to match. Breed and procedure rows were re-checked against their sources and their review dates moved to December 2026; no breed or procedure cost changed.",
+  "41f7f109": "Added monthly cost ranges for five dog supplements.",
+  "62445f6c": "Pet insurance premiums rescaled to NAPHIA's 2026 average annual premiums ($836 for dogs, $435 for cats). A typical adult dog premium rose from $62 to $70 a month, and a typical adult cat premium from $32 to $36. The insurance calculator's example premiums were updated to match. In an earlier pass the same day, breed and procedure rows were re-checked against their sources and their review dates moved to December 2026; that pass changed no breed or procedure cost.",
   d6414767: "Added 34 procedure cost ranges for the vet bill builder, including MRI ($1,500 to $3,500), CT scan ($1,000 to $2,500) and heartworm treatment ($600 to $3,000). Procedures are now grouped by type.",
   "71ed345d": "Replaced two dead AAHA source links on the wellness exam and spay/neuter rows. No cost changed.",
   ac5ff262: null, f1fb9a56: null, bc40028e: null,
@@ -161,8 +164,43 @@ const log = execSync("git log --date=short --format=%ad%x09%h%x09%s -- assets/da
     // shortcut: an unmapped commit shows its raw subject; add a NOTES entry when that happens.
     return { date, text: key ? NOTES[key] : esc(subj) };
   }).filter(e => e.text);
+// Hand-written entries for the December 2026 procedure citation audit. Once that change is
+// committed, map its commit hash to null in NOTES so it is not listed twice.
+const MANUAL = [
+  ["2026-12-06", "New: posted prices from 65 veterinary clinics in five states (California, Florida, New York, Ohio and Texas), collected from the clinics' own websites in December 2026. Medians by state, service and clinic type are in <code>observed-clinic-prices.csv</code> and on the <a href=\"/guides/vet-costs-by-state/#posted-clinic-prices\">vet costs by state</a> page. No calculator figure changed."],
+  ["2026-12-06", "Procedure costs re-checked against page-level sources (mostly CareCredit's 2025 veterinary cost study). Rows whose source states a different figure for the same thing were changed:"],
+  ["2026-12-06", "Routine wellness exam: $80 to $300, $150 typical -> $55 to $130, $65 typical. The exam-fee-only row moved from $45 to $80 to the same $55 to $130 range. Both match CareCredit's state averages for a routine visit."],
+  ["2026-12-06", "Vaccines due at the annual visit: $200 typical -> $110 ($65 to $205), the sum of CareCredit's per-vaccine averages."],
+  ["2026-12-06", "Dental cleaning: $600 typical -> $380, to match CareCredit's averages ($388 for dogs, $375 for cats). The $200 to $1,200 range is unchanged."],
+  ["2026-12-06", "Urinalysis: $50 to $300, $150 typical -> $20 to $150, $55 typical, to match CareCredit's $54 average."],
+  ["2026-12-06", "Pain medication is now priced per prescription, not per week: $10 to $120, $35 typical, based on CareCredit's carprofen, firocoxib and tramadol averages."],
+  ["2026-12-06", "After-hours ER exam: $200 typical -> $140, to match CareCredit's averages ($135 for dogs, $143 for cats). The $100 to $400 range is unchanged."],
+  ["2026-12-06", "Parvo treatment: $2,200 typical -> $3,000, and parvo hospital stay: $1,000 to $3,500, $1,800 typical -> $1,000 to $5,000, $3,000 typical, to match the $1,000 to $5,000 that NAPHIA and Embrace give for most cases."],
+  ["2026-12-06", "Dog neuter at a private vet: $150 to $500, $325 typical -> $385 to $885, $485 typical, to match CareCredit's 2025 cost study."],
+  ["2026-12-06", "Cat X-ray, one region: $250 typical -> $160, to match CareCredit's $158 average."],
+  ["2026-12-06", "Dog allergy testing: $200 to $1,000, $600 typical -> $180 to $1,000, $300 typical, to match CareCredit's $296 average."],
+  ["2026-12-06", "Total hip replacement (dog, per hip): $4,500 to $7,000 -> $4,000 to $10,000, $7,000 typical, the per-hip range CareCredit cites."],
+  ["2026-12-06", "Cherry eye surgery: $850 typical -> $545, to match CareCredit's $544 average. The row no longer says per eye, because the source does not."],
+  ["2026-12-06", "Heartworm treatment: $1,000 typical -> $1,500, the middle of CareCredit's $1,200 to $1,800 for a medium dog."],
+  ["2026-12-06", "Radioiodine therapy for cats: $1,500 to $2,500 -> $2,300 to $3,500, $2,600 typical. This is our estimate for a full course including the pre-treatment workup, based on published university veterinary hospital prices; no general source states a comparable all-in figure, so the row has no source link."],
+  ["2026-12-06", "Renamed the X-ray row to \"X-ray, one area (2-3 views)\" to match what its source measures. About 30 other rows now link to a page that states their figure; their costs did not change."],
+  ["2026-12-06", "Cat tooth extraction: $150 to $1,500, $300 typical -> a dental cleaning with one extraction, $400 to $780, $495 typical: CareCredit's $395 cat cleaning average plus its $99 extraction average (cleaning range $300 to $682)."],
+  ["2026-12-06", "Hip surgery, FHO (per hip): $1,000 to $3,500, $2,000 typical -> $2,210 to $5,080, $2,790 typical, CareCredit's national average and range for dogs."],
+  ["2026-12-06", "Base costs re-checked against the APPA 2024-2025 survey figures (as reproduced by the Insurance Information Institute), the ASPCA cost sheet and NAPHIA. Changed where the source measures the same thing:"],
+  ["2026-12-06", "Dog food: $480 typical -> $420, and cat food: $360 -> $310 a year. APPA puts average spend at $293 (dog) and $194 (cat), ASPCA at $300 and $225. Average spend includes owners who buy the cheapest food, so our typical stays above it, at no more than 1.4 times the higher source."],
+  ["2026-12-06", "Treats: dog $120 typical -> $80; cat $40 to $180, $80 typical -> $35 to $180, $55 typical. APPA and ASPCA put average treat spend at $60 (dog) and $36 to $42 (cat)."],
+  ["2026-12-06", "Cat litter: $240 typical -> $210 a year (ASPCA: $150 in 2021; litter prices have risen since)."],
+  ["2026-12-06", "Routine vet care no longer double-counts vaccines. APPA's total veterinary spend ($331 dog, $179 cat) already includes them, so routine vet care is now that total minus our vaccine figure: dog $150 to $600, $300 typical -> $100 to $450, $180 typical; cat $120 to $480, $240 typical -> $50 to $300, $80 typical. Vaccines are unchanged, so routine care plus vaccines is now about $330 a year for a dog and $180 for a cat."],
+  ["2026-12-06", "Dog insurance (base cost table): $600 typical -> $840 a year, NAPHIA's 2025 average accident-and-illness premium of $836. The calculator's insurance option uses the monthly premium file, which already matched."],
+  ["2026-12-06", "Microchip: low end $25 -> $20 for dogs and cats (ASPCA: $20)."],
+  ["2026-12-06", "Together these lower the calculator's default estimate for a medium adult dog from about $2,120 to $1,900 a year, and for an adult indoor cat from about $1,460 to $1,195. Breed page figures were updated to match."],
+  ["2026-12-06", "Pet insurance premiums by life stage: NAPHIA publishes one all-ages average per species ($836 a year for dogs, $435 for cats in 2025). Our adult rows match it and now cite the 2026 report itself; the puppy, kitten and senior rows are our estimates scaled from it and no longer cite NAPHIA."],
+  ["2026-12-06", "State multipliers are now sourced: half the BEA regional price parity (2024) plus half the state's vet technician mean wage relative to the U.S. (BLS, May 2025). Most states moved down, high-cost coastal states the most; a few, such as Michigan, Minnesota and Virginia, moved up slightly. Examples: New York 1.30 -> 1.16, California 1.28 -> 1.18, Hawaii 1.30 -> 1.06, Washington, D.C. 1.32 -> 1.22, Texas 0.98 -> 0.92, Mississippi 0.88 -> 0.82. The full list is in state-multipliers.csv."],
+  ["2026-12-06", "City multipliers are still our estimates. Each keeps its old ratio to its state, so they moved with their state: Manhattan 1.45 -> 1.29, San Francisco 1.45 -> 1.34, Boston 1.28 -> 1.12."],
+  ["2026-12-06", "Cat life expectancy: indoor 15 years and indoor + outdoor 10 years (no source) -> 11 years for both, the life expectancy at birth for all cats in Montoya et al. (2023). No study we found gives separate indoor and outdoor figures, and a 2022 necropsy study found indoor/outdoor cats did not live significantly shorter than indoor-only cats. This lowers the calculator's default lifetime cost for an adult indoor cat from about $19,400 to $14,500."],
+];
 const byDate = [];
-for (const e of log) { const last = byDate[byDate.length - 1]; if (last && last.date === e.date) last.items.push(e.text); else byDate.push({ date: e.date, items: [e.text] }); }
+for (const e of [...MANUAL.map(([date, text]) => ({ date, text })), ...log]) { const last = byDate[byDate.length - 1]; if (last && last.date === e.date) last.items.push(e.text); else byDate.push({ date: e.date, items: [e.text] }); }
 const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const changeBody = `    <p>We log every change to a published number here. The current files are on the <a href="/data/">data page</a>.</p>
 ${byDate.map(g => `    <h2><time datetime="${g.date}">${fmt(g.date)}</time></h2>

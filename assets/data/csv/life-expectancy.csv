@@ -1,8 +1,8 @@
-species,group,years
-dog,toy,14
-dog,small,14
-dog,medium,12
-dog,large,11
-dog,giant,9
-cat,indoor,15
-cat,outdoor,10
+species,group,years,source_url,last_reviewed
+dog,toy,14,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12
+dog,small,14,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12
+dog,medium,12,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12
+dog,large,11,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12
+dog,giant,9,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12
+cat,indoor,11,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12
+cat,outdoor,11,https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full,2026-12

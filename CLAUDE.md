@@ -45,7 +45,7 @@ The site grew from a handful of calculators to ~331 HTML pages via **programmati
 | Dimension | URL shape | Count | Source |
 |---|---|---|---|
 | **Breed pages** | `/breeds/<slug>-cost/` | 71 | generators in `scripts/` + `breeds.csv` |
-| **Breed × State** | `/breeds/<slug>-cost-in-<state>/` | 150 | programmatic generator |
+| **Breed × State** | `/breeds/<slug>-cost-in-<state>/` | 0 | **Retired 2026-12-06**: all 150 deleted, each 301s to its breed page (`vercel.json`, `scripts/retire-breed-state-2026-12.js`). |
 | **Guides** | `/guides/<topic>/` | 63 | one-shot generators (e.g. `add-condition-guides.js`). Incl. 3 pages added 2026-05/06: `pet-sedation-anesthesia-cost` + `pet-surgery-cost` (pillars on GSC-gap clusters) and `vet-costs-by-state` (50-state data asset, `Dataset` schema + "cite this" block, built by `gen-vet-costs-by-state.js`). |
 | **State hubs** | `/states/<state>-pet-cost/` | 25 | programmatic |
 | **Calculators** | `/dog-cost-calculator/`, `/cat-cost-calculator/`, `/vet-bill-calculator/`, `/emergency-vet-cost-calculator/`, `/pet-insurance-vs-savings/` | 5 | hand-authored. The first 3 carry an "embed this free" CTA → `/embed/` (`add-embed-cta-to-calculators.js`). |

@@ -1,52 +1,52 @@
-state,multiplier
-AL,0.92
-AK,1.18
-AZ,1.02
-AR,0.90
-CA,1.28
-CO,1.10
-CT,1.18
-DE,1.05
-FL,1.06
-GA,0.96
-HI,1.30
-ID,0.96
-IL,1.04
-IN,0.94
-IA,0.92
-KS,0.92
-KY,0.92
-LA,0.94
-ME,1.05
-MD,1.12
-MA,1.22
-MI,0.96
-MN,1.02
-MS,0.88
-MO,0.92
-MT,0.98
-NE,0.92
-NV,1.06
-NH,1.10
-NJ,1.18
-NM,0.94
-NY,1.30
-NC,0.98
-ND,0.94
-OH,0.94
-OK,0.90
-OR,1.10
-PA,1.02
-RI,1.10
-SC,0.96
-SD,0.92
-TN,0.94
-TX,0.98
-UT,1.00
-VT,1.06
-VA,1.04
-WA,1.16
-WV,0.90
-WI,0.96
-WY,0.96
-DC,1.32
+state,multiplier,bea_rpp_all_items_2024,bls_vet_tech_wage_ratio_2025,source_url,last_reviewed,method
+AL,0.82,0.89,0.75,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+AK,1.16,1.02,1.30,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+AZ,0.99,1.01,0.97,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+AR,0.83,0.87,0.78,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+CA,1.18,1.11,1.25,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+CO,1.05,1.03,1.06,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+CT,1.09,1.04,1.13,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+DE,1.00,1.00,0.99,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+FL,0.99,1.03,0.94,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+GA,0.93,0.96,0.89,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+HI,1.06,1.10,1.01,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+ID,0.91,0.95,0.86,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+IL,1.01,1.00,1.02,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+IN,0.96,0.93,0.99,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+IA,0.92,0.88,0.96,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+KS,0.93,0.90,0.95,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+KY,0.87,0.90,0.83,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+LA,0.81,0.88,0.73,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+ME,1.01,0.97,1.05,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MD,1.06,1.05,1.07,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MA,1.07,1.06,1.08,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MI,1.01,0.96,1.05,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MN,1.06,0.99,1.13,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MS,0.82,0.87,0.76,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MO,0.89,0.91,0.87,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+MT,0.93,0.95,0.90,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NE,0.91,0.90,0.91,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NV,1.05,1.00,1.09,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NH,1.04,1.04,1.04,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NJ,1.08,1.09,1.07,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NM,0.90,0.92,0.88,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NY,1.16,1.08,1.24,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+NC,0.96,0.94,0.98,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+ND,0.93,0.89,0.97,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+OH,0.96,0.93,0.98,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+OK,0.87,0.88,0.86,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+OR,1.09,1.03,1.15,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+PA,0.97,0.98,0.96,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+RI,1.02,1.02,1.01,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+SC,0.91,0.94,0.88,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+SD,0.89,0.89,0.89,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+TN,0.91,0.92,0.89,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+TX,0.92,0.97,0.86,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+UT,0.93,0.99,0.86,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+VT,1.01,0.98,1.03,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+VA,1.06,1.01,1.11,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+WA,1.15,1.07,1.22,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+WV,0.85,0.89,0.80,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+WI,0.96,0.94,0.98,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+WY,0.87,0.93,0.80,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
+DC,1.22,1.10,1.33,https://apps.bea.gov/regional/zip/SARPP.zip,2026-12,0.5 x BEA RPP all items 2024 + 0.5 x BLS OEWS May 2025 mean wage SOC 29-2056 state/US (series OEUS{FIPS}0000000000029205604 / OEUN000000000000029205604)
