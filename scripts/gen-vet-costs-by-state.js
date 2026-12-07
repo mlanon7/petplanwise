@@ -3,28 +3,34 @@
 // (state-multipliers.csv x procedures.csv / base-costs.csv) so the page can
 // never drift from the data layer. Re-run after a CSV change to refresh.
 //
-// Usage: node scripts/gen-vet-costs-by-state.js
+// Usage: node scripts/gen-vet-costs-by-state.js           (writes the page)
+//        node scripts/gen-vet-costs-by-state.js --check   (writes nothing; exits 1
+//                                                          if the page on disk differs)
 //
-// DO NOT RUN (2026-12). This template is out of date: it writes the old
-// 20260516z asset names (breaking the calculator and nav) and drops the
-// theme-init script, og:site_name, the calculator CTA, related links, the
-// BEA/BLS sources, the CareCredit methodology FAQ and the cite-block polish.
-// The published page is now maintained in place by
-// apply-base-audit-2026-12.js, apply-procedure-audit-2026-12.js and
-// fix-audit-review-2026-12.js; the posted clinic-price section (between the
-// <!-- observed-prices --> markers) is written by gen-observed-prices-2026-12.js.
-// Fold the current page back into this template
-// (and confirm a byte-identical re-run) before removing this guard.
-if (!process.argv.includes('--force')) {
-  console.error('gen-vet-costs-by-state.js is out of date and would regress the published page; see the comment at the top. Refusing to run.');
-  process.exit(1);
-}
+// Folded back in 2026-12 so a re-run reproduces the published page byte for
+// byte. Two pieces are owned by gen-observed-prices-2026-12.js and are carried
+// over from the page on disk unchanged: the posted clinic-price section
+// (between the <!-- observed-prices --> markers) and its Sources line.
+// The asset version is read from scripts/bump-cache-bust.js (NEW_V).
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const CSV = f => fs.readFileSync(path.join(ROOT, 'assets/data/csv', f), 'utf8');
+const OUT = path.join(ROOT, 'guides', 'vet-costs-by-state', 'index.html');
+const CHECK = process.argv.includes('--check');
+
+const V = (fs.readFileSync(path.join(ROOT, 'scripts/bump-cache-bust.js'), 'utf8').match(/const NEW_V = "(\w+)"/) || [])[1];
+if (!V) throw new Error('NEW_V not found in scripts/bump-cache-bust.js');
+
+// Sections owned by gen-observed-prices-2026-12.js: keep whatever is on disk.
+// CRLF normalised: core.autocrlf=true can check the page out with CRLF endings.
+const onDisk = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
+const OBSERVED = (onDisk.match(/<!-- observed-prices -->[\s\S]*?<!-- \/observed-prices -->\n\n/) || [''])[0];
+const OBSERVED_SRC = (onDisk.match(/      <li><a href="\/assets\/data\/csv\/observed-clinic-prices\.csv">[^\n]*\n/) || [''])[0];
+// Never silently drop the clinic-price section: if the page exists, both pieces must be found.
+if (onDisk && (!OBSERVED || !OBSERVED_SRC)) throw new Error(`observed-prices section or its Sources line not found in ${OUT}; refusing to overwrite`);
 
 // --- parse the simple CSVs (no quoted commas in these files) ---
 function rows(text) {
@@ -40,12 +46,12 @@ const proc = key => {
   const r = procs.find(p => p[0] === key);
   return { low: +r[2], typical: +r[3], high: +r[4] };
 };
-const exam = proc('physical_exam');        // 80 / 150 / 300
-const er = proc('emergency_exam');         // 100 / 200 / 400
-const dental = proc('dental_cleaning');    // 200 / 600 / 1200
+const exam = proc('physical_exam');
+const er = proc('emergency_exam');
+const dental = proc('dental_cleaning');
 
 const base = rows(CSV('base-costs.csv')).slice(1);
-// Annual routine care = routine_vet + vaccines (APPA's total veterinary spend includes vaccines)
+// Annual routine care = routine_vet + vaccines
 const row = (sp, k) => { const r = base.find(x => x[0] === sp && x[1] === k); return { low: +r[2], typical: +r[3], high: +r[4] }; };
 const addR = (a, b) => ({ low: a.low + b.low, typical: a.typical + b.typical, high: a.high + b.high });
 const dogAnnual = addR(row('dog', 'routine_vet'), row('dog', 'vaccines'));
@@ -98,7 +104,10 @@ const SPREAD = Math.round((sorted[0].m / sorted[sorted.length - 1].m - 1) * 10) 
 const MOST = `${top5[0].name} (about ${pctOf(top5[0].m)}% above the national average), followed by ${listOf(top5.slice(1))}`;
 const LEAST = `${bottom5[0].name} (about ${pctOf(bottom5[0].m)}% below the national average), followed by ${listOf(bottom5.slice(1, 4))}`;
 const mOf = a => multipliers.find(x => x.abbr === a).m;
-const METHOD = `Each state figure is a national benchmark cost multiplied by a per-state cost index: half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Annual routine care is our base routine vet care plus vaccines for a dog. Figures are planning ranges, not quotes; individual clinics vary.`;
+/* CareCredit 2025 state-average and ER figures are quoted from the source (no CSV row
+   of their own); the $65 / $330 come from the CSVs. CareCredit gives no national median
+   (the median of its 51 state/D.C. averages is $66), hence "near the middle". */
+const METHOD = `The national routine-exam figure comes from CareCredit's 2025 veterinary cost study: our $${exam.typical} typical sits near the middle of its state averages for a routine dog visit, and its ER exam averages are $135 for dogs and $143 for cats. Each state figure is the national benchmark multiplied by a per-state cost index: half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Annual routine care is our base routine vet care plus vaccines for a dog ($${dogAnnual.typical}). Planning ranges, not quotes.`;
 
 const stateCell = s => {
   const sl = slug(s.name);
@@ -133,9 +142,15 @@ const FAQ_BILLS_TAIL = `Illness and emergencies cost more: an ER exam alone aver
 const FAQ_BILLS_A = `Routine care for a healthy dog runs about $${dogAnnual.typical} a year. ${FAQ_BILLS_TAIL} The vet bill calculator prices specific procedures for your state.`;
 const FAQ_BILLS_HTML = `Routine care for a healthy dog runs about $${dogAnnual.typical} a year. ${FAQ_BILLS_TAIL} The <a href="/vet-bill-calculator/">vet bill calculator</a> prices specific procedures for your state.`;
 
+const FAQ_MOST_A = `${MOST}. A routine exam in these markets typically runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)}.`;
+const FAQ_LEAST_A = `${LEAST}. A typical routine exam there costs around ${fmt(bottom5[0].examTyp)}.`;
+const FAQ_MINE_A = `Find your state in the table above — the routine-exam column shows the low–high range for a standard wellness visit. Nationally it is $${exam.low}–$${exam.high}, with $${exam.typical} typical.`;
+const FAQ_WHY_A = `Clinic rent, staff wages, insurance overhead, and the local mix of specialty/ER hospitals all track regional cost of living. The cheapest-to-most-expensive spread is roughly ${SPREAD}%.`;
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
+<script data-theme-init>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ppw-theme")==="dark"?"dark":"light");}catch(e){}})();</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${TITLE}</title>
@@ -143,6 +158,7 @@ const html = `<!doctype html>
   <meta property="og:title" content="${TITLE}" />
   <meta property="og:description" content="${DESC}" />
   <link rel="canonical" href="https://petplanwise.com/guides/vet-costs-by-state/" />
+<meta property="og:site_name" content="PetPlanWise" />
   <meta property="og:url" content="https://petplanwise.com/guides/vet-costs-by-state/" />
   <meta property="og:image" content="https://petplanwise.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -156,24 +172,23 @@ const html = `<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260516z" />
-  <script src="/assets/data/csv-loader-20260516z.js" defer></script>
-  <script src="/assets/js/layout-20260516z.js" defer></script>
-  <script src="/assets/js/calculator-20260516z.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=${V}" />
+  <script src="/assets/data/csv-loader-${V}.js" defer></script>
+  <script src="/assets/js/layout-${V}.js" defer></script>
+  <script src="/assets/js/calculator-${V}.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://petplanwise.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://petplanwise.com/guides/"},{"@type":"ListItem","position":3,"name":"Vet costs by state","item":"https://petplanwise.com/guides/vet-costs-by-state/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"${FAQ_VISIT_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_VISIT_A}"}},{"@type":"Question","name":"${FAQ_BILLS_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_BILLS_A}"}},{"@type":"Question","name":"Which state has the most expensive vet care?","acceptedAnswer":{"@type":"Answer","text":"${MOST}. A routine exam that averages $${exam.typical} nationally runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)} typical in these markets."}},{"@type":"Question","name":"Which state has the cheapest vet care?","acceptedAnswer":{"@type":"Answer","text":"${LEAST}. A routine exam in these states typically costs around ${fmt(bottom5[0].examTyp)}."}},{"@type":"Question","name":"How much does a vet visit cost in my state?","acceptedAnswer":{"@type":"Answer","text":"Nationally, a routine vet exam runs $${exam.low}–$${exam.high} ($${exam.typical} typical). Multiply by your state's cost index: in California (index ${Math.round(mOf('CA') * 100)}) a typical exam is about ${fmt(exam.typical * mOf('CA'))}, while in Mississippi (index ${Math.round(mOf('MS') * 100)}) it is about ${fmt(exam.typical * mOf('MS'))}. The full sortable table on this page lists all 50 states plus D.C."}},{"@type":"Question","name":"Why do vet costs vary so much by state?","acceptedAnswer":{"@type":"Answer","text":"Veterinary pricing tracks local cost of living: clinic rent, staff wages, and insurance overhead are all higher in coastal metros. Demand also matters — dense urban areas support more specialty and emergency hospitals, which price higher than rural general practices. The spread between the cheapest and most expensive states is roughly ${SPREAD}%."}},{"@type":"Question","name":"How were these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"${METHOD}"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"${FAQ_VISIT_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_VISIT_A}"}},{"@type":"Question","name":"${FAQ_BILLS_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_BILLS_A}"}},{"@type":"Question","name":"Which state has the most expensive vet care?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_MOST_A}"}},{"@type":"Question","name":"Which state has the cheapest vet care?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_LEAST_A}"}},{"@type":"Question","name":"How much does a vet visit cost in my state?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_MINE_A}"}},{"@type":"Question","name":"Why do vet costs vary so much by state?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_WHY_A}"}},{"@type":"Question","name":"How were these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"${METHOD}"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"U.S. Veterinary Costs by State (2026)","description":"Comparison of routine vet exam, emergency exam, and annual routine veterinary care costs across all 50 U.S. states and Washington, D.C., indexed to the national average.","url":"https://petplanwise.com/guides/vet-costs-by-state/","keywords":["vet costs by state","veterinary prices","pet care costs","vet visit cost"],"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/"},"temporalCoverage":"2026","spatialCoverage":{"@type":"Place","name":"United States"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"${TITLE}","datePublished":"2026-06-11","dateModified":"2026-06-11","author":{"@type":"Organization","name":"PetPlanWise Editorial","url":"https://petplanwise.com/about/"},"publisher":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/","logo":{"@type":"ImageObject","url":"https://petplanwise.com/assets/og-image.png"}},"mainEntityOfPage":"https://petplanwise.com/guides/vet-costs-by-state/","image":"https://petplanwise.com/assets/og-image.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"${TITLE}","datePublished":"2026-06-11","dateModified":"2026-12-06","author":{"@type":"Organization","name":"PetPlanWise Editorial","url":"https://petplanwise.com/about/"},"publisher":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/","logo":{"@type":"ImageObject","url":"https://petplanwise.com/assets/og-image.png"}},"mainEntityOfPage":"https://petplanwise.com/guides/vet-costs-by-state/","image":"https://petplanwise.com/assets/og-image.png"}</script>
 </head>
 <body>
 <div id="site-header"></div>
 <main>
   <div class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span>Vet costs by state</nav></div>
   <section style="padding: 24px 0 12px;"><div class="container">
-    <span class="eyebrow">Data · All 50 states</span>
     <h1>How much does a vet visit cost? Averages for all 50 states</h1>
-    <p class="last-updated-stamp last-updated-static">Last updated: <strong>June 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a></p>
-    <p class="lede prose">A routine vet visit costs about <strong>$${exam.typical}</strong> in the U.S. (typically $${exam.low}–$${exam.high}), an after-hours ER exam about <strong>$${er.typical}</strong>, and routine care for a dog about <strong>$${dogAnnual.typical} a year</strong>. Prices vary by roughly ${SPREAD}% across states: the same visit costs <strong>${fmt(exam.typical * sorted[0].m)}</strong> typical in ${sorted[0].name} and <strong>${fmt(exam.typical * sorted[sorted.length - 1].m)}</strong> in ${sorted[sorted.length - 1].name}. The sortable table below compares every state, indexed to the national average (index 100).</p>
+    <p class="last-updated-stamp last-updated-static">Last updated: <strong>December 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a></p>
+    <p class="lede prose">A routine vet visit costs about <strong>$${exam.typical}</strong> in the U.S. (typically $${exam.low}–$${exam.high}), an after-hours ER exam about <strong>$${er.typical}</strong>, and routine care for a dog about <strong>$${dogAnnual.typical} a year</strong>. Prices vary by roughly ${SPREAD}% across states: the same visit costs <strong>${fmt(exam.typical * sorted[0].m)}</strong> typical in ${sorted[0].name} and <strong>${fmt(exam.typical * sorted[sorted.length - 1].m)}</strong> in ${sorted[sorted.length - 1].name}. CareCredit's 2025 veterinary cost study, the source of the national figure, puts state averages for a routine dog visit between $57 (Mississippi and West Virginia) and $127 (Hawaii). Our table is modeled from a cost index (BEA regional price parities plus veterinary technician wages), so its state figures will not match CareCredit's per-state survey averages. The sortable table below compares every state, indexed to the national average (index 100).</p>
   </div></section>
 
   <section><div class="container prose">
@@ -195,6 +210,14 @@ ${tableRows}
     </table>
     </div>
     <p class="muted" style="font-size:14px;">Annual routine vet care covers wellness exams, core vaccines, and routine bloodwork for a healthy adult dog — it excludes emergencies, dental cleanings, and chronic conditions. Cat routine care runs roughly ${Math.round((1 - catAnnual.typical / dogAnnual.typical) * 20) * 5}% less. Estimate your own total in the <a href="/dog-cost-calculator/">dog</a> or <a href="/cat-cost-calculator/">cat cost calculator</a>.</p>
+<!-- calc-cta -->
+    <div class="card" data-calc-cta="vet-bill" style="max-width:var(--readw);margin:20px 0;">
+      <h2 style="font-size:18px;margin:0 0 8px;">Estimate your own cost</h2>
+      <p style="margin:0 0 12px;">Pick your state and the procedures your vet has mentioned to see a low, typical, and high range for the visit. Free, no sign-up. Results are planning ranges, not a vet quote.</p>
+      <p style="margin:0;"><a class="btn btn-primary" href="/vet-bill-calculator/">Open the vet bill calculator</a></p>
+      <p class="note" style="margin:12px 0 0;">Pricing an urgent visit? Use the <a href="/emergency-vet-cost-calculator/">emergency vet cost calculator</a>.</p>
+    </div>
+<!-- /calc-cta -->
 
     <h2>The most and least expensive states for vet care</h2>
     <ul>
@@ -210,9 +233,9 @@ ${tableRows}
       <li><strong>Insurance premiums follow the same geography.</strong> Insurers price by ZIP code, so high-index states also pay more per month — compare in the <a href="/pet-insurance-vs-savings/">insurance vs. savings calculator</a>.</li>
     </ul>
 
-    <div style="border:1px solid var(--border, #E5E7EB); border-left:4px solid #0F766E; border-radius:8px; padding:16px 20px; margin:28px 0; background:rgba(15,118,110,0.04);">
+${OBSERVED}    <div style="border:1px solid var(--border, #E5E7EB); border-left:4px solid #0F766E; border-radius:8px; padding:16px 20px; margin:28px 0; background:rgba(15,118,110,0.04);">
       <strong>Cite or share this data</strong>
-      <p style="margin:8px 0 6px; font-size:15px;">This table is free to reference, quote, or reproduce with attribution. Suggested citation:</p>
+      <p style="margin:8px 0 8px; font-size:15px;">This table is free to reference, quote, or reproduce with attribution. Suggested citation:</p>
       <p style="margin:0; font-size:14px; font-style:italic;">PetPlanWise, &ldquo;Vet Costs by State (2026)&rdquo; — petplanwise.com/guides/vet-costs-by-state/</p>
     </div>
 
@@ -222,6 +245,9 @@ ${tableRows}
       <li><a href="/guides/emergency-vet-visit-cost/">Emergency vet visit cost</a> — what the ER exam fee leads to.</li>
       <li><a href="/guides/why-are-vet-bills-so-expensive-in-2026/">Why are vet bills so expensive?</a> — the inflation behind these numbers.</li>
       <li><a href="/vet-bill-calculator/">Vet bill calculator</a> — build a procedure-level estimate.</li>
+      <li><a href="/guides/dog-vet-visit-cost/">Dog vet visit cost</a> — the exam fee, a visit with vaccines, and a year of routine care.</li>
+      <li><a href="/guides/cat-vet-visit-cost/">Cat vet visit cost</a> — the exam fee, a wellness visit with vaccines, and yearly vet bills.</li>
+      <li><a href="/guides/affordable-vet-near-me/">Affordable vet near me</a> — what a fair local price looks like and what to ask on the phone.</li>
     </ul>
   </div></section>
 
@@ -230,10 +256,10 @@ ${tableRows}
     <div class="faq" style="max-width: var(--readw)">
       <details><summary>${FAQ_VISIT_Q}</summary><p>${FAQ_VISIT_A}</p></details>
       <details><summary>${FAQ_BILLS_Q}</summary><p>${FAQ_BILLS_HTML}</p></details>
-      <details><summary>Which state has the most expensive vet care?</summary><p>${MOST}. A routine exam in these markets typically runs ${fmt(top5[4].examTyp)}–${fmt(top5[0].examTyp)}.</p></details>
-      <details><summary>Which state has the cheapest vet care?</summary><p>${LEAST}. A typical routine exam there costs around ${fmt(bottom5[0].examTyp)}.</p></details>
-      <details><summary>How much does a vet visit cost in my state?</summary><p>Find your state in the table above — the routine-exam column shows the low–high range for a standard wellness visit. Nationally it is $${exam.low}–$${exam.high}, with $${exam.typical} typical.</p></details>
-      <details><summary>Why do vet costs vary so much by state?</summary><p>Clinic rent, staff wages, insurance overhead, and the local mix of specialty/ER hospitals all track regional cost of living. The cheapest-to-most-expensive spread is roughly ${SPREAD}%.</p></details>
+      <details><summary>Which state has the most expensive vet care?</summary><p>${FAQ_MOST_A}</p></details>
+      <details><summary>Which state has the cheapest vet care?</summary><p>${FAQ_LEAST_A}</p></details>
+      <details><summary>How much does a vet visit cost in my state?</summary><p>${FAQ_MINE_A}</p></details>
+      <details><summary>Why do vet costs vary so much by state?</summary><p>${FAQ_WHY_A}</p></details>
       <details><summary>How were these numbers calculated?</summary><p>${METHOD}</p></details>
     </div>
   </div></section>
@@ -251,9 +277,11 @@ ${tableRows}
 <section><div class="container sources">
     <h2>Sources</h2>
     <ul>
-      <li><a href="https://www.bls.gov/cpi/" rel="noopener" target="_blank">BLS CPI — veterinary services</a></li>
+${OBSERVED_SRC}      <li><a href="https://www.bls.gov/cpi/" rel="noopener" target="_blank">BLS CPI — veterinary services</a></li>
+      <li><a href="https://apps.bea.gov/regional/zip/SARPP.zip" rel="noopener" target="_blank">BEA — Regional price parities by state, 2024 (data file)</a></li>
+      <li><a href="https://www.bls.gov/oes/current/oes292056.htm" rel="noopener" target="_blank">BLS OEWS — Veterinary technologists and technicians, May 2025</a></li>
       <li><a href="https://www.carecredit.com/vetmed/costs/" rel="noopener" target="_blank">CareCredit — published veterinary procedure cost ranges</a></li>
-      <li><a href="https://www.aaha.org/aaha-guidelines/2019-aaha-canine-life-stage-guidelines/" rel="noopener" target="_blank">AAHA Canine Life Stage Guidelines</a></li>
+      <li><a href="https://www.aaha.org/resources/" rel="noopener" target="_blank">AAHA resources</a></li>
       <li><a href="https://www.avma.org/resources-tools/pet-owners/petcare" rel="noopener" target="_blank">AVMA — Pet care &amp; veterinary services</a></li>
     </ul>
   </div></section>
@@ -286,9 +314,16 @@ ${tableRows}
 </html>
 `;
 
-const outDir = path.join(ROOT, 'guides', 'vet-costs-by-state');
-fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'index.html'), html);
+if (CHECK) {
+  if (onDisk === html) { console.log('check: guides/vet-costs-by-state/index.html matches the generator'); process.exit(0); }
+  const a = onDisk.split('\n'), b = html.split('\n');
+  let i = a.findIndex((l, n) => l !== b[n]);
+  if (i < 0) i = Math.min(a.length, b.length); // one file is the other plus trailing lines
+  console.error(`check: differs from the generator at line ${i + 1}\n  disk: ${(a[i] || '').slice(0, 200)}\n  gen:  ${(b[i] || '').slice(0, 200)}`);
+  process.exit(1);
+}
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, html);
 console.log('Wrote guides/vet-costs-by-state/index.html');
 console.log('Top 5:', list5(top5));
 console.log('Bottom 5:', list5(bottom5));

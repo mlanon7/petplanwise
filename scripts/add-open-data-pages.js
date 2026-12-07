@@ -145,6 +145,7 @@ wr("data/index.html", page({ slug: "data", title: "Open Pet Cost Data (CSV, CC B
 // Reader-language rewrites keyed by commit; null = not a change to a published number.
 const NOTES = {
   fce06779: null,
+  "4e45c191": null, // listed by hand in MANUAL (2026-12-06 audit)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
   "62445f6c": "Pet insurance premiums rescaled to NAPHIA's 2026 average annual premiums ($836 for dogs, $435 for cats). A typical adult dog premium rose from $62 to $70 a month, and a typical adult cat premium from $32 to $36. The insurance calculator's example premiums were updated to match. In an earlier pass the same day, breed and procedure rows were re-checked against their sources and their review dates moved to December 2026; that pass changed no breed or procedure cost.",
   d6414767: "Added 34 procedure cost ranges for the vet bill builder, including MRI ($1,500 to $3,500), CT scan ($1,000 to $2,500) and heartworm treatment ($600 to $3,000). Procedures are now grouped by type.",
@@ -167,6 +168,11 @@ const log = execSync("git log --date=short --format=%ad%x09%h%x09%s -- assets/da
 // Hand-written entries for the December 2026 procedure citation audit. Once that change is
 // committed, map its commit hash to null in NOTES so it is not listed twice.
 const MANUAL = [
+  ["2026-12-07","Hip surgery (FHO) is now two rows. Dogs keep $2,210 to $5,080, $2,790 typical. Cats get their own row: $1,000 to $3,000, $1,850 typical, from Great Pet Care (low), Chewy (typical, midpoint of its $1,200 to $2,500 range) and PetMD (high). The cat hip surgery guide and its calculator now show the same figures."],
+  ["2026-12-07","Dental cleaning: $200 to $1,200 -> $300 to $702, the national range CareCredit publishes (dogs $307 to $702, cats $300 to $682). The $380 typical is unchanged."],
+  ["2026-12-07","Cat tooth extraction guide: now separates the extraction alone ($99 average) from a cleaning with one extraction (about $495), both from CareCredit."],
+  ["2026-12-07","Vet visit guides: wellness visit ranges are now the exam plus a year of vaccines from the procedure data. Dogs $135 to $430, $255 typical; cats $115 to $290, $175 typical. They replace $50 to $350 (dogs) and $45 to $300 (cats)."],
+  ["2026-12-07","50-state vet cost guide: removed a comparison to an APPA figure we could not find in a public source, and stopped calling the $65 exam benchmark a median of CareCredit state averages (that median is $66)."],
   ["2026-12-06", "New: posted prices from 65 veterinary clinics in five states (California, Florida, New York, Ohio and Texas), collected from the clinics' own websites in December 2026. Medians by state, service and clinic type are in <code>observed-clinic-prices.csv</code> and on the <a href=\"/guides/vet-costs-by-state/#posted-clinic-prices\">vet costs by state</a> page. No calculator figure changed."],
   ["2026-12-06", "Procedure costs re-checked against page-level sources (mostly CareCredit's 2025 veterinary cost study). Rows whose source states a different figure for the same thing were changed:"],
   ["2026-12-06", "Routine wellness exam: $80 to $300, $150 typical -> $55 to $130, $65 typical. The exam-fee-only row moved from $45 to $80 to the same $55 to $130 range. Both match CareCredit's state averages for a routine visit."],

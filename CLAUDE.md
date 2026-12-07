@@ -38,7 +38,7 @@ Competitors fall into three buckets: (1) insurance-affiliate funnels (Pawlicy, P
 
 ---
 
-## Page inventory (~331 built pages as of 2026-06-14)
+## Page inventory (~197 built pages as of 2026-12-07)
 
 The site grew from a handful of calculators to ~331 HTML pages via **programmatic-SEO dimensions**. Understand these before adding pages:
 
