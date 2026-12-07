@@ -106,6 +106,9 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
     '          <h2>Resources</h2>\n' +
     '          <a href="/about/">About</a>\n' +
     '          <a href="/sources/">Sources</a>\n' +
+    '          <a href="/data/">Open data</a>\n' +
+    '          <a href="/changelog/">Changelog</a>\n' +
+    '          <a href="/corrections/">Corrections</a>\n' +
     '          <a href="/editorial-standards/">Editorial standards</a>\n' +
     '          <a href="/pet-insurance-vs-savings/">Insurance Guide</a>\n' +
     '          <a href="/contact/">Contact</a>\n' +
