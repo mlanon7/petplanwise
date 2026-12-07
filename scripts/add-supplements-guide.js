@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const TODAY = "2026-12-06";
-const V = "20261206g"; // current asset version on every guide; bump-cache-bust.js rewrites it later
+const V = "20261206h"; // current asset version on every guide; bump-cache-bust.js rewrites it later
 
 // quote-aware CSV parser (procedures.csv has quoted names)
 function parse(text) {

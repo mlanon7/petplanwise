@@ -389,7 +389,7 @@
     var totalYears = yr, total = cum;
     if (totalYears < 2 || total <= 0) return null;
 
-    var W = 520, H = 268, padL = 52, padR = 16, padT = 28, padB = 42;
+    var W = 520, H = 286, padL = 52, padR = 16, padT = 46, padB = 42;
     var plotW = W - padL - padR, plotH = H - padT - padB, baseY = padT + plotH;
     var sx = function (x) { return padL + (x / totalYears) * plotW; };
     var sy = function (v) { return baseY - (v / total) * plotH; };
@@ -432,8 +432,8 @@
       S.push('<text x="' + sx(t).toFixed(1) + '" y="' + (baseY + 18) + '" text-anchor="middle" font-size="10.5" style="fill:var(--muted)">Age ' + t + '</text>');
     });
 
-    /* end-of-life total callout */
-    S.push('<text x="' + (W - padR).toFixed(1) + '" y="' + (sy(total) - 9).toFixed(1) + '" text-anchor="end" font-size="14" font-weight="600" style="fill:var(--ink)">' + fmt(total) + '</text>');
+    /* end-of-life total callout: own row above the phase labels so it never overlaps "Senior" */
+    S.push('<text x="' + (W - padR).toFixed(1) + '" y="' + (padT - 28) + '" text-anchor="end" font-size="14" font-weight="600" style="fill:var(--ink)">' + fmt(total) + '</text>');
     S.push('</svg>');
 
     var box = el("div", { class: "timeline-chart" });
