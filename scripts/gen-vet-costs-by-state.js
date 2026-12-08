@@ -106,10 +106,15 @@ const SPREAD = Math.round((sorted[0].m / sorted[sorted.length - 1].m - 1) * 10) 
 const MOST = `${top5[0].name} (about ${pctOf(top5[0].m)}% above the national average), followed by ${listOf(top5.slice(1))}`;
 const LEAST = `${bottom5[0].name} (about ${pctOf(bottom5[0].m)}% below the national average), followed by ${listOf(bottom5.slice(1, 4))}`;
 const mOf = a => multipliers.find(x => x.abbr === a).m;
-/* CareCredit 2025 state-average and ER figures are quoted from the source (no CSV row
-   of their own); the $65 / $330 come from the CSVs. CareCredit gives no national median
-   (the median of its 51 state/D.C. averages is $66), hence "near the middle". */
-const METHOD = `The national routine-exam figure comes from CareCredit's 2025 veterinary cost study: our $${exam.typical} typical sits near the middle of its state averages for a routine dog visit, and its ER exam averages are $135 for dogs and $143 for cats. Each state figure is the national benchmark multiplied by a per-state cost index: half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Annual routine care is our base routine vet care plus vaccines for a dog ($${dogAnnual.typical}). Planning ranges, not quotes.`;
+/* CareCredit 2025 state-average and ER figures are quoted from the source and live in
+   external-benchmarks.csv. CareCredit gives no national median (the median of its 51
+   state/D.C. averages sits a dollar above our typical), hence "near the middle". */
+const EXT = {};
+rows(CSV('external-benchmarks.csv')).slice(1).forEach(([k, v]) => { EXT[k] = +v; });
+const ext = k => { if (!(EXT[k] > 0)) throw new Error(`external-benchmarks.csv: ${k} missing`); return EXT[k]; };
+const CC_MIN = ext('carecredit_routine_dog_state_avg_min'), CC_MAX = ext('carecredit_routine_dog_state_avg_max');
+const CC_ER_DOG = ext('carecredit_er_exam_dog_avg'), CC_ER_CAT = ext('carecredit_er_exam_cat_avg');
+const METHOD = `The national routine-exam figure comes from CareCredit's 2025 veterinary cost study: our $${exam.typical} typical sits near the middle of its state averages for a routine dog visit, and its ER exam averages are $${CC_ER_DOG} for dogs and $${CC_ER_CAT} for cats. Each state figure is the national benchmark multiplied by a per-state cost index: half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Annual routine care is our base routine vet care plus vaccines for a dog ($${dogAnnual.typical}). Planning ranges, not quotes.`;
 
 const stateCell = s => {
   const sl = slug(s.name);
@@ -119,7 +124,7 @@ const stateCell = s => {
 };
 
 const tableRows = states.map(s =>
-  `        <tr><td data-v="${s.name}">${stateCell(s)}</td>` +
+  `        <tr id="st-${s.abbr}"><td data-v="${s.name}">${stateCell(s)}</td>` +
   `<td class="num" data-v="${s.m}">${Math.round(s.m * 100)}</td>` +
   `<td class="num" data-v="${s.examTyp}">${fmt(s.examLow)}–${fmt(s.examHigh)}</td>` +
   `<td class="num" data-v="${s.erTyp}">${fmt(s.erLow)}–${fmt(s.erHigh)}</td>` +
@@ -175,9 +180,16 @@ const html = require('./sync-guide-sources').syncPage('vet-costs-by-state', `<!d
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
   <link rel="stylesheet" href="/assets/css/site.css?v=${V}" />
-  <script src="/assets/data/csv-loader-${V}.js" defer></script>
   <script src="/assets/js/layout-${V}.js" defer></script>
-  <script src="/assets/js/calculator-${V}.js" defer></script>
+  <style>
+    .cost-table tr.us-avg td, .cost-table tr.us-avg td:first-child { font-weight: 600; background: linear-gradient(rgba(15,118,110,.07), rgba(15,118,110,.07)), var(--surface); }
+    .state-pick { max-width: 460px; margin: 16px 0 0; }
+    .state-pick-out { margin: 8px 0 0; line-height: 1.5; min-height: 4.5em; color: var(--ink); }
+    @media (min-width: 721px) { .state-pick-out { min-height: 3em; } }
+    #state-cost-table th button { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+    #state-cost-table tr.is-picked td { background: var(--primary-50); }
+  </style>
+  <noscript><style>.state-pick { display: none; }</style></noscript>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://petplanwise.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://petplanwise.com/guides/"},{"@type":"ListItem","position":3,"name":"Vet costs by state","item":"https://petplanwise.com/guides/vet-costs-by-state/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"${FAQ_VISIT_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_VISIT_A}"}},{"@type":"Question","name":"${FAQ_BILLS_Q}","acceptedAnswer":{"@type":"Answer","text":"${FAQ_BILLS_A}"}},{"@type":"Question","name":"Which state has the most expensive vet care?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_MOST_A}"}},{"@type":"Question","name":"Which state has the cheapest vet care?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_LEAST_A}"}},{"@type":"Question","name":"How much does a vet visit cost in my state?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_MINE_A}"}},{"@type":"Question","name":"Why do vet costs vary so much by state?","acceptedAnswer":{"@type":"Answer","text":"${FAQ_WHY_A}"}},{"@type":"Question","name":"How were these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"${METHOD}"}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"U.S. Veterinary Costs by State (2026)","description":"Comparison of routine vet exam, emergency exam, and annual routine veterinary care costs across all 50 U.S. states and Washington, D.C., indexed to the national average.","url":"https://petplanwise.com/guides/vet-costs-by-state/","keywords":["vet costs by state","veterinary prices","pet care costs","vet visit cost"],"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/"},"temporalCoverage":"2026","spatialCoverage":{"@type":"Place","name":"United States"}}</script>
@@ -190,7 +202,12 @@ const html = require('./sync-guide-sources').syncPage('vet-costs-by-state', `<!d
   <section style="padding: 24px 0 12px;"><div class="container">
     <h1>How much does a vet visit cost? Averages for all 50 states</h1>
     <p class="last-updated-stamp last-updated-static">Last updated: <strong>December 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a></p>
-    <p class="lede prose">A routine vet visit costs about <strong>$${exam.typical}</strong> in the U.S. (typically $${exam.low}–$${exam.high}), an after-hours ER exam about <strong>$${er.typical}</strong>, and routine care for a dog about <strong>$${dogAnnual.typical} a year</strong>. Prices vary by roughly ${SPREAD}% across states: the same visit costs <strong>${fmt(exam.typical * sorted[0].m)}</strong> typical in ${sorted[0].name} and <strong>${fmt(exam.typical * sorted[sorted.length - 1].m)}</strong> in ${sorted[sorted.length - 1].name}. CareCredit's 2025 veterinary cost study, the source of the national figure, puts state averages for a routine dog visit between $57 (Mississippi and West Virginia) and $127 (Hawaii). Our table is modeled from a cost index (BEA regional price parities plus veterinary technician wages), so its state figures will not match CareCredit's per-state survey averages. The sortable table below compares every state, indexed to the national average (index 100).</p>
+    <p class="lede prose">A routine vet visit costs about <strong>$${exam.typical}</strong> in the U.S. (typically $${exam.low}–$${exam.high}), an after-hours ER exam about <strong>$${er.typical}</strong>, and routine care for a dog about <strong>$${dogAnnual.typical} a year</strong>. Prices vary by roughly ${SPREAD}% across states: the same visit costs <strong>${fmt(exam.typical * sorted[0].m)}</strong> typical in ${sorted[0].name} and <strong>${fmt(exam.typical * sorted[sorted.length - 1].m)}</strong> in ${sorted[sorted.length - 1].name}.</p>
+    <div class="field state-pick">
+      <label for="state-pick">Your state</label>
+      <select id="state-pick"><option value="">Choose a state</option>${states.map(s => `<option value="${s.abbr}">${s.name}</option>`).join('')}</select>
+      <p id="state-pick-out" class="state-pick-out" aria-live="polite"></p>
+    </div>
   </div></section>
 
   <section><div class="container prose">
@@ -199,19 +216,22 @@ const html = require('./sync-guide-sources').syncPage('vet-costs-by-state', `<!d
     <div style="overflow-x:auto;">
     <table class="cost-table" id="state-cost-table">
       <thead><tr>
-        <th data-sort role="button" tabindex="0" style="cursor:pointer;">State ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">Cost index ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">Routine exam ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">ER exam ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">Annual routine vet care (dog) ↕</th>
+        <th aria-sort="ascending"><button type="button" data-sort>State<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>Cost index<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>Routine exam<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>ER exam<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>Annual routine vet care (dog)<span aria-hidden="true"> ↕</span></button></th>
       </tr></thead>
       <tbody>
-        <tr style="background:rgba(15,118,110,0.07);font-weight:600;"><td data-v="0">United States (average)</td><td class="num" data-v="1">100</td><td class="num" data-v="${exam.typical}">$${exam.low}–$${exam.high}</td><td class="num" data-v="${er.typical}">$${er.low}–$${er.high}</td><td class="num" data-v="${dogAnnual.typical}">$${dogAnnual.typical}</td></tr>
+        <tr class="us-avg"><td data-v="0">United States (average)</td><td class="num" data-v="1">100</td><td class="num" data-v="${exam.typical}">$${exam.low}–$${exam.high}</td><td class="num" data-v="${er.typical}">$${er.low}–$${er.high}</td><td class="num" data-v="${dogAnnual.typical}">$${dogAnnual.typical}</td></tr>
 ${tableRows}
       </tbody>
     </table>
     </div>
     <p class="muted" style="font-size:14px;">Annual routine vet care covers wellness exams, core vaccines, and routine bloodwork for a healthy adult dog — it excludes emergencies, dental cleanings, and chronic conditions. Cat routine care runs roughly ${Math.round((1 - catAnnual.typical / dogAnnual.typical) * 20) * 5}% less. Estimate your own total in the <a href="/dog-cost-calculator/">dog</a> or <a href="/cat-cost-calculator/">cat cost calculator</a>.</p>
+
+    <h2>How these numbers are made</h2>
+    <p>CareCredit's 2025 veterinary cost study, the source of the national figure, puts state averages for a routine dog visit between $${CC_MIN} (Mississippi and West Virginia) and $${CC_MAX} (Hawaii). Our table is modeled from a cost index (BEA regional price parities plus veterinary technician wages), so its state figures will not match CareCredit's per-state survey averages. The sortable table above compares every state, indexed to the national average (index 100).</p>
 <!-- calc-cta -->
     <div class="card" data-calc-cta="vet-bill" style="max-width:var(--readw);margin:20px 0;">
       <h2 style="font-size:18px;margin:0 0 8px;">Estimate your own cost</h2>
@@ -293,9 +313,10 @@ ${OBSERVED_SRC}      <li><a href="https://www.bls.gov/cpi/" rel="noopener" targe
   var table = document.getElementById('state-cost-table');
   if (!table) return;
   var tbody = table.tBodies[0];
-  var dirs = {};
-  table.querySelectorAll('th[data-sort]').forEach(function (th, idx) {
-    function sortBy() {
+  var ths = table.tHead.rows[0].cells;
+  var dirs = { 0: 1 }; // rows ship sorted by state name, ascending
+  Array.prototype.forEach.call(ths, function (th, idx) {
+    th.querySelector('button').addEventListener('click', function () {
       var dir = dirs[idx] = -(dirs[idx] || -1);
       var rows = Array.prototype.slice.call(tbody.rows, 1); // keep US-average row pinned
       rows.sort(function (a, b) {
@@ -305,9 +326,27 @@ ${OBSERVED_SRC}      <li><a href="https://www.bls.gov/cpi/" rel="noopener" targe
         return av.localeCompare(bv) * dir;
       });
       rows.forEach(function (r) { tbody.appendChild(r); });
-    }
-    th.addEventListener('click', sortBy);
-    th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(); } });
+      Array.prototype.forEach.call(ths, function (h) { h.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+    });
+  });
+
+  // "Your state": show the row's figures on one line, then scroll to and highlight the row.
+  var pick = document.getElementById('state-pick'), out = document.getElementById('state-pick-out');
+  if (!pick || !out) return;
+  pick.addEventListener('change', function () {
+    var prev = tbody.querySelector('tr.is-picked');
+    if (prev) prev.classList.remove('is-picked');
+    out.textContent = '';
+    var row = pick.value && document.getElementById('st-' + pick.value);
+    if (!row) return;
+    var c = row.cells, link = c[0].querySelector('a');
+    out.appendChild(link ? link.cloneNode(true) : document.createTextNode(c[0].textContent));
+    var parts = [1, 2, 3, 4].map(function (i) { return ths[i].querySelector('button').firstChild.nodeValue + ' ' + c[i].textContent; });
+    out.appendChild(document.createTextNode(': ' + parts.join(' · ')));
+    row.classList.add('is-picked');
+    row.scrollIntoView({ block: 'center' });
+    if (window.ppwTrack) window.ppwTrack('state_select', { state: pick.value });
   });
 })();
 </script>

@@ -1,0 +1,5 @@
+key,value,unit,source_url,source_note,last_reviewed
+carecredit_routine_dog_state_avg_min,57,USD,https://www.carecredit.com/vetmed/costs/,CareCredit / Synchrony 2025 veterinary cost study: lowest state average for a routine dog visit (Mississippi and West Virginia),2026-12
+carecredit_routine_dog_state_avg_max,127,USD,https://www.carecredit.com/vetmed/costs/,CareCredit / Synchrony 2025 veterinary cost study: highest state average for a routine dog visit (Hawaii),2026-12
+carecredit_er_exam_dog_avg,135,USD,https://www.carecredit.com/well-u/pet-care/emergency-vet-visit-cost-and-veterinary-financing/,CareCredit / Synchrony 2025 Average Procedural Cost Study: national average emergency exam for a dog,2026-12
+carecredit_er_exam_cat_avg,143,USD,https://www.carecredit.com/well-u/pet-care/emergency-vet-visit-cost-and-veterinary-financing/,CareCredit / Synchrony 2025 Average Procedural Cost Study: national average emergency exam for a cat,2026-12

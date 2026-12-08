@@ -23,10 +23,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206i" />
-  <script src="/assets/data/csv-loader-20261206i.js" defer></script>
-  <script src="/assets/js/layout-20261206i.js" defer></script>
-  <script src="/assets/js/calculator-20261206i.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206j" />
+  <script src="/assets/js/layout-20261206j.js" defer></script>
+  <style>
+    .cost-table tr.us-avg td, .cost-table tr.us-avg td:first-child { font-weight: 600; background: linear-gradient(rgba(15,118,110,.07), rgba(15,118,110,.07)), var(--surface); }
+    .state-pick { max-width: 460px; margin: 16px 0 0; }
+    .state-pick-out { margin: 8px 0 0; line-height: 1.5; min-height: 4.5em; color: var(--ink); }
+    @media (min-width: 721px) { .state-pick-out { min-height: 3em; } }
+    #state-cost-table th button { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+    #state-cost-table tr.is-picked td { background: var(--primary-50); }
+  </style>
+  <noscript><style>.state-pick { display: none; }</style></noscript>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://petplanwise.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://petplanwise.com/guides/"},{"@type":"ListItem","position":3,"name":"Vet costs by state","item":"https://petplanwise.com/guides/vet-costs-by-state/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a vet visit cost?","acceptedAnswer":{"@type":"Answer","text":"A routine vet exam costs about $65 in the U.S., with a typical range of $55–$130 depending on the clinic and where you live. An after-hours emergency exam averages about $140 before any tests or treatment. Find your state in the table above for a local estimate."}},{"@type":"Question","name":"How much are vet bills for a dog?","acceptedAnswer":{"@type":"Answer","text":"Routine care for a healthy dog runs about $330 a year. Illness and emergencies cost more: an ER exam alone averages about $140 before diagnostics, and treatment can reach the thousands. The vet bill calculator prices specific procedures for your state."}},{"@type":"Question","name":"Which state has the most expensive vet care?","acceptedAnswer":{"@type":"Answer","text":"Washington, D.C. (about 22% above the national average), followed by California, Alaska, New York, and Washington state. A routine exam in these markets typically runs $75–$80."}},{"@type":"Question","name":"Which state has the cheapest vet care?","acceptedAnswer":{"@type":"Answer","text":"Louisiana (about 19% below the national average), followed by Mississippi, Alabama, and Arkansas. A typical routine exam there costs around $55."}},{"@type":"Question","name":"How much does a vet visit cost in my state?","acceptedAnswer":{"@type":"Answer","text":"Find your state in the table above — the routine-exam column shows the low–high range for a standard wellness visit. Nationally it is $55–$130, with $65 typical."}},{"@type":"Question","name":"Why do vet costs vary so much by state?","acceptedAnswer":{"@type":"Answer","text":"Clinic rent, staff wages, insurance overhead, and the local mix of specialty/ER hospitals all track regional cost of living. The cheapest-to-most-expensive spread is roughly 50%."}},{"@type":"Question","name":"How were these numbers calculated?","acceptedAnswer":{"@type":"Answer","text":"The national routine-exam figure comes from CareCredit's 2025 veterinary cost study: our $65 typical sits near the middle of its state averages for a routine dog visit, and its ER exam averages are $135 for dogs and $143 for cats. Each state figure is the national benchmark multiplied by a per-state cost index: half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Annual routine care is our base routine vet care plus vaccines for a dog ($330). Planning ranges, not quotes."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"U.S. Veterinary Costs by State (2026)","description":"Comparison of routine vet exam, emergency exam, and annual routine veterinary care costs across all 50 U.S. states and Washington, D.C., indexed to the national average.","url":"https://petplanwise.com/guides/vet-costs-by-state/","keywords":["vet costs by state","veterinary prices","pet care costs","vet visit cost"],"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/"},"temporalCoverage":"2026","spatialCoverage":{"@type":"Place","name":"United States"}}</script>
@@ -39,7 +46,12 @@
   <section style="padding: 24px 0 12px;"><div class="container">
     <h1>How much does a vet visit cost? Averages for all 50 states</h1>
     <p class="last-updated-stamp last-updated-static">Last updated: <strong>December 2026</strong> · <a href="/about/">Methodology</a> · <a href="/sources/">Sources</a></p>
-    <p class="lede prose">A routine vet visit costs about <strong>$65</strong> in the U.S. (typically $55–$130), an after-hours ER exam about <strong>$140</strong>, and routine care for a dog about <strong>$330 a year</strong>. Prices vary by roughly 50% across states: the same visit costs <strong>$80</strong> typical in Washington, D.C. and <strong>$55</strong> in Louisiana. CareCredit's 2025 veterinary cost study, the source of the national figure, puts state averages for a routine dog visit between $57 (Mississippi and West Virginia) and $127 (Hawaii). Our table is modeled from a cost index (BEA regional price parities plus veterinary technician wages), so its state figures will not match CareCredit's per-state survey averages. The sortable table below compares every state, indexed to the national average (index 100).</p>
+    <p class="lede prose">A routine vet visit costs about <strong>$65</strong> in the U.S. (typically $55–$130), an after-hours ER exam about <strong>$140</strong>, and routine care for a dog about <strong>$330 a year</strong>. Prices vary by roughly 50% across states: the same visit costs <strong>$80</strong> typical in Washington, D.C. and <strong>$55</strong> in Louisiana.</p>
+    <div class="field state-pick">
+      <label for="state-pick">Your state</label>
+      <select id="state-pick"><option value="">Choose a state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="DC">Washington, D.C.</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+      <p id="state-pick-out" class="state-pick-out" aria-live="polite"></p>
+    </div>
   </div></section>
 
   <section><div class="container prose">
@@ -48,69 +60,72 @@
     <div style="overflow-x:auto;">
     <table class="cost-table" id="state-cost-table">
       <thead><tr>
-        <th data-sort role="button" tabindex="0" style="cursor:pointer;">State ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">Cost index ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">Routine exam ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">ER exam ↕</th>
-        <th data-sort class="num" role="button" tabindex="0" style="cursor:pointer;">Annual routine vet care (dog) ↕</th>
+        <th aria-sort="ascending"><button type="button" data-sort>State<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>Cost index<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>Routine exam<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>ER exam<span aria-hidden="true"> ↕</span></button></th>
+        <th class="num"><button type="button" data-sort>Annual routine vet care (dog)<span aria-hidden="true"> ↕</span></button></th>
       </tr></thead>
       <tbody>
-        <tr style="background:rgba(15,118,110,0.07);font-weight:600;"><td data-v="0">United States (average)</td><td class="num" data-v="1">100</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$400</td><td class="num" data-v="330">$330</td></tr>
-        <tr><td data-v="Alabama">Alabama</td><td class="num" data-v="0.82">82</td><td class="num" data-v="55">$45–$105</td><td class="num" data-v="115">$80–$330</td><td class="num" data-v="270">$270</td></tr>
-        <tr><td data-v="Alaska">Alaska</td><td class="num" data-v="1.16">116</td><td class="num" data-v="75">$65–$150</td><td class="num" data-v="160">$115–$465</td><td class="num" data-v="385">$385</td></tr>
-        <tr><td data-v="Arizona"><a href="/states/arizona-pet-cost/">Arizona</a></td><td class="num" data-v="0.99">99</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$395</td><td class="num" data-v="325">$325</td></tr>
-        <tr><td data-v="Arkansas">Arkansas</td><td class="num" data-v="0.83">83</td><td class="num" data-v="55">$45–$110</td><td class="num" data-v="115">$85–$330</td><td class="num" data-v="275">$275</td></tr>
-        <tr><td data-v="California"><a href="/states/california-pet-cost/">California</a></td><td class="num" data-v="1.18">118</td><td class="num" data-v="75">$65–$155</td><td class="num" data-v="165">$120–$470</td><td class="num" data-v="390">$390</td></tr>
-        <tr><td data-v="Colorado"><a href="/states/colorado-pet-cost/">Colorado</a></td><td class="num" data-v="1.05">105</td><td class="num" data-v="70">$60–$135</td><td class="num" data-v="145">$105–$420</td><td class="num" data-v="345">$345</td></tr>
-        <tr><td data-v="Connecticut">Connecticut</td><td class="num" data-v="1.09">109</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="155">$110–$435</td><td class="num" data-v="360">$360</td></tr>
-        <tr><td data-v="Delaware">Delaware</td><td class="num" data-v="1">100</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$400</td><td class="num" data-v="330">$330</td></tr>
-        <tr><td data-v="Florida"><a href="/states/florida-pet-cost/">Florida</a></td><td class="num" data-v="0.99">99</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$395</td><td class="num" data-v="325">$325</td></tr>
-        <tr><td data-v="Georgia"><a href="/states/georgia-pet-cost/">Georgia</a></td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Hawaii">Hawaii</td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
-        <tr><td data-v="Idaho">Idaho</td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
-        <tr><td data-v="Illinois"><a href="/states/illinois-pet-cost/">Illinois</a></td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
-        <tr><td data-v="Indiana"><a href="/states/indiana-pet-cost/">Indiana</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
-        <tr><td data-v="Iowa">Iowa</td><td class="num" data-v="0.92">92</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$90–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Kansas">Kansas</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Kentucky">Kentucky</td><td class="num" data-v="0.87">87</td><td class="num" data-v="55">$50–$115</td><td class="num" data-v="120">$85–$350</td><td class="num" data-v="285">$285</td></tr>
-        <tr><td data-v="Louisiana">Louisiana</td><td class="num" data-v="0.81">81</td><td class="num" data-v="55">$45–$105</td><td class="num" data-v="115">$80–$325</td><td class="num" data-v="265">$265</td></tr>
-        <tr><td data-v="Maine">Maine</td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
-        <tr><td data-v="Maryland"><a href="/states/maryland-pet-cost/">Maryland</a></td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
-        <tr><td data-v="Massachusetts"><a href="/states/massachusetts-pet-cost/">Massachusetts</a></td><td class="num" data-v="1.07">107</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$430</td><td class="num" data-v="355">$355</td></tr>
-        <tr><td data-v="Michigan"><a href="/states/michigan-pet-cost/">Michigan</a></td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
-        <tr><td data-v="Minnesota"><a href="/states/minnesota-pet-cost/">Minnesota</a></td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
-        <tr><td data-v="Mississippi">Mississippi</td><td class="num" data-v="0.82">82</td><td class="num" data-v="55">$45–$105</td><td class="num" data-v="115">$80–$330</td><td class="num" data-v="270">$270</td></tr>
-        <tr><td data-v="Missouri"><a href="/states/missouri-pet-cost/">Missouri</a></td><td class="num" data-v="0.89">89</td><td class="num" data-v="60">$50–$115</td><td class="num" data-v="125">$90–$355</td><td class="num" data-v="295">$295</td></tr>
-        <tr><td data-v="Montana">Montana</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Nebraska">Nebraska</td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
-        <tr><td data-v="Nevada"><a href="/states/nevada-pet-cost/">Nevada</a></td><td class="num" data-v="1.05">105</td><td class="num" data-v="70">$60–$135</td><td class="num" data-v="145">$105–$420</td><td class="num" data-v="345">$345</td></tr>
-        <tr><td data-v="New Hampshire">New Hampshire</td><td class="num" data-v="1.04">104</td><td class="num" data-v="70">$55–$135</td><td class="num" data-v="145">$105–$415</td><td class="num" data-v="345">$345</td></tr>
-        <tr><td data-v="New Jersey"><a href="/states/new-jersey-pet-cost/">New Jersey</a></td><td class="num" data-v="1.08">108</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$110–$430</td><td class="num" data-v="355">$355</td></tr>
-        <tr><td data-v="New Mexico">New Mexico</td><td class="num" data-v="0.9">90</td><td class="num" data-v="60">$50–$115</td><td class="num" data-v="125">$90–$360</td><td class="num" data-v="295">$295</td></tr>
-        <tr><td data-v="New York"><a href="/states/new-york-pet-cost/">New York</a></td><td class="num" data-v="1.16">116</td><td class="num" data-v="75">$65–$150</td><td class="num" data-v="160">$115–$465</td><td class="num" data-v="385">$385</td></tr>
-        <tr><td data-v="North Carolina"><a href="/states/north-carolina-pet-cost/">North Carolina</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
-        <tr><td data-v="North Dakota">North Dakota</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Ohio"><a href="/states/ohio-pet-cost/">Ohio</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
-        <tr><td data-v="Oklahoma"><a href="/states/oklahoma-pet-cost/">Oklahoma</a></td><td class="num" data-v="0.87">87</td><td class="num" data-v="55">$50–$115</td><td class="num" data-v="120">$85–$350</td><td class="num" data-v="285">$285</td></tr>
-        <tr><td data-v="Oregon"><a href="/states/oregon-pet-cost/">Oregon</a></td><td class="num" data-v="1.09">109</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="155">$110–$435</td><td class="num" data-v="360">$360</td></tr>
-        <tr><td data-v="Pennsylvania"><a href="/states/pennsylvania-pet-cost/">Pennsylvania</a></td><td class="num" data-v="0.97">97</td><td class="num" data-v="65">$55–$125</td><td class="num" data-v="135">$95–$390</td><td class="num" data-v="320">$320</td></tr>
-        <tr><td data-v="Rhode Island">Rhode Island</td><td class="num" data-v="1.02">102</td><td class="num" data-v="65">$55–$135</td><td class="num" data-v="145">$100–$410</td><td class="num" data-v="335">$335</td></tr>
-        <tr><td data-v="South Carolina">South Carolina</td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
-        <tr><td data-v="South Dakota">South Dakota</td><td class="num" data-v="0.89">89</td><td class="num" data-v="60">$50–$115</td><td class="num" data-v="125">$90–$355</td><td class="num" data-v="295">$295</td></tr>
-        <tr><td data-v="Tennessee"><a href="/states/tennessee-pet-cost/">Tennessee</a></td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
-        <tr><td data-v="Texas"><a href="/states/texas-pet-cost/">Texas</a></td><td class="num" data-v="0.92">92</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$90–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Utah">Utah</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
-        <tr><td data-v="Vermont">Vermont</td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
-        <tr><td data-v="Virginia"><a href="/states/virginia-pet-cost/">Virginia</a></td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
-        <tr><td data-v="Washington"><a href="/states/washington-pet-cost/">Washington</a></td><td class="num" data-v="1.15">115</td><td class="num" data-v="75">$65–$150</td><td class="num" data-v="160">$115–$460</td><td class="num" data-v="380">$380</td></tr>
-        <tr><td data-v="Washington, D.C.">Washington, D.C.</td><td class="num" data-v="1.22">122</td><td class="num" data-v="80">$65–$160</td><td class="num" data-v="170">$120–$490</td><td class="num" data-v="405">$405</td></tr>
-        <tr><td data-v="West Virginia">West Virginia</td><td class="num" data-v="0.85">85</td><td class="num" data-v="55">$45–$110</td><td class="num" data-v="120">$85–$340</td><td class="num" data-v="280">$280</td></tr>
-        <tr><td data-v="Wisconsin"><a href="/states/wisconsin-pet-cost/">Wisconsin</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
-        <tr><td data-v="Wyoming">Wyoming</td><td class="num" data-v="0.87">87</td><td class="num" data-v="55">$50–$115</td><td class="num" data-v="120">$85–$350</td><td class="num" data-v="285">$285</td></tr>
+        <tr class="us-avg"><td data-v="0">United States (average)</td><td class="num" data-v="1">100</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$400</td><td class="num" data-v="330">$330</td></tr>
+        <tr id="st-AL"><td data-v="Alabama">Alabama</td><td class="num" data-v="0.82">82</td><td class="num" data-v="55">$45–$105</td><td class="num" data-v="115">$80–$330</td><td class="num" data-v="270">$270</td></tr>
+        <tr id="st-AK"><td data-v="Alaska">Alaska</td><td class="num" data-v="1.16">116</td><td class="num" data-v="75">$65–$150</td><td class="num" data-v="160">$115–$465</td><td class="num" data-v="385">$385</td></tr>
+        <tr id="st-AZ"><td data-v="Arizona"><a href="/states/arizona-pet-cost/">Arizona</a></td><td class="num" data-v="0.99">99</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$395</td><td class="num" data-v="325">$325</td></tr>
+        <tr id="st-AR"><td data-v="Arkansas">Arkansas</td><td class="num" data-v="0.83">83</td><td class="num" data-v="55">$45–$110</td><td class="num" data-v="115">$85–$330</td><td class="num" data-v="275">$275</td></tr>
+        <tr id="st-CA"><td data-v="California"><a href="/states/california-pet-cost/">California</a></td><td class="num" data-v="1.18">118</td><td class="num" data-v="75">$65–$155</td><td class="num" data-v="165">$120–$470</td><td class="num" data-v="390">$390</td></tr>
+        <tr id="st-CO"><td data-v="Colorado"><a href="/states/colorado-pet-cost/">Colorado</a></td><td class="num" data-v="1.05">105</td><td class="num" data-v="70">$60–$135</td><td class="num" data-v="145">$105–$420</td><td class="num" data-v="345">$345</td></tr>
+        <tr id="st-CT"><td data-v="Connecticut">Connecticut</td><td class="num" data-v="1.09">109</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="155">$110–$435</td><td class="num" data-v="360">$360</td></tr>
+        <tr id="st-DE"><td data-v="Delaware">Delaware</td><td class="num" data-v="1">100</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$400</td><td class="num" data-v="330">$330</td></tr>
+        <tr id="st-FL"><td data-v="Florida"><a href="/states/florida-pet-cost/">Florida</a></td><td class="num" data-v="0.99">99</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$395</td><td class="num" data-v="325">$325</td></tr>
+        <tr id="st-GA"><td data-v="Georgia"><a href="/states/georgia-pet-cost/">Georgia</a></td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-HI"><td data-v="Hawaii">Hawaii</td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
+        <tr id="st-ID"><td data-v="Idaho">Idaho</td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
+        <tr id="st-IL"><td data-v="Illinois"><a href="/states/illinois-pet-cost/">Illinois</a></td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
+        <tr id="st-IN"><td data-v="Indiana"><a href="/states/indiana-pet-cost/">Indiana</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
+        <tr id="st-IA"><td data-v="Iowa">Iowa</td><td class="num" data-v="0.92">92</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$90–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-KS"><td data-v="Kansas">Kansas</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-KY"><td data-v="Kentucky">Kentucky</td><td class="num" data-v="0.87">87</td><td class="num" data-v="55">$50–$115</td><td class="num" data-v="120">$85–$350</td><td class="num" data-v="285">$285</td></tr>
+        <tr id="st-LA"><td data-v="Louisiana">Louisiana</td><td class="num" data-v="0.81">81</td><td class="num" data-v="55">$45–$105</td><td class="num" data-v="115">$80–$325</td><td class="num" data-v="265">$265</td></tr>
+        <tr id="st-ME"><td data-v="Maine">Maine</td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
+        <tr id="st-MD"><td data-v="Maryland"><a href="/states/maryland-pet-cost/">Maryland</a></td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
+        <tr id="st-MA"><td data-v="Massachusetts"><a href="/states/massachusetts-pet-cost/">Massachusetts</a></td><td class="num" data-v="1.07">107</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$430</td><td class="num" data-v="355">$355</td></tr>
+        <tr id="st-MI"><td data-v="Michigan"><a href="/states/michigan-pet-cost/">Michigan</a></td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
+        <tr id="st-MN"><td data-v="Minnesota"><a href="/states/minnesota-pet-cost/">Minnesota</a></td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
+        <tr id="st-MS"><td data-v="Mississippi">Mississippi</td><td class="num" data-v="0.82">82</td><td class="num" data-v="55">$45–$105</td><td class="num" data-v="115">$80–$330</td><td class="num" data-v="270">$270</td></tr>
+        <tr id="st-MO"><td data-v="Missouri"><a href="/states/missouri-pet-cost/">Missouri</a></td><td class="num" data-v="0.89">89</td><td class="num" data-v="60">$50–$115</td><td class="num" data-v="125">$90–$355</td><td class="num" data-v="295">$295</td></tr>
+        <tr id="st-MT"><td data-v="Montana">Montana</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-NE"><td data-v="Nebraska">Nebraska</td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
+        <tr id="st-NV"><td data-v="Nevada"><a href="/states/nevada-pet-cost/">Nevada</a></td><td class="num" data-v="1.05">105</td><td class="num" data-v="70">$60–$135</td><td class="num" data-v="145">$105–$420</td><td class="num" data-v="345">$345</td></tr>
+        <tr id="st-NH"><td data-v="New Hampshire">New Hampshire</td><td class="num" data-v="1.04">104</td><td class="num" data-v="70">$55–$135</td><td class="num" data-v="145">$105–$415</td><td class="num" data-v="345">$345</td></tr>
+        <tr id="st-NJ"><td data-v="New Jersey"><a href="/states/new-jersey-pet-cost/">New Jersey</a></td><td class="num" data-v="1.08">108</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$110–$430</td><td class="num" data-v="355">$355</td></tr>
+        <tr id="st-NM"><td data-v="New Mexico">New Mexico</td><td class="num" data-v="0.9">90</td><td class="num" data-v="60">$50–$115</td><td class="num" data-v="125">$90–$360</td><td class="num" data-v="295">$295</td></tr>
+        <tr id="st-NY"><td data-v="New York"><a href="/states/new-york-pet-cost/">New York</a></td><td class="num" data-v="1.16">116</td><td class="num" data-v="75">$65–$150</td><td class="num" data-v="160">$115–$465</td><td class="num" data-v="385">$385</td></tr>
+        <tr id="st-NC"><td data-v="North Carolina"><a href="/states/north-carolina-pet-cost/">North Carolina</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
+        <tr id="st-ND"><td data-v="North Dakota">North Dakota</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-OH"><td data-v="Ohio"><a href="/states/ohio-pet-cost/">Ohio</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
+        <tr id="st-OK"><td data-v="Oklahoma"><a href="/states/oklahoma-pet-cost/">Oklahoma</a></td><td class="num" data-v="0.87">87</td><td class="num" data-v="55">$50–$115</td><td class="num" data-v="120">$85–$350</td><td class="num" data-v="285">$285</td></tr>
+        <tr id="st-OR"><td data-v="Oregon"><a href="/states/oregon-pet-cost/">Oregon</a></td><td class="num" data-v="1.09">109</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="155">$110–$435</td><td class="num" data-v="360">$360</td></tr>
+        <tr id="st-PA"><td data-v="Pennsylvania"><a href="/states/pennsylvania-pet-cost/">Pennsylvania</a></td><td class="num" data-v="0.97">97</td><td class="num" data-v="65">$55–$125</td><td class="num" data-v="135">$95–$390</td><td class="num" data-v="320">$320</td></tr>
+        <tr id="st-RI"><td data-v="Rhode Island">Rhode Island</td><td class="num" data-v="1.02">102</td><td class="num" data-v="65">$55–$135</td><td class="num" data-v="145">$100–$410</td><td class="num" data-v="335">$335</td></tr>
+        <tr id="st-SC"><td data-v="South Carolina">South Carolina</td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
+        <tr id="st-SD"><td data-v="South Dakota">South Dakota</td><td class="num" data-v="0.89">89</td><td class="num" data-v="60">$50–$115</td><td class="num" data-v="125">$90–$355</td><td class="num" data-v="295">$295</td></tr>
+        <tr id="st-TN"><td data-v="Tennessee"><a href="/states/tennessee-pet-cost/">Tennessee</a></td><td class="num" data-v="0.91">91</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="125">$90–$365</td><td class="num" data-v="300">$300</td></tr>
+        <tr id="st-TX"><td data-v="Texas"><a href="/states/texas-pet-cost/">Texas</a></td><td class="num" data-v="0.92">92</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$90–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-UT"><td data-v="Utah">Utah</td><td class="num" data-v="0.93">93</td><td class="num" data-v="60">$50–$120</td><td class="num" data-v="130">$95–$370</td><td class="num" data-v="305">$305</td></tr>
+        <tr id="st-VT"><td data-v="Vermont">Vermont</td><td class="num" data-v="1.01">101</td><td class="num" data-v="65">$55–$130</td><td class="num" data-v="140">$100–$405</td><td class="num" data-v="335">$335</td></tr>
+        <tr id="st-VA"><td data-v="Virginia"><a href="/states/virginia-pet-cost/">Virginia</a></td><td class="num" data-v="1.06">106</td><td class="num" data-v="70">$60–$140</td><td class="num" data-v="150">$105–$425</td><td class="num" data-v="350">$350</td></tr>
+        <tr id="st-WA"><td data-v="Washington"><a href="/states/washington-pet-cost/">Washington</a></td><td class="num" data-v="1.15">115</td><td class="num" data-v="75">$65–$150</td><td class="num" data-v="160">$115–$460</td><td class="num" data-v="380">$380</td></tr>
+        <tr id="st-DC"><td data-v="Washington, D.C.">Washington, D.C.</td><td class="num" data-v="1.22">122</td><td class="num" data-v="80">$65–$160</td><td class="num" data-v="170">$120–$490</td><td class="num" data-v="405">$405</td></tr>
+        <tr id="st-WV"><td data-v="West Virginia">West Virginia</td><td class="num" data-v="0.85">85</td><td class="num" data-v="55">$45–$110</td><td class="num" data-v="120">$85–$340</td><td class="num" data-v="280">$280</td></tr>
+        <tr id="st-WI"><td data-v="Wisconsin"><a href="/states/wisconsin-pet-cost/">Wisconsin</a></td><td class="num" data-v="0.96">96</td><td class="num" data-v="60">$55–$125</td><td class="num" data-v="135">$95–$385</td><td class="num" data-v="315">$315</td></tr>
+        <tr id="st-WY"><td data-v="Wyoming">Wyoming</td><td class="num" data-v="0.87">87</td><td class="num" data-v="55">$50–$115</td><td class="num" data-v="120">$85–$350</td><td class="num" data-v="285">$285</td></tr>
       </tbody>
     </table>
     </div>
     <p class="muted" style="font-size:14px;">Annual routine vet care covers wellness exams, core vaccines, and routine bloodwork for a healthy adult dog — it excludes emergencies, dental cleanings, and chronic conditions. Cat routine care runs roughly 45% less. Estimate your own total in the <a href="/dog-cost-calculator/">dog</a> or <a href="/cat-cost-calculator/">cat cost calculator</a>.</p>
+
+    <h2>How these numbers are made</h2>
+    <p>CareCredit's 2025 veterinary cost study, the source of the national figure, puts state averages for a routine dog visit between $57 (Mississippi and West Virginia) and $127 (Hawaii). Our table is modeled from a cost index (BEA regional price parities plus veterinary technician wages), so its state figures will not match CareCredit's per-state survey averages. The sortable table above compares every state, indexed to the national average (index 100).</p>
 <!-- calc-cta -->
     <div class="card" data-calc-cta="vet-bill" style="max-width:var(--readw);margin:20px 0;">
       <h2 style="font-size:18px;margin:0 0 8px;">Estimate your own cost</h2>
@@ -225,9 +240,10 @@
   var table = document.getElementById('state-cost-table');
   if (!table) return;
   var tbody = table.tBodies[0];
-  var dirs = {};
-  table.querySelectorAll('th[data-sort]').forEach(function (th, idx) {
-    function sortBy() {
+  var ths = table.tHead.rows[0].cells;
+  var dirs = { 0: 1 }; // rows ship sorted by state name, ascending
+  Array.prototype.forEach.call(ths, function (th, idx) {
+    th.querySelector('button').addEventListener('click', function () {
       var dir = dirs[idx] = -(dirs[idx] || -1);
       var rows = Array.prototype.slice.call(tbody.rows, 1); // keep US-average row pinned
       rows.sort(function (a, b) {
@@ -237,9 +253,27 @@
         return av.localeCompare(bv) * dir;
       });
       rows.forEach(function (r) { tbody.appendChild(r); });
-    }
-    th.addEventListener('click', sortBy);
-    th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(); } });
+      Array.prototype.forEach.call(ths, function (h) { h.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+    });
+  });
+
+  // "Your state": show the row's figures on one line, then scroll to and highlight the row.
+  var pick = document.getElementById('state-pick'), out = document.getElementById('state-pick-out');
+  if (!pick || !out) return;
+  pick.addEventListener('change', function () {
+    var prev = tbody.querySelector('tr.is-picked');
+    if (prev) prev.classList.remove('is-picked');
+    out.textContent = '';
+    var row = pick.value && document.getElementById('st-' + pick.value);
+    if (!row) return;
+    var c = row.cells, link = c[0].querySelector('a');
+    out.appendChild(link ? link.cloneNode(true) : document.createTextNode(c[0].textContent));
+    var parts = [1, 2, 3, 4].map(function (i) { return ths[i].querySelector('button').firstChild.nodeValue + ' ' + c[i].textContent; });
+    out.appendChild(document.createTextNode(': ' + parts.join(' · ')));
+    row.classList.add('is-picked');
+    row.scrollIntoView({ block: 'center' });
+    if (window.ppwTrack) window.ppwTrack('state_select', { state: pick.value });
   });
 })();
 </script>

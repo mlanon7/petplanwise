@@ -75,6 +75,7 @@ const FILES = {
   "state-adjusted-categories.csv": "The cost categories the state and city multipliers apply to. Categories not listed use national prices.",
   "supplements.csv": "Monthly cost range for common dog supplements at a 50 lb label dose, from retailer prices. Used by the dog supplements guide, not the calculators.",
   "life-expectancy.csv": "Average years of life by dog size class and cat environment, used for lifetime totals.",
+  "external-benchmarks.csv": "Published benchmark figures quoted on the vet costs by state guide (CareCredit state-average exam and ER exam figures), each with its source. Used by that guide, not the calculators.",
   "observed-clinic-prices.csv": "Prices 65 veterinary clinics in five states post on their own websites (December 2026), as medians, middle-half and low-high by state, service and clinic type (full-service or low-cost/nonprofit), with the number of clinics behind each figure. Clinic names are withheld, and figures from fewer than 3 clinics are left out. Used by the vet costs by state guide, not the calculators. Each row also carries a <code>source_note</code>; its <code>source_url</code> points to the method on that guide, since clinic pages are not linked.",
 };
 const csvRows = f => rd("assets/data/csv/" + f).replace(/\0/g, "").split(/\r?\n/).filter(l => l.trim()).length - 1;

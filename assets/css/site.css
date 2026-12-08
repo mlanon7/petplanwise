@@ -678,6 +678,23 @@ section { padding: 48px 0; }
   /* Wide tables scroll inside themselves instead of widening the page. */
   .cost-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; }
   .cost-table th, .cost-table td { padding: 12px 12px; }
+  /* Scroll cue: right-edge shadow that hides once scrolled to the end (local/scroll
+     background trick), plus a sticky first column so row labels stay visible. */
+  .cost-table {
+    --scroll-shadow: rgba(0,0,0,0.22);
+    background:
+      linear-gradient(to left, var(--surface) 40%, transparent) right center / 32px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right center / 14px 100% no-repeat scroll,
+      var(--surface);
+  }
+  [data-theme="dark"] .cost-table { --scroll-shadow: rgba(255,255,255,0.22); }
+  .cost-table thead { background: transparent; }
+  .cost-table th { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+  .cost-table th:first-child, .cost-table td:first-child {
+    position: sticky; left: 0; z-index: 1;
+    background: var(--surface); box-shadow: 1px 0 0 var(--border);
+  }
+  .cost-table th:first-child { background: var(--surface-2); }
 }
 
 /* ---------- FAQ ---------- */
@@ -2645,3 +2662,11 @@ main .container.prose h2,
 /* unslop polish 2026-12: money never wraps; form column stays in view beside long results */
 .cost-table td.num, .breakdown td.num { white-space: nowrap; }
 @media (min-width: 901px) { .calc-form { position: sticky; top: 80px; align-self: start; } }
+
+/* PH3 (2026-12): on phones, breed pages show the quick-answer lede before
+   the hero photo so the answer lands on the first screen. Desktop unchanged. */
+@media (max-width: 720px) {
+  .container:has(> .breed-hero-static) { display: flex; flex-direction: column; }
+  /* width: auto margins in a flex column would shrink the figure to 0 (its img is absolute) */
+  .container > .breed-hero-static { order: 1; width: 100%; }
+}

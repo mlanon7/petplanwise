@@ -106,7 +106,7 @@ function walk(dir, out) {
     "insurance-monthly-premium:cat:kitten", "insurance-monthly-premium:cat:senior"]);
   const csvDir = process.argv.includes("--csv-dir") ? path.resolve(process.argv[process.argv.indexOf("--csv-dir") + 1]) : path.join(ROOT, "assets/data/csv");
   for (const [file, keyOf] of [["base-costs", r => r.species + ":" + r.category], ["procedures", r => r.key],
-                               ["insurance-monthly-premium", r => r.species + ":" + r.stage]]) {
+                               ["insurance-monthly-premium", r => r.species + ":" + r.stage], ["external-benchmarks", r => r.key]]) {
     D._parseCSV(fs.readFileSync(path.join(csvDir, file + ".csv"), "utf8")).forEach(r => {
       const id = file + ":" + keyOf(r);
       if (!(r.source_url || "").trim() && !(r.source_note || "").trim() && !UNSOURCED_UNTIL_DS2.has(id)) errs.push(`${file}.csv ${keyOf(r)}: no source_url and no source_note`);

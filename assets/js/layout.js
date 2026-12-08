@@ -684,17 +684,16 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       if (document.querySelector(".related-cluster")) return;
       var p = window.location.pathname;
       var isBreedPage = /^\/breeds\/[^/]+-cost\/?$/.test(p);
-      var isBreedStatePage = /^\/breeds\/[^/]+-cost-in-[^/]+\/?$/.test(p);
       var isStatePage = /^\/states\/[^/]+-pet-cost\/?$/.test(p);
       var isCalcPage = /^\/(dog-cost-calculator|cat-cost-calculator|vet-bill-calculator|emergency-vet-cost-calculator|pet-insurance-vs-savings)\/?$/.test(p);
       var isGuidePage = /^\/guides\/[^/]+\/?$/.test(p);
-      if (!isBreedPage && !isBreedStatePage && !isStatePage && !isCalcPage && !isGuidePage) return;
+      if (!isBreedPage && !isStatePage && !isCalcPage && !isGuidePage) return;
       // one related block per page: skip when the page already has a static one
       var hs = document.querySelectorAll("main h2");
       for (var hi = 0; hi < hs.length; hi++) if (/^Related/.test(hs[hi].textContent.trim())) return;
 
       var links = [];
-      if (isBreedPage || isBreedStatePage) {
+      if (isBreedPage) {
         links = [
           { href: "/pet-insurance-vs-savings/", text: "Should I get pet insurance? — interactive calculator" },
           { href: "/guides/dog-dental-cleaning-cost/", text: "Dog dental cleaning cost (procedure breakdown)" },

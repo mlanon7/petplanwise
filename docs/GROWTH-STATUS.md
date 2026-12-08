@@ -55,6 +55,57 @@ Growth therefore depends on three things:
 
 **The repo:** 195 URLs in five child sitemaps under `/sitemap.xml`: 19 core pages, 5 calculators, 71 breed pages, 25 state hubs and 75 guides. The 150 breed-by-state pages were retired on 2026-12-06 and now 301 to their breed pages. `npm test` runs the calculator tests, the consistency check (which now also fails on an unsourced or stale cost row) and the guide-sources check.
 
+**Where readers go after the answer (NX1, read 2026-12-07)**
+
+GA4 loads only after a visitor accepts the consent banner, so it sees a small, self-selected part of the audience. Over the last 28 days (Nov 9 to Dec 6) it recorded 197 users, while Ahrefs Web Analytics (cookieless) counted about 2,500 visitors in 30 days. Treat GA4 counts as a floor, not a rate.
+
+| GA4, last 28 days | Value |
+|---|---|
+| Users / sessions / page views | 197 / 276 / 490 |
+| Calculator interaction events (`calc_interact`) | 2, from 1 user |
+| Other tracked events | `estimate_copied` 2, `cant_pay_open` 1 |
+| Top page by views | `/guides/vet-costs-by-state/` (78 views, 60 users) |
+
+| Ahrefs Web Analytics, 30 days | Exit visitors | Exit rate |
+|---|---|---|
+| `/guides/vet-costs-by-state/` | 312 | 74.3% |
+| `/guides/cat-bloodwork-cost/` | 112 | 87.0% |
+| `/breeds/french-bulldog-cost/` | 96 | 89.1% |
+| `/guides/pet-sedation-anesthesia-cost/` | 75 | 88.6% |
+| `/guides/pet-surgery-cost/` | 73 | 87.6% |
+| `/breeds/labrador-retriever-cost/` | 77 | 91.9% |
+| `/guides/puppy-first-year-cost/` | 67 | 79.6% |
+| `/guides/cat-x-ray-cost/` | 65 | 86.3% |
+
+Most readers get the number and leave. Among the visitors GA4 can see, almost none used a calculator. Beagle and vet-visit-without-insurance were not in the top 15 exit pages, and per-page pages-per-visit was not read.
+
+**Pages cited in Google's AI answers (AI1, read 2026-12-07, 28 days)**
+
+142 pages, 580 clicks, 65,054 impressions. Full list in `_research/ai-citations-2026-12.csv` (local, gitignored). Top 20 by clicks:
+
+| Page | Clicks | Impressions |
+|---|---|---|
+| `/guides/vet-costs-by-state/` | 196 | 22,213 |
+| `/guides/cat-bloodwork-cost/` | 47 | 4,814 |
+| `/guides/dog-vs-cat-lifetime-cost/` | 38 | 1,680 |
+| `/guides/puppy-first-year-cost/` | 33 | 2,507 |
+| `/guides/cat-sedation-cost/` | 28 | 2,611 |
+| `/guides/pet-surgery-cost/` | 26 | 4,467 |
+| `/guides/cat-abscess-cost/` | 20 | 1,575 |
+| `/breeds/french-bulldog-cost/` | 19 | 3,139 |
+| `/guides/dog-sedation-anesthesia-cost/` | 18 | 1,741 |
+| `/guides/cat-x-ray-cost/` | 17 | 3,101 |
+| `/breeds/labrador-retriever-cost/` | 13 | 1,964 |
+| `/guides/pet-sedation-anesthesia-cost/` | 13 | 1,878 |
+| `/guides/parvo-treatment-cost/` | 11 | 997 |
+| `/guides/pet-ultrasound-cost/` | 11 | 839 |
+| `/guides/dog-ear-infection-cost/` | 10 | 782 |
+| `/guides/why-are-vet-bills-so-expensive-in-2026/` | 9 | 579 |
+| `/cat-cost-calculator/` | 8 | 390 |
+| `/emergency-vet-cost-calculator/` | 5 | 414 |
+| `/` | 5 | 290 |
+| `/guides/vet-visit-cost-without-insurance/` | 4 | 1,090 |
+
 ---
 
 ## 3. Outreach state
