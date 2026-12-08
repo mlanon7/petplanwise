@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /* Page-vs-engine consistency gate (run by `npm test`).
-   (a) Breed pages: the per-year and lifetime figures stated in the FAQ agree
+   (a) Breed pages: the per-year and lifetime figures stated in the FAQ, the meta
+       description, any "Lifetime:" statement, "including a $N purchase price" wording,
+       quick answer and the opening "Annual: / Lifetime:" line agree
        with what the page's own calculator shows by default (U.S. average,
        adult, standard care, no insurance).
    (b) Every guide data-preset key exists in procedures.csv.
@@ -48,21 +50,32 @@ function walk(dir, out) {
     const m = html.match(/<div data-calculator="(dog|cat)"[^>]*data-breed="([^"]+)"/);
     if (!m || /-cost-in-/.test(rel)) continue;
     const r = E.computePet(m[1], { breed: m[2], stage: "adult", state: "US", lifestyle: "standard", insurance: "no", indoor: "indoor" });
-    const check = (label, text, val) => {
+    // Ranges: rounded per-year ranges get TOL slack; lifetime ranges (strict) must contain the
+    // engine figure. A single "about $X" figure must be within 10%.
+    const check = (label, text, val, strict) => {
       if (!text) return;
-      const rng = text.match(/\$([\d,]+)\s*[–-]\s*\$([\d,]+)/), one = text.match(/\$([\d,]+)/g);
-      if (rng) { if (val < num(rng[1]) * (1 - TOL) || val > num(rng[2]) * (1 + TOL)) errs.push(`${rel}: ${label} says ${rng[0]}, calculator shows $${Math.round(val)}`); }
+      const rng = text.match(/\$([\d,]+)\s*[–-]\s*\$([\d,]+)/), one = text.match(/\$([\d,]+)/g), t = strict ? 0 : TOL;
+      if (rng) { if (val < num(rng[1]) * (1 - t) || val > num(rng[2]) * (1 + t)) errs.push(`${rel}: ${label} says ${rng[0]}, calculator shows $${Math.round(val)}`); }
       else if (one) { const v = num(one[one.length - 1]); if (Math.abs(val - v) / v > 0.1) errs.push(`${rel}: ${label} says $${v}, calculator shows $${Math.round(val)}`); }
     };
+    // Every lifetime statement on the page (meta description, FAQ, quick answer, body).
+    const L = r.lifetime.typical;
+    for (const x of html.matchAll(/Lifetime(?: cost)?(?::| is typically| runs| typically runs) (?:<strong>)?((?:about |About )?\$[\d,]+(?:\s*[–-]\s*\$[\d,]+)?)(?![\d,])/g)) check("lifetime statement", x[1], L, true);
+    for (const x of html.matchAll(/(\$[\d,]+\s*[–-]\s*\$[\d,]+)\+? over (?:a |the )?lifetime/g)) check("lifetime statement", x[1], L, true);
+    // "including a $N purchase price, ... will cost roughly $A–$B": the range must hold engine + N.
+    for (const x of html.matchAll(/including a (\$[\d,]+) purchase price, [^.]*? will cost (?:roughly |about )?(\$[\d,]+(?:[–-]\$[\d,]+)?)/g)) check("lifetime incl. purchase", x[2], L + num(x[1]), true);
     const faq = name => { const x = html.match(new RegExp('"name":"' + name + '[^"]*","acceptedAnswer":\{"@type":"Answer","text":"([^"]*)"')); return x && x[1]; };
     check("per-year FAQ", (faq("How much does an? [^\"]*cost per year") || "").replace(/\([^)]*\)/g, ""), r.annual.typical);
     const life = faq("What is the lifetime cost");
-    if (life) check("lifetime FAQ", life.replace(/\$[\d,]+ purchase price/, ""), r.lifetime.typical);
+    if (life && !/including a \$[\d,]+ purchase price/.test(life)) check("lifetime FAQ", life.replace(/\$[\d,]+ purchase price/, ""), r.lifetime.typical, true);
     const lc = html.match(/Lifetime cost: ((?:about )?\$[\d,]+(?:[–-]\$[\d,]+)?)/);
-    if (lc) check("lifetime summary", lc[1], r.lifetime.typical);
+    if (lc) check("lifetime summary", lc[1], r.lifetime.typical, true);
     // Quick-answer box: "about <strong>$X/year</strong> to own and <strong>$Y</strong> over a N-year ..."
     const qa = html.match(/<strong>(\$[\d,]+)\/year<\/strong> to own,? and <strong>(?:about )?(\$[\d,]+(?:[–-]\$[\d,]+)?)<\/strong> over/i);
-    if (qa) { check("quick-answer yearly", qa[1], r.annual.typical); check("quick-answer lifetime", qa[2], r.lifetime.typical); }
+    if (qa) { check("quick-answer yearly", qa[1], r.annual.typical); check("quick-answer lifetime", qa[2], r.lifetime.typical, true); }
+    // Opening line: "Annual: <strong>$X</strong>. Lifetime: <strong>$Y</strong> over ..."
+    const op = html.match(/Annual: <strong>([^<]*)<\/strong>\.? Lifetime: <strong>([^<]*)<\/strong>/);
+    if (op) { check("opening-line annual", op[1], r.annual.typical); check("opening-line lifetime", op[2], r.lifetime.typical, true); }
     if (/[a-z,] <strong>About \$/.test(html)) errs.push(`${rel}: "About" capitalized mid-sentence`);
   }
 
@@ -99,17 +112,11 @@ function walk(dir, out) {
   }
 
   // (e) cost rows carry a source (url or note) and a last_reviewed within 18 months.
-  // shortcut: these ten rows are unsourced until DS2 (growth plan phase 3) sources them; delete this list then.
-  const UNSOURCED_UNTIL_DS2 = new Set(["base-costs:dog:vaccines", "base-costs:dog:boarding", "base-costs:dog:supplies",
-    "base-costs:cat:vaccines", "base-costs:cat:supplies", "base-costs:cat:grooming",
-    "insurance-monthly-premium:dog:puppy", "insurance-monthly-premium:dog:senior",
-    "insurance-monthly-premium:cat:kitten", "insurance-monthly-premium:cat:senior"]);
   const csvDir = process.argv.includes("--csv-dir") ? path.resolve(process.argv[process.argv.indexOf("--csv-dir") + 1]) : path.join(ROOT, "assets/data/csv");
   for (const [file, keyOf] of [["base-costs", r => r.species + ":" + r.category], ["procedures", r => r.key],
                                ["insurance-monthly-premium", r => r.species + ":" + r.stage], ["external-benchmarks", r => r.key]]) {
     D._parseCSV(fs.readFileSync(path.join(csvDir, file + ".csv"), "utf8")).forEach(r => {
-      const id = file + ":" + keyOf(r);
-      if (!(r.source_url || "").trim() && !(r.source_note || "").trim() && !UNSOURCED_UNTIL_DS2.has(id)) errs.push(`${file}.csv ${keyOf(r)}: no source_url and no source_note`);
+      if (!(r.source_url || "").trim() && !(r.source_note || "").trim()) errs.push(`${file}.csv ${keyOf(r)}: no source_url and no source_note`);
       const age = Date.now() - new Date(r.last_reviewed).getTime();
       if (!(age < 548 * 864e5)) errs.push(`${file}.csv ${keyOf(r)}: last_reviewed "${r.last_reviewed}" missing or older than 18 months`);
     });

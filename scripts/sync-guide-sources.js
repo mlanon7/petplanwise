@@ -114,7 +114,24 @@ const ESTIMATE_BASIS = {
   "p:abscess_cat": "typical and high cost of a cat abscess that needs sedation or surgical drainage. The low end is CareCredit's emergency wound-treatment average",
   "p:kidney_cat_year": `yearly cost of cat kidney disease care. $600 and $3,500 are the <a href="/guides/cat-kidney-disease-cost/">cat kidney disease guide</a>'s early-stable and advanced yearly totals and $2,050 is their midpoint; the AAHA/AAFP guidelines set the monitoring schedule but publish no prices`,
   "p:urinary_blockage": "low, typical and high of cat urinary blockage treatment, from catheter-only unblocking to PU surgery. Embrace's published range for PU surgery cases is $1,500 to $5,000 or more, and $1,000 to $3,000 per catheterization episode",
-  "p:anesthesia": "low and high ends of general anesthesia (anesthesia portion). Lemonade publishes only the $284 typical line"
+  "p:anesthesia": "low and high ends of general anesthesia (anesthesia portion). Lemonade publishes only the $284 typical line",
+  // growth plan phase 3 (DS1, DS2)
+  "p:c_section_emergency": "emergency dog C-section. No source we checked prices it; the range sits above CareCredit's planned C-section average of $1,229",
+  "b:dog/preventatives": "low and high of dog flea, tick and heartworm prevention: CareCredit's per-product ranges ($29 to $66 and $18 to $42) read as monthly. The typical is CareCredit's monthly averages ($36 plus $23) times 12",
+  "b:cat/preventatives": "low and high of cat flea and tick prevention: CareCredit's $20 to $80 range read as monthly. The typical is CareCredit's $29 monthly average times 12",
+  "b:dog/grooming": "yearly dog grooming. No published annual figure; six bath-and-nail-trim visits at the PetSmart prices CareCredit lists come to about $252",
+  "b:dog/training": "yearly dog training. The typical is one group program and the high six private sessions, at PetPlace's published prices",
+  "b:dog/boarding": "yearly dog boarding. The typical is five nights at CareCredit's $47 mid-range nightly rate; the high is about five nights at the top of its range",
+  "b:dog/supplies": "yearly dog supplies after the first year. No published total; built from APPA toy spending and CareCredit's monthly waste-bag and toy prices",
+  "b:dog/license": "dog license fees, which are set locally. The range spans county fees for altered and unaltered dogs (for example $16 and $28 in Thurston County, WA)",
+  "b:cat/litter": "the typical yearly cost of cat litter, inside CareCredit's $15 to $75 a month",
+  "b:cat/dental": "the typical yearly cost of cat dental care, since a cleaning is not needed every year. The range is CareCredit's $59 to $719",
+  "b:cat/supplies": "yearly cat supplies after the first year. No published total; built from APPA toy spending",
+  "b:cat/grooming": "the typical yearly cost of cat grooming (most cats are groomed at home), inside CareCredit's $0 to $50 a month",
+  "i:dog/puppy": "puppy insurance premiums: the adult premium (NAPHIA's 2026 average) times 0.87, the puppy-to-adult ratio in Insurify's 2026 quote medians",
+  "i:dog/senior": "senior dog insurance premiums: the adult premium times 2.10, the middle of published senior-to-adult quote ratios (Embrace, Spot, Insurify)",
+  "i:cat/kitten": "kitten insurance premiums: the adult premium (NAPHIA's 2026 average) times 0.75. Published kitten-to-adult quote ratios run 0.70 to 1.00",
+  "i:cat/senior": "senior cat insurance premiums: the adult premium times 1.89. Published senior-to-adult quote ratios run 1.50 to 2.82"
 };
 // The page itself is written by a generator that emits priceSourcesBlock(); only the block is synced.
 const GENERATOR_OWNED = new Set(["vet-costs-by-state", "is-pet-insurance-worth-it", "cant-afford-vet-bill", "dog-supplements"]);
@@ -126,7 +143,7 @@ const ORG = {
   "embracepetinsurance.com": "Embrace", "petmd.com": "PetMD", "petsbest.com": "Pets Best",
   "veterinarypracticenews.com": "Veterinary Practice News", "investors.trupanion.com": "Trupanion",
   "lemonade.com": "Lemonade", "chewy.com": "Chewy", "acvs.org": "American College of Veterinary Surgeons",
-  "aaha.org": "AAHA", "vet.cornell.edu": "Cornell University College of Veterinary Medicine",
+  "aaha.org": "AAHA", "insurify.com": "Insurify", "petplace.com": "PetPlace", "thurstoncountywa.gov": "Thurston County, WA", "vet.cornell.edu": "Cornell University College of Veterinary Medicine",
   "vdl.umn.edu": "University of Minnesota Veterinary Diagnostic Laboratory",
   "vetmed.illinois.edu": "University of Illinois Veterinary Teaching Hospital"
 };
@@ -138,6 +155,7 @@ const TITLE = {
   "https://www.frontiersin.org/articles/10.3389/fvets.2023.1082102/full": "2023 study of dog and cat life expectancy",
   "https://investors.trupanion.com/news/Press-Releases/news-details/2025/Cool-Hydrated-and-In-Their-Lane-Dont-Let-Your-Pet-Become-a-Statistic-This-Summer-2025-Dqr4ioykui/default.aspx": "summer 2025 heat claims release",
   "https://www.acvs.org/small-animal/": "small animal conditions",
+  "https://www.thurstoncountywa.gov/departments/auditor/licensing-services/license-your-pet": "pet license fees",
   "https://vdl.umn.edu/tests-fees/histopathologysurgicalssurgical-biopsy": "histopathology fees",
   "https://vetmed.illinois.edu/hospital/referral-services/guidelines-i-131-therapy": "I-131 therapy guidelines",
   "https://www.vet.cornell.edu/departments-centers-and-institutes/sprecher-institute-comparative-cancer-research": "Sprecher Institute for Comparative Cancer Research",

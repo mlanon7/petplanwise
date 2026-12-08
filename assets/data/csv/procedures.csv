@@ -22,11 +22,11 @@ parvo,Parvo treatment (puppy),600,3000,6500,dog,Suspected parvo in unvaccinated 
 hbc,Hit-by-car trauma,1000,4000,12000,any,,https://www.carecredit.com/vetmed/costs/,2026-12,Emergency,
 seizure_workup,Seizure diagnostics,500,1400,3500,any,,https://www.carecredit.com/vetmed/costs/,2026-12,Tests and imaging,
 heatstroke,Heatstroke treatment,400,1500,4500,any,"Move to shade, apply cool (not cold) water, drive to ER.",https://investors.trupanion.com/news/Press-Releases/news-details/2025/Cool-Hydrated-and-In-Their-Lane-Dont-Let-Your-Pet-Become-a-Statistic-This-Summer-2025-Dqr4ioykui/default.aspx,2026-12,Emergency,
-acl_surgery,ACL/CCL surgery (dog),2000,4500,7500,dog,,https://www.carecredit.com/well-u/pet-care/dog-acl-surgery-cost/,2026-12,Surgery,
+acl_surgery,ACL/CCL surgery (dog),2793,3525,6417,dog,,https://www.carecredit.com/well-u/pet-care/dog-acl-surgery-cost/,2026-12,Surgery,CareCredit (2026-04) from the 2025 Synchrony Average Procedural Cost Study: TPLO; national average $3525; state averages $2793 to $6417 (source_url). Extracapsular repair can cost less than the low. Checked 2026-12-07.
 ivdd_surgery,IVDD spinal surgery,3500,7000,12000,dog,,https://www.petmd.com/dog/conditions/neurological/c_dg_intervertebral_disc_disease,2026-12,Surgery,
 exam_only,Exam fee only,55,65,130,any,,https://www.carecredit.com/vetmed/costs/,2026-12,Routine care,
-vaccines_cat_year,"Vaccines, adult cat (per year)",60,110,160,cat,,https://www.carecredit.com/vetmed/costs/,2026-12,Routine care,
-vaccines_dog_year,"Vaccines, adult dog (per year)",80,190,300,dog,,https://www.carecredit.com/vetmed/costs/,2026-12,Routine care,
+vaccines_cat_year,"Vaccines, adult cat (per year)",65,98,160,cat,,https://www.carecredit.com/vetmed/costs/,2026-12,Routine care,Sum of CareCredit national per-vaccine averages (2025 Synchrony cost study; source_url): low = FVRCP 34 + rabies 31; typical adds FeLV 33; high adds Bordetella 34 and chlamydia 28. Checked 2026-12-07.
+vaccines_dog_year,"Vaccines, adult dog (per year)",77,150,203,dog,,https://www.carecredit.com/vetmed/costs/,2026-12,Routine care,Sum of CareCredit national per-vaccine averages (2025 Synchrony cost study; source_url): low = DHPP 42 + rabies 35; typical adds leptospirosis 34 and Bordetella 39; high adds canine influenza 53. Checked 2026-12-07.
 spay_private_cat,"Spay, private vet (cat)",200,350,500,cat,,https://www.carecredit.com/vetmed/costs/,2026-12,Surgery,
 neuter_private_dog,"Neuter, private vet (dog)",385,485,885,dog,,https://www.carecredit.com/well-u/pet-care/dog-spay-neuter-cost/,2026-12,Surgery,
 xray_region_cat,"X-ray, one region (cat)",100,160,400,cat,,https://www.carecredit.com/vetmed/costs/,2026-12,Tests and imaging,
@@ -50,8 +50,8 @@ fho_surgery,"Hip surgery, FHO (per hip, dog)",2210,2790,5080,dog,,https://www.ca
 fho_surgery_cat,"Hip surgery, FHO (per hip, cat)",1000,1850,3000,cat,,https://www.chewy.com/education/cat/health-and-wellness/hip-dysplasia-in-cats,2026-12,Surgery,low 1000 = Great Pet Care one-sided FHNE around $1000-$1500 (https://www.greatpetcare.com/cat-health/hip-dysplasia-in-cats/); typical 1850 = midpoint of Chewy $1200-$2500 or more per hip (source_url); high 3000 = PetMD FHO $1200-$3000 per hip with cats in the same range toward the lower end (https://www.petmd.com/dog/procedure/fho-surgery-dog-cat)
 hip_replacement_dog,"Total hip replacement (dog, per hip)",4000,7000,10000,dog,,https://www.carecredit.com/well-u/pet-care/dog-hip-dysplasia-surgery-cost-financing/,2026-12,Surgery,
 cherry_eye,Cherry eye surgery,300,545,2500,dog,,https://www.carecredit.com/vetmed/article/cherry-eye-surgery-cost-and-cherry-eye-surgery-financing/,2026-12,Surgery,
-c_section_planned,"C-section, planned (dog)",700,1300,2000,dog,,https://www.carecredit.com/well-u/pet-care/dog-c-section-cost/,2026-12,Surgery,
-c_section_emergency,"C-section, emergency (dog)",1500,2500,4000,dog,,https://www.acvs.org/small-animal/,2026-12,Emergency,
+c_section_planned,"C-section, planned (dog)",974,1229,2226,dog,,https://www.carecredit.com/well-u/pet-care/dog-c-section-cost/,2026-12,Surgery,CareCredit (2026-03) from the 2025 Synchrony cost study: preplanned dog C-section average $1229; range $974 to $2226 (source_url). Checked 2026-12-07.
+c_section_emergency,"C-section, emergency (dog)",1500,2500,4000,dog,,https://www.carecredit.com/well-u/pet-care/dog-c-section-cost/,2026-12,Emergency,Our estimate: no source we checked prices an emergency C-section. CareCredit (2026-03) gives the planned average $1229 (range $974 to $2226) and says an emergency C-section may cost more (source_url); the ACVS small-animal pages give no prices. Low set above the planned average. Checked 2026-12-07.
 parvo_hospital,"Parvo hospital stay, 3-5 days (dog)",1000,3000,5000,dog,,https://www.embracepetinsurance.com/research/does-pet-insurance-cover-parvo,2026-12,Emergency,
 heartworm,Heartworm treatment (dog),600,1500,3000,dog,,https://www.carecredit.com/well-u/pet-care/how-does-heartworm-treatment-work/,2026-12,Ongoing condition,
 chemo_cat,Chemotherapy course (cat),2000,5000,8000,cat,,https://www.carecredit.com/well-u/pet-care/cat-and-dog-chemotherapy-cost-and-financing/,2026-12,Ongoing condition,

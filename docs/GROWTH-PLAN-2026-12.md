@@ -193,11 +193,11 @@ Needs **D3**. The December pilot read the prices that clinics post on their own 
 | ID | Pri | Route | What is wrong | Do this | Done when |
 |---|---|---|---|---|---|
 | RP1 | P0 | J | The collection rules live in one script's comments. The script is fixed to five states. | Freeze the protocol (Appendix A) as `_research/observed-prices/PROTOCOL.md`. Copy the generator to `scripts/gen-observed-prices.js` with `STATES` read from the files present and state names from `state-multipliers.csv`; the dated script stays as the record of the pilot. Add `scripts/check-observed-raw.js` (Appendix A, "File checks"). | Running the new generator on the five pilot files reproduces `assets/data/csv/observed-clinic-prices.csv` byte for byte. |
-| RP2a | P0 | R | Unknown yield and cost per state. | Trial batch of six: two large (IL, PA), two mid-sized (CO, NC), two small (VT, WY). One research agent per state using the brief in Appendix B, run together. Each writes `_research/observed-prices/<ST>.csv`. | Six files pass `check-observed-raw.js`. The dispatcher reports clinics and usable prices per state, tool calls per agent, and whether the small states reached the minimum. **Stop and show the owner before continuing.** |
+| RP2a | P0 | R | Unknown yield and cost per state. | Trial batch of six: two large (IL, PA), two mid-sized (CO, NC), two small (VT, WY). One research agent per state using the brief in Appendix B, run together. Each writes `_research/observed-prices/<ST>.csv`. | Six files pass `check-observed-raw.js`. The dispatcher reports clinics and usable prices per state, tool calls per agent, and whether each state met the minimum (Appendix A: a full-service exam cell with at least 3 clinics), from the generator's per-state printout. **Stop and show the owner before continuing.** |
 | RP2b | P0 | R | The other 40 jurisdictions. | Same brief, six agents at a time. A state that cannot reach the minimum is recorded as such, not padded. | 51 files exist or the shortfall list names each missing state and why. |
 | RP3 | P0 | J and R | Agent-read prices can be wrong. | For every state (including the five pilot states) a fresh agent reopens five rows chosen by script and confirms each price on the page. A failed row is corrected or flagged. Two or more failures in five: recollect the state. Log to `_research/observed-prices/VERIFY.md`. | Every published state has five confirmed rows dated within the collection window. |
 | RP4 | P0 | J | Publishing must not leak clinic identity. | Run the generator. Add an assertion that no clinic name, URL host or `clinic_id` from the raw files appears in the public CSV or any generated HTML. | The assertion runs in the generator and passes; cells with fewer than 3 clinics are absent. |
-| RP5 | P0 | J | No page presents the data as a report. | `scripts/gen-vet-price-report.js` builds `/vet-price-report/` from the aggregate CSV. Evergreen URL; the year goes in the title; the title states the number of states that met the minimum, whatever it is. Contents in order: H1 and collection dates; three to five findings computed by the script from the data (none written in advance); a tile-grid map of the states as inline SVG, one square per state with the full-service exam median printed in it, theme tokens for colour, "not enough clinics" where the minimum is not met; a sortable table (state, service, clinic group, median, number of clinics) with the PH2 treatment; full-service against low-cost; method; limits; CSV download; how to cite; a short "for journalists" paragraph with the contact address; `Dataset` and `Article` JSON-LD. Add to `sitemap-core.xml` and bump both `lastmod` values. | The page builds from the CSV with no typed figure; every number on it equals a CSV cell (script check); 390 and 1440 wide, light and dark, pass review; the map is readable without colour. |
+| RP5 | P0 | J | No page presents the data as a report. | `scripts/gen-vet-price-report.js` builds `/vet-price-report/` from the aggregate CSV. Evergreen URL; the year goes in the title; the title states the number of states that met the minimum (Appendix A), whatever it is. Contents in order: H1 and collection dates; three to five findings computed by the script from the data (none written in advance); a tile-grid map of the states as inline SVG, one square per state with the full-service exam median printed in it, theme tokens for colour, "not enough clinics" where the minimum is not met; a sortable table (state, service, clinic group, median, number of clinics) with the PH2 treatment; full-service against low-cost; method; limits; CSV download; how to cite; a short "for journalists" paragraph with the contact address; `Dataset` and `Article` JSON-LD. Add to `sitemap-core.xml` and bump both `lastmod` values. | The page builds from the CSV with no typed figure; every number on it equals a CSV cell (script check); 390 and 1440 wide, light and dark, pass review; the map is readable without colour. |
 | RP6 | P1 | B | The 5-state section on `vet-costs-by-state` and the state hubs do not point at the report. | Replace the section between the `<!-- observed-prices -->` markers with a three-sentence summary and a link, keeping the `#posted-clinic-prices` anchor. Script adds one line of posted-price medians to each of the 25 state hubs whose state met the minimum (idempotent, modelled on `scripts/fix-hub-er-lines-2026-12.js`). Link the report from `/data/`. | `gen-vet-costs-by-state.js --check` passes; hub lines equal CSV cells; no hub for a state under the minimum carries a line. |
 | RP7 | P1 | D | Indexing. | After the push: IndexNow ping; in Search Console inspect the report URL and request indexing (the owner's signed-in Chrome). | Both done and noted in `GROWTH-STATUS.md`. |
 
@@ -334,16 +334,23 @@ state,clinic_id,city,clinic_type,service,species,weight_band,price_low,price_hig
 
 - `clinic_id`: state code plus two digits (`CO01`), one per clinic.
 - One row per posted price. A clinic that prices by weight gets one row per band, with the band as the clinic words it in `weight_band`. A "1-year" or "3-year" rabies shot goes in `weight_band` too.
-- `price_low` and `price_high`: numbers without symbols. A single price fills `price_low` only. "From $X" or "starting at $X" fills `price_low` and puts "starting at" in `includes_notes`.
-- `includes_notes`: what the price includes or excludes, in the clinic's terms; "under 6 mo" for juvenile prices; "surgery only" when a vaccine is sold only with surgery; "paused" or "discontinued" when the clinic says the service is not running.
-- `page_date_hint`: any date the page shows for its prices. `accessed`: the date the page was read.
+- `price_low` and `price_high`: numbers without symbols, both always filled. A single price fills both with the same value. "From $X" or "starting at $X" fills both with X and puts "starting at" in `includes_notes`.
+- `species`: `any`, `dog` or `cat`.
+- Tiers: when a page posts more than one tier for the same service and weight band (dental grades, a second price table, "basic" and "comprehensive"), record only the basic tier, meaning the standard version with no add-ons (for dental: grade 1-2, or no extractions). Mention the other tiers in `includes_notes`, not as rows.
+- `includes_notes`: what the price includes or excludes, in the clinic's terms; "under 6 mo" for juvenile prices; "surgery only" when a vaccine is sold only with surgery; "paused" or "discontinued" on each row whose service the clinic says is not running (only those rows).
+- `page_date_hint`: `none`, a year (`2026`) or a year and month (`2026-03`): the effective or last-updated date the page gives for its prices. A copyright footer is not a price date. `accessed`: the date the page was read, `YYYY-MM-DD`.
 - If a price cannot be read plainly from the page, leave the row out.
+- The five pilot files also keep some rows for the record, flagged in `includes_notes` with "inferred", "garbled", "snippet", "not on the page" or "higher tier"; the generator drops them. New collection leaves such rows out instead.
 
-**Rules applied by the generator** (already in code): one value per clinic per service (the midpoint of a range, or the starting price); dog spay and neuter use the band containing 45 lb, else a band named "medium", else the unbanded price; juvenile prices only when no adult price is posted; the 1-year rabies price is preferred; rows flagged inferred, garbled, snippet or "not on the page" are dropped; paused or discontinued clinics are dropped; "surgery only" rows are dropped; cells with fewer than 3 clinics are not published. Output per state, service and group: number of clinics, median, 25th and 75th percentile, minimum, maximum.
+**Rules applied by the generator** (`scripts/gen-observed-prices.js`): it refuses to run unless every raw file passes the file checks; one value per clinic per service (the midpoint of `price_low` and `price_high`); dog spay and neuter use the band containing 45 lb, else a band named "medium", else the unbanded price; juvenile prices only when no adult price is posted; the 1-year rabies price is preferred; rows flagged inferred, garbled, snippet, "not on the page" or "higher tier" are dropped; rows noted paused or discontinued are dropped (only those rows, not the clinic's other services); "surgery only" rows are dropped; cells with fewer than 3 clinics are not published. A `corporate_chain` price whose `page_date_hint` year is before the collection year is published as the chain's own estimate, and the note names its date. The collection window (`collected`, and the dates the page states) comes from the earliest and latest `accessed` dates. Output per state, service and group: number of clinics, median, 25th and 75th percentile, minimum, maximum.
 
-**File checks** (`scripts/check-observed-raw.js`): header matches; `state` equals the file name; `clinic_type` and `service` are from the lists; prices are numbers and low is not above high; `url` starts with `http`; `accessed` is a date; `clinic_id` matches the state; no duplicate of clinic, service, band and species.
+**Group override.** `CLINIC_GROUP_OVERRIDE` in the generator moves one `clinic_id` to the other publication group when its `clinic_type` misstates its price tier, for example a private clinic that does only surgery and dental work at low-cost-level prices (CA08 in the pilot). Use it only when the collector's own row notes say so, add it at review time (never by the collecting agent), and give a one-line reason in the code.
 
-**Verification.** Five rows per state, chosen by script, reopened by a different agent. Record pass or fail and the price seen.
+**Minimum.** A state meets the minimum when its full-service `office_exam` cell has at least 3 clinics, so its map tile can show a median. The generator prints, per state, the clinics found and used, the cells published, the full-service exam clinics, and whether the minimum is met. A state under the minimum is reported, not padded.
+
+**File checks** (`scripts/check-observed-raw.js`): header matches; `state` equals the file name; `clinic_type` and `service` are from the lists; `species` is `any`, `dog` or `cat`; prices are numbers, both filled, and low is not above high; `url` starts with `http`; `page_date_hint` is `none`, `YYYY` or `YYYY-MM`; `accessed` is a date; `clinic_id` matches the state; no duplicate of clinic, service, band and species among the rows the generator uses. The script cannot check the metro-area limit, the town under 100,000 people or the clinic targets; the agent reports those.
+
+**Verification.** Five rows per state, chosen by `scripts/pick-verify-rows.js` (seeded by the state code, spread across clinics and services), reopened by a different agent. Record pass or fail and the price seen.
 
 **Publication.** Aggregates only. The pilot states are re-verified in the same window so every state carries a check from the same period. The page gives the collection window, the count of clinics and prices, and the limits in section 5E.
 
@@ -356,7 +363,7 @@ state,clinic_id,city,clinic_type,service,species,weight_band,price_low,price_hig
 ```
 Collect veterinary prices that clinics in <STATE NAME> (<ST>) post on their own websites.
 
-Read first: _research/observed-prices/PROTOCOL.md. Look at _research/observed-prices/OH.csv
+Read first: _research/observed-prices/PROTOCOL.md. Look at _research/observed-prices/TX.csv
 as an example of the format. Do not copy its rows.
 
 Write: _research/observed-prices/<ST>.csv with exactly the protocol's header.
@@ -365,7 +372,11 @@ Write nothing else and edit no other file. Do not commit.
 Target: at least 12 clinics; at least 5 full-service clinics (private_general or
 corporate_chain) with a posted exam fee; at least 4 low-cost clinics (low_cost_nonprofit,
 shelter_clinic or mobile); at least 5 cities including the largest metro area and one town
-under 100,000 people; no more than 3 clinics from one metro area.
+under 100,000 people. The state is only usable if at least 3 full-service clinics post an
+exam fee, so look for those first.
+
+Metro limit: no more than 3 clinics from one metro area (a city and its suburbs count as one
+metro area). The file has no metro column and no script checks this, so keep count yourself.
 
 Services only: office_exam, dog_spay, dog_neuter, cat_spay, cat_neuter, dental_cleaning,
 rabies_vaccine.
@@ -376,13 +387,27 @@ Rules:
   the page, leave it out.
 - One row per posted price; weight bands and vaccine durations go in weight_band in the
   clinic's own words.
-- Note what each price includes, "starting at" where the clinic says so, and "paused" or
-  "discontinued" where it says the service is not running.
+- Fill both price_low and price_high. A single price goes in both; a range goes low/high;
+  "from $X" or "starting at $X" puts X in both and "starting at" in includes_notes.
+- Tiers: if the page posts more than one tier for the same service and weight band (dental
+  grades, a second price table, "basic" and "comprehensive"), record only the basic tier,
+  the standard version with no add-ons (for dental: grade 1-2, or no extractions). Mention
+  the other tiers in includes_notes, not as rows.
+- species: any, dog or cat.
+- page_date_hint: none, a year (2026) or a year and month (2026-03), taken from an effective
+  or last-updated date the page gives for its prices. A copyright footer is not a price date.
+  accessed: today's date as YYYY-MM-DD.
+- Note what each price includes, and "starting at" where the clinic says so. Write "paused"
+  or "discontinued" on each row whose service the clinic says is not running, and only on
+  those rows.
 - Do not call, fill in forms, sign in, or accept anything.
 - Stop when the target is met or after about 40 searches and page reads.
+- Before returning, run: node scripts/check-observed-raw.js <ST>.csv
+  Fix every problem it reports. Return only when it prints "ok".
 
-Return: clinics found by type; rows by service; cities covered; which targets were missed
-and why; anything odd about the state (for example a chain that prices by estimate).
+Return: clinics found by type; rows by service; cities covered, with the clinics per metro
+area; which targets were missed and why; anything odd about the state (for example a chain
+that prices by estimate, or a page with several price tiers).
 ```
 
 Verification agent, per state: "Open these five URLs from `_research/observed-prices/<ST>.csv` (rows listed). For each, state the price you see for the named service and band, and whether it matches. Edit nothing." The dispatcher passes the rows.

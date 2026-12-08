@@ -1,7 +1,7 @@
-species,stage,low,typical,high,source_url,last_reviewed
-dog,puppy,31,56,89,,2026-12
-dog,adult,39,70,112,https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf,2026-12
-dog,senior,78,117,195,,2026-12
-cat,kitten,16,27,47,,2026-12
-cat,adult,20,36,65,https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf,2026-12
-cat,senior,38,68,107,,2026-12
+species,stage,low,typical,high,source_url,last_reviewed,source_note
+dog,puppy,34,61,97,https://insurify.com/pet-insurance/average-pet-insurance-cost/,2026-12,Our estimate: the adult row (NAPHIA 2026 average) x 0.87; the puppy/adult ratio of Insurify's 2026 quote medians ($40/$46; source_url). Embrace 1-year/3-year quotes also give 0.87 (CNBC Select 2026-04). Checked 2026-12-07.
+dog,adult,39,70,112,https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf,2026-12,
+dog,senior,82,147,235,https://insurify.com/pet-insurance/average-pet-insurance-cost/,2026-12,Our estimate: the adult row (NAPHIA 2026 average) x 2.10; the median of published senior/adult ratios: Embrace 1.75 and Spot 2.10 (CNBC Select 2026-04); Insurify 2.52 (2026-05; source_url). Checked 2026-12-07.
+cat,kitten,16,27,47,,2026-12,Our estimate: NAPHIA 2026 average ($435 a year; the adult row) x 0.75; the factor in our May 2026 table scaled by NAPHIA 435/386. Published kitten/adult ratios range 0.70-1.00 (CNBC Select 2026-04 Spot and Embrace; Insurify 0.95 2026-05). Checked 2026-12-07.
+cat,adult,20,36,65,https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf,2026-12,
+cat,senior,38,68,107,,2026-12,Our estimate: NAPHIA 2026 average x 1.89; the factor in our May 2026 table scaled by NAPHIA 435/386. Published senior/adult ratios range 1.50-2.82 (CNBC Select 2026-04; Insurify 2026-05). Checked 2026-12-07.

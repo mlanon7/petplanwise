@@ -119,7 +119,9 @@ for (const f of FILES) eval(fs.readFileSync(path.join(ROOT, f), "utf8"));
   console.log("\n--- City multiplier verification ---");
   const cTx  = E.computePet("dog", { size: "medium", stage: "adult", state: "TX", lifestyle: "standard", insurance: "no" });
   const cMan = E.computePet("dog", { size: "medium", stage: "adult", city: "manhattan-ny", lifestyle: "standard", insurance: "no" });
-  assert("Manhattan > TX", cMan.annual.typical > cTx.annual.typical * 1.15);
+  // 1.10, not 1.15: location scales only vet, vaccines, grooming and boarding; the larger
+  // (unscaled) CareCredit preventatives row of growth-plan phase 3 lowered the ratio to ~1.13.
+  assert("Manhattan > TX", cMan.annual.typical > cTx.annual.typical * 1.10);
 
   console.log("\n--- Insurance toggle ---");
   const iNo  = E.computePet("dog", { size: "medium", stage: "adult", state: "TX", lifestyle: "standard", insurance: "no"  });
