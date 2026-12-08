@@ -140,7 +140,7 @@ const GENERATOR_OWNED = new Set(["vet-costs-by-state", "is-pet-insurance-worth-i
 const ORG = {
   "carecredit.com": "CareCredit", "naphia.org": "NAPHIA", "iii.org": "Insurance Information Institute",
   "aspca.org": "ASPCA", "adoptapet.com": "Adopt-a-Pet", "frontiersin.org": "Frontiers in Veterinary Science",
-  "embracepetinsurance.com": "Embrace", "petmd.com": "PetMD", "petsbest.com": "Pets Best",
+  "embracepetinsurance.com": "Embrace", "wagwalking.com": "Wag", "petmd.com": "PetMD", "petsbest.com": "Pets Best",
   "veterinarypracticenews.com": "Veterinary Practice News", "investors.trupanion.com": "Trupanion",
   "lemonade.com": "Lemonade", "chewy.com": "Chewy", "acvs.org": "American College of Veterinary Surgeons",
   "aaha.org": "AAHA", "insurify.com": "Insurify", "petplace.com": "PetPlace", "thurstoncountywa.gov": "Thurston County, WA", "vet.cornell.edu": "Cornell University College of Veterinary Medicine",
@@ -173,6 +173,7 @@ const TITLE = {
   "https://www.embracepetinsurance.com/waterbowl/article/perineal-urethrostomy-description-and-costs": "perineal urethrostomy, description and costs",
   "https://www.carecredit.com/well-u/pet-care/dog-broken-leg-cost/": "dog broken leg cost",
   "https://www.embracepetinsurance.com/health/gastric-dilatation-volvulus-bloat": "gastric dilatation volvulus (bloat)",
+  "https://wagwalking.com/condition/gastric-dilatation-gdv": "bloat (GDV) cost from 282 vet quotes",
   "https://naphia.org/blog/parvovirus-treatment-costs-and-why-early-protection-matters/": "parvovirus treatment costs and why early protection matters",
   "https://www.carecredit.com/well-u/pet-care/dog-acl-surgery-cost/": "dog ACL surgery cost",
   "https://www.petmd.com/dog/conditions/neurological/c_dg_intervertebral_disc_disease": "intervertebral disc disease in dogs",

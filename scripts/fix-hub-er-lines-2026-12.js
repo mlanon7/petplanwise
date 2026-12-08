@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-/* State hubs: rescale the two state-adjusted lines to the 2026-12 multipliers.
-   ER exam = procedures.csv emergency_exam typical..high x state multiplier.
-   Foreign object = the hubs' existing $1,500-$3,500 band x state multiplier, rounded to $10.
+/* State hubs: the emergency lines are procedures.csv typical..high x state multiplier.
+   ER exam = emergency_exam (to $1); foreign object = foreign_object and bloat = bloat_gdv (to $10).
+   2026-12-08: foreign object and bloat moved off hand-set bands ($1,500-$3,500 and a flat $5,000-$11,000) onto the CSV.
    Idempotent. Usage: node scripts/fix-hub-er-lines-2026-12.js */
 "use strict";
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const ROOT = path.resolve(__dirname, "..");
 const csv = f => fs.readFileSync(path.join(ROOT, "assets/data/csv", f), "utf8").trim().split(/\r?\n/).slice(1).map(l => l.split(","));
 const MULT = Object.fromEntries(csv("state-multipliers.csv").map(r => [r[0], +r[1]]));
-const er = csv("procedures.csv").find(r => r[0] === "emergency_exam");
+const P = k => { const r = csv("procedures.csv").find(r => r[0] === k); assert(r, k); return r; };
+const er = P("emergency_exam"), fo = P("foreign_object"), gdv = P("bloat_gdv");
+const r10 = n => usd(Math.round(n / 10) * 10);
 const ABBR = { arizona: "AZ", california: "CA", colorado: "CO", florida: "FL", georgia: "GA", illinois: "IL", indiana: "IN", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", missouri: "MO", nevada: "NV", "new-jersey": "NJ", "new-york": "NY", "north-carolina": "NC", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", tennessee: "TN", texas: "TX", virginia: "VA", washington: "WA", wisconsin: "WI" };
 const usd = n => "$" + Math.round(n).toLocaleString("en-US");
 let n = 0;
@@ -18,7 +20,8 @@ for (const dir of fs.readdirSync(path.join(ROOT, "states"))) {
   const f = path.join(ROOT, "states", dir, "index.html");
   let s = fs.readFileSync(f, "utf8"); const before = s;
   s = s.replace(/After-hours ER exam: \$[\d,]+–\$[\d,]+/g, `After-hours ER exam: ${usd(+er[3] * k)}–${usd(+er[4] * k)}`);
-  s = s.replace(/Foreign object surgery: \$[\d,]+–\$[\d,]+/g, `Foreign object surgery: ${usd(Math.round(1500 * k / 10) * 10)}–${usd(Math.round(3500 * k / 10) * 10)}`);
+  s = s.replace(/Foreign object surgery: \$[\d,]+–\$[\d,]+/g, `Foreign object surgery: ${r10(+fo[3] * k)}–${r10(+fo[4] * k)}`);
+  s = s.replace(/Bloat \/ GDV surgery: \$[\d,]+–\$[\d,]+/g, `Bloat / GDV surgery: ${r10(+gdv[3] * k)}–${r10(+gdv[4] * k)}`);
   if (s !== before) { fs.writeFileSync(f, s); n++; }
 }
 console.log("hubs updated:", n);

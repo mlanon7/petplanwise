@@ -7,6 +7,9 @@
    read from insurance-monthly-premium.csv, not typed in.
    Re-running overwrites both pages.  Usage: node scripts/gen-money-guides-2026-12.js */
 "use strict";
+// 2026-12-08: the live pages were edited after generation (estimate labels, cite block, disclosure
+// wording). Re-running would revert those edits, so this refuses to run without --force.
+if (!process.argv.includes("--force")) { console.error("Superseded: edit the live pages. Pass --force only after porting their later edits here."); process.exit(1); }
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const V = "20261206j"; // asset version; bump-cache-bust.js rewrites it later
@@ -21,9 +24,17 @@ const rng = k => $(P[k].lo) + "–" + $(P[k].hi);
 const dA = P["dog-adult"], cA = P["cat-adult"];
 // Break-even: yearly covered bills at which an 80% / $500-deductible policy pays back its premiums.
 const breakEven = m => Math.round((500 + (m * 12) / 0.8) / 50) * 50;
-// Rough dog lifetime premium: 1 puppy year, 7 adult, 4 senior at typical rates.
-const dogLife = Math.round((P["dog-puppy"].ty * 12 + dA.ty * 12 * 7 + P["dog-senior"].ty * 12 * 4) / 500) * 500;
-const catLife = Math.round((P["cat-kitten"].ty * 12 + cA.ty * 12 * 9 + P["cat-senior"].ty * 12 * 5) / 500) * 500;
+// Lifetime premium at typical rates, split into phases the way the calculator engine does
+// (1 young year, senior = 20% of life clamped 2-4, rest adult), over life-expectancy.csv years
+// (medium dog, indoor cat).
+const LIFE = {};
+fs.readFileSync(path.join(ROOT, "assets/data/csv/life-expectancy.csv"), "utf8").trim().split(/\r?\n/).slice(1)
+  .forEach(l => { const [sp, g, y] = l.split(","); LIFE[sp + "-" + g] = +y; });
+const life = (young, adult, senior, years) => { const sy = Math.min(4, Math.max(2, Math.round(years * 0.2))), ay = Math.max(1, years - 1 - sy);
+  return Math.round((young.ty + adult.ty * ay + senior.ty * sy) * 12 / 500) * 500; };
+const dogYears = LIFE["dog-medium"], catYears = LIFE["cat-indoor"];
+const dogLife = life(P["dog-puppy"], dA, P["dog-senior"], dogYears);
+const catLife = life(P["cat-kitten"], cA, P["cat-senior"], catYears);
 console.assert(breakEven(dA.ty) > 1000 && dogLife > 8000, "sanity");
 
 const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
@@ -169,7 +180,7 @@ const INS = {
       <tr><td>Routine exam and vaccines</td><td class="num">$200</td><td class="num">$200 (not covered)</td></tr>
     </tbody></table>
     <p class="muted" style="font-size:14px;">*$500 deductible not yet met, then 80% reimbursement, condition not pre-existing. Premiums are on top. Procedure costs are the typical figures in our <a href="/vet-bill-calculator/">vet bill calculator</a>.</p>
-    <p>Over a whole life the premiums add up. At typical rates, a dog's premiums total roughly <strong>${$(dogLife)}</strong> over 12 years and a cat's roughly <strong>${$(catLife)}</strong> over 15, because senior premiums are much higher. Run your own numbers, including the bill you are worried about, in the <a href="/pet-insurance-vs-savings/">pet insurance vs. savings calculator</a>.</p>
+    <p>Over a whole life the premiums add up. At typical rates, a dog's premiums total roughly <strong>${$(dogLife)}</strong> over ${dogYears} years and a cat's roughly <strong>${$(catLife)}</strong> over ${catYears}, because senior premiums are much higher. Run your own numbers, including the bill you are worried about, in the <a href="/pet-insurance-vs-savings/">pet insurance vs. savings calculator</a>.</p>
 
     <h2>When pet insurance is worth it</h2>
     <ul>
@@ -223,7 +234,7 @@ const INS = {
 `,
   faq: [
     ["Is pet insurance worth it?", `For most owners it is worth it as protection, not as savings. On average, premiums roughly match what insurers pay out, but a policy turns a $3,000–$8,000 emergency into a bill of about $1,000–$2,000. If a bill that size would strain your budget, insurance is worth having. If you could pay it from savings, an emergency fund does the same job without the premium.`],
-    ["Is pet insurance worth it for dogs?", `Dogs, especially large breeds and breeds prone to joint, spinal or airway problems, are where insurance pays back most often. A typical adult dog policy costs about ${$(dA.ty)} a month and pays back its premiums in any year with about ${$(breakEven(dA.ty))} or more of covered bills, which a single cruciate repair ($2,000–$7,500) or bloat surgery ($1,800–$10,000) clears easily.`],
+    ["Is pet insurance worth it for dogs?", `Dogs, especially large breeds and breeds prone to joint, spinal or airway problems, are where insurance pays back most often. A typical adult dog policy costs about ${$(dA.ty)} a month and pays back its premiums in any year with about ${$(breakEven(dA.ty))} or more of covered bills, which a single cruciate repair ($2,793–$6,417) or bloat surgery ($3,000–$8,000) clears easily.`],
     ["Is pet insurance worth it for cats?", `Often, yes, because cat premiums are lower: about ${$(cA.ty)} a month for an adult. Urinary blockage ($1,200–$5,500), dental extractions and chronic illness such as kidney disease and diabetes are the common large cat bills. Indoor cats have fewer accidents but still develop illnesses that insurance covers if they are not pre-existing.`],
     ["Is pet insurance worth it for a puppy?", `A puppy is the best time to buy if you plan to insure at all. Premiums are lower (about ${rng("dog-puppy")} a month), nothing is pre-existing yet, and puppies swallow objects and catch parvovirus, both expensive emergencies. Waiting until a problem appears means that problem is excluded for life.`],
     ["Is pet insurance worth it for older dogs?", `Less often. Senior dog premiums run about ${rng("dog-senior")} a month, many insurers set a maximum enrollment age, and any condition the dog already has is excluded. It can still make sense for a healthy senior with no history, but compare the yearly premium with what you could set aside instead.`],
