@@ -150,6 +150,7 @@ const NOTES = {
   ea09dc71: null, // follow-up fixes to the same audit; covered by MANUAL
   e50be17c: null, // wip phase-1 commit (squashed away); kept harmlessly
   "b7a2e128": "New file external-benchmarks.csv: the CareCredit state-average and ER exam figures quoted on the vet costs by state guide now live in the open data with their source. No figure changed.",
+  "9da295e5": null, // phase 3; its CSV changes are covered by MANUAL (2026-12-08)
   "99981fd2": null, // phase 1; its CSV changes are covered by MANUAL (2026-12-07)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
   "62445f6c": "Pet insurance premiums rescaled to NAPHIA's 2026 average annual premiums ($836 for dogs, $435 for cats). A typical adult dog premium rose from $62 to $70 a month, and a typical adult cat premium from $32 to $36. The insurance calculator's example premiums were updated to match. In an earlier pass the same day, breed and procedure rows were re-checked against their sources and their review dates moved to December 2026; that pass changed no breed or procedure cost.",
