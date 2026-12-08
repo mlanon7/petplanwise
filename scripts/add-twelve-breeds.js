@@ -15,6 +15,11 @@
    Idempotent: skips breeds whose directory already exists.
 */
 "use strict";
+// 2026-12-08: one-shot. The breed pages were edited after this ran (review dates, disclosures,
+// sources, headings), so re-running would revert them. Refuses without --force.
+if (!process.argv.includes("--force")) { console.error("Superseded: edit the live pages. Pass --force only after porting their later edits here."); process.exit(1); }
+// "Devon Rex" -> "Devon Rexes"; the aka ("Persian in pajamas") is never pluralized.
+const plural = n => /(s|x|z|ch|sh)$/i.test(n) ? n + "es" : n + "s";
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -652,7 +657,7 @@ function renderPage(b) {
     driversHtml + '\n' +
     '    </ul>\n' +
     '\n' +
-    '    <h2>Insurance for ' + (b.aka || b.name) + 's</h2>\n' +
+    '    <h2>Insurance for ' + plural(b.name) + '</h2>\n' +
     '    <p>' + escapeHtml(b.insurance) + '</p>\n' +
     '\n' +
     '    <h2>Ways to save</h2>\n' +
@@ -662,7 +667,7 @@ function renderPage(b) {
     '  </div></section>\n' +
     '\n' +
     '  <section><div class="container"><p class="affiliate-disclosure-above"><strong>Disclosure:</strong> The link below is an affiliate partner. We may earn a commission at no extra cost to you. This does not affect our cost estimates. <a href="/affiliate-disclosure/">Learn more.</a></p><div class="affiliate">\n' +
-    '    <div><span class="affiliate-tag">Sponsored</span><h3>Compare insurance for ' + b.name + 's</h3><p>See real quotes from top-rated U.S. pet insurers.</p></div>\n' +
+    '    <div><span class="affiliate-tag">Sponsored</span><h3>Compare insurance for ' + plural(b.name) + '</h3><p>See real quotes from top-rated U.S. pet insurers.</p></div>\n' +
     '    <a class="btn" href="/pet-insurance-vs-savings/">Run the math</a>\n' +
     '  </div></div></section>\n' +
     '\n' +
