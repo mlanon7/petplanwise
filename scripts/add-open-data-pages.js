@@ -147,7 +147,8 @@ const NOTES = {
   fce06779: null,
   "4e45c191": null, // listed by hand in MANUAL (2026-12-06 audit)
   ea09dc71: null, // follow-up fixes to the same audit; covered by MANUAL
-  e50be17c: null, // wip phase-1 commit; its CSV changes are covered by MANUAL (2026-12-07)
+  e50be17c: null, // wip phase-1 commit (squashed away); kept harmlessly
+  "99981fd2": null, // phase 1; its CSV changes are covered by MANUAL (2026-12-07)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
   "62445f6c": "Pet insurance premiums rescaled to NAPHIA's 2026 average annual premiums ($836 for dogs, $435 for cats). A typical adult dog premium rose from $62 to $70 a month, and a typical adult cat premium from $32 to $36. The insurance calculator's example premiums were updated to match. In an earlier pass the same day, breed and procedure rows were re-checked against their sources and their review dates moved to December 2026; that pass changed no breed or procedure cost.",
   d6414767: "Added 34 procedure cost ranges for the vet bill builder, including MRI ($1,500 to $3,500), CT scan ($1,000 to $2,500) and heartworm treatment ($600 to $3,000). Procedures are now grouped by type.",
