@@ -7,7 +7,9 @@
    (c) No emoji in published HTML.
    (d) Every active offers.csv row has disclosure text, a URL and a
        last_reviewed date within 90 days.
-   Usage: node scripts/validate-consistency.js */
+   (e) Every base-costs, procedures and insurance-premium row has a source_url
+       or source_note, and a last_reviewed date within 18 months.
+   Usage: node scripts/validate-consistency.js [--csv-dir <dir>] */
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -94,6 +96,23 @@ function walk(dir, out) {
     const stale = [];
     (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (/^(node_modules|\.git|\.claude|docs|audit|scripts|tests|_research)$/.test(e.name)) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith(".html") && /no current affiliate partnerships|no active affiliate partnerships|are live today|carries a paid link today/i.test(fs.readFileSync(p, "utf8"))) stale.push(path.relative(ROOT, p)); } })(ROOT);
     if (stale.length) errs.push(`active offer, but ${stale.length} page(s) still say there are no partnerships: ${stale.slice(0, 3).join(", ")}`);
+  }
+
+  // (e) cost rows carry a source (url or note) and a last_reviewed within 18 months.
+  // shortcut: these ten rows are unsourced until DS2 (growth plan phase 3) sources them; delete this list then.
+  const UNSOURCED_UNTIL_DS2 = new Set(["base-costs:dog:vaccines", "base-costs:dog:boarding", "base-costs:dog:supplies",
+    "base-costs:cat:vaccines", "base-costs:cat:supplies", "base-costs:cat:grooming",
+    "insurance-monthly-premium:dog:puppy", "insurance-monthly-premium:dog:senior",
+    "insurance-monthly-premium:cat:kitten", "insurance-monthly-premium:cat:senior"]);
+  const csvDir = process.argv.includes("--csv-dir") ? path.resolve(process.argv[process.argv.indexOf("--csv-dir") + 1]) : path.join(ROOT, "assets/data/csv");
+  for (const [file, keyOf] of [["base-costs", r => r.species + ":" + r.category], ["procedures", r => r.key],
+                               ["insurance-monthly-premium", r => r.species + ":" + r.stage]]) {
+    D._parseCSV(fs.readFileSync(path.join(csvDir, file + ".csv"), "utf8")).forEach(r => {
+      const id = file + ":" + keyOf(r);
+      if (!(r.source_url || "").trim() && !(r.source_note || "").trim() && !UNSOURCED_UNTIL_DS2.has(id)) errs.push(`${file}.csv ${keyOf(r)}: no source_url and no source_note`);
+      const age = Date.now() - new Date(r.last_reviewed).getTime();
+      if (!(age < 548 * 864e5)) errs.push(`${file}.csv ${keyOf(r)}: last_reviewed "${r.last_reviewed}" missing or older than 18 months`);
+    });
   }
 
   if (errs.length) { console.log(errs.join("\n")); console.log("\nCONSISTENCY: " + errs.length + " problem(s)"); process.exit(1); }

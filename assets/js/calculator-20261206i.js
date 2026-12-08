@@ -316,7 +316,7 @@
   }
   function locationDisclaimer() {
     return el("div", { class: "loc-disclaimer" },
-      "City and state multipliers are planning adjustments based on cost-of-living and BLS CPI veterinary services data — not real-time clinic quotes.");
+      "State multipliers blend BEA regional price levels with BLS vet-technician wages; city multipliers are our estimates scaled from the state figure. Planning adjustments, not clinic quotes.");
   }
 
   /* Range visualization — Low ── Typical ── High as a gradient bar with a
@@ -531,7 +531,7 @@
     host.appendChild(wrap);
 
     host.appendChild(el("p", { class: "note mt-2" },
-      "Sources: AVMA · NAPHIA 2026 · BLS CPI · AAHA. See full source list at /sources/."));
+      ["Cost ranges draw mainly on APPA spending data (via the Insurance Information Institute), ASPCA and NAPHIA. ", el("a", { href: "/sources/" }, "All sources"), "."]));
 
     var breed = pickBreed(opts.breed);
     if (breed) {

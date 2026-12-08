@@ -11,6 +11,8 @@
 // byte. Two pieces are owned by gen-observed-prices-2026-12.js and are carried
 // over from the page on disk unchanged: the posted clinic-price section
 // (between the <!-- observed-prices --> markers) and its Sources line.
+// The price-sources block at the top of the Sources list comes from
+// sync-guide-sources.js (syncPage), built from the CSV rows this page reads.
 // The asset version is read from scripts/bump-cache-bust.js (NEW_V).
 
 const fs = require('fs');
@@ -147,7 +149,7 @@ const FAQ_LEAST_A = `${LEAST}. A typical routine exam there costs around ${fmt(b
 const FAQ_MINE_A = `Find your state in the table above — the routine-exam column shows the low–high range for a standard wellness visit. Nationally it is $${exam.low}–$${exam.high}, with $${exam.typical} typical.`;
 const FAQ_WHY_A = `Clinic rent, staff wages, insurance overhead, and the local mix of specialty/ER hospitals all track regional cost of living. The cheapest-to-most-expensive spread is roughly ${SPREAD}%.`;
 
-const html = `<!doctype html>
+const html = require('./sync-guide-sources').syncPage('vet-costs-by-state', `<!doctype html>
 <html lang="en">
 <head>
 <script data-theme-init>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ppw-theme")==="dark"?"dark":"light");}catch(e){}})();</script>
@@ -268,8 +270,8 @@ ${OBSERVED}    <div style="border:1px solid var(--border, #E5E7EB); border-left:
     <div class="reviewer-block">
         <span class="avatar" aria-hidden="true">PC</span>
         <div>
-          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Cost methodology cross-referenced with published AAHA, AVMA, NAPHIA, and Banfield data. <a href="/editorial-standards/">Read our editorial standards</a> — no individual veterinarian endorsement.</div>
-          <div class="meta">Cost data reviewed June 2026 · methodology audited quarterly</div>
+          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Prices come from the sources listed on this page and our <a href="/data/">open cost tables</a>. <a href="/editorial-standards/">How we check them</a>. No individual veterinarian endorsement.</div>
+          <div class="meta">Cost data reviewed December 2026 · <a href="/changelog/">what changed</a></div>
         </div>
       </div>
   </div></section>
@@ -280,7 +282,6 @@ ${OBSERVED}    <div style="border:1px solid var(--border, #E5E7EB); border-left:
 ${OBSERVED_SRC}      <li><a href="https://www.bls.gov/cpi/" rel="noopener" target="_blank">BLS CPI — veterinary services</a></li>
       <li><a href="https://apps.bea.gov/regional/zip/SARPP.zip" rel="noopener" target="_blank">BEA — Regional price parities by state, 2024 (data file)</a></li>
       <li><a href="https://www.bls.gov/oes/current/oes292056.htm" rel="noopener" target="_blank">BLS OEWS — Veterinary technologists and technicians, May 2025</a></li>
-      <li><a href="https://www.carecredit.com/vetmed/costs/" rel="noopener" target="_blank">CareCredit — published veterinary procedure cost ranges</a></li>
       <li><a href="https://www.aaha.org/resources/" rel="noopener" target="_blank">AAHA resources</a></li>
       <li><a href="https://www.avma.org/resources-tools/pet-owners/petcare" rel="noopener" target="_blank">AVMA — Pet care &amp; veterinary services</a></li>
     </ul>
@@ -312,7 +313,7 @@ ${OBSERVED_SRC}      <li><a href="https://www.bls.gov/cpi/" rel="noopener" targe
 </script>
 </body>
 </html>
-`;
+`);
 
 if (CHECK) {
   if (onDisk === html) { console.log('check: guides/vet-costs-by-state/index.html matches the generator'); process.exit(0); }

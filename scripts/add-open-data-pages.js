@@ -111,7 +111,7 @@ ${rows}
     <ul>
       <li><strong>National base ranges.</strong> Each spending category starts from a national low, typical and high annual cost (<code>base-costs.csv</code>).</li>
       <li><strong>Multipliers.</strong> The calculators multiply that base by size, life stage, care level, breed and location multipliers. Lifetime totals add up the puppy or kitten, adult and senior years separately.</li>
-      <li><strong>Sourced rows.</strong> Base cost, procedure, premium, breed and supplement rows link to the source they were checked against (for example the APPA survey figures reproduced by the Insurance Information Institute, the ASPCA cost sheet, CareCredit published cost ranges, the Merck Veterinary Manual and NAPHIA). A row with an empty <code>source_url</code> has no public page that states a comparable figure; it is our estimate and says so.</li>
+      <li><strong>Sourced rows.</strong> Base cost, procedure, premium, breed and supplement rows link to the source they were checked against (for example the APPA survey figures reproduced by the Insurance Information Institute, the ASPCA cost sheet, CareCredit published cost ranges, university veterinary lab fee schedules and NAPHIA). A row with an empty <code>source_url</code> has no public page that states a comparable figure; it is our estimate and says so.</li>
       <li><strong>State multipliers.</strong> Each state's multiplier is half the Bureau of Economic Analysis regional price parity for all items (2024) and half the ratio of the state's mean wage for veterinary technologists and technicians to the U.S. mean (BLS Occupational Employment and Wage Statistics, May 2025), rounded to two decimals. The price parity covers rent and supplies; vet techs are most of a clinic's staff. The two inputs sit in their own columns in <code>state-multipliers.csv</code>.</li>
       <li><strong>City multipliers.</strong> These are our estimates, not figures from a government table. Each keeps its earlier ratio to its state's multiplier.</li>
     </ul>
@@ -146,6 +146,8 @@ wr("data/index.html", page({ slug: "data", title: "Open Pet Cost Data (CSV, CC B
 const NOTES = {
   fce06779: null,
   "4e45c191": null, // listed by hand in MANUAL (2026-12-06 audit)
+  ea09dc71: null, // follow-up fixes to the same audit; covered by MANUAL
+  e50be17c: null, // wip phase-1 commit; its CSV changes are covered by MANUAL (2026-12-07)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
   "62445f6c": "Pet insurance premiums rescaled to NAPHIA's 2026 average annual premiums ($836 for dogs, $435 for cats). A typical adult dog premium rose from $62 to $70 a month, and a typical adult cat premium from $32 to $36. The insurance calculator's example premiums were updated to match. In an earlier pass the same day, breed and procedure rows were re-checked against their sources and their review dates moved to December 2026; that pass changed no breed or procedure cost.",
   d6414767: "Added 34 procedure cost ranges for the vet bill builder, including MRI ($1,500 to $3,500), CT scan ($1,000 to $2,500) and heartworm treatment ($600 to $3,000). Procedures are now grouped by type.",
@@ -168,6 +170,22 @@ const log = execSync("git log --date=short --format=%ad%x09%h%x09%s -- assets/da
 // Hand-written entries for the December 2026 procedure citation audit. Once that change is
 // committed, map its commit hash to null in NOTES so it is not listed twice.
 const MANUAL = [
+  ["2026-12-07","Cat tooth extraction guide: the cleaning row's typical is now $375 (was $395), CareCredit's cat article average, as on the other pages."],
+  ["2026-12-07","Removed the unsourced \"$150 to $1,500 per tooth\" extraction price from the dog dental cleaning, DIY vs. vet dental and senior dog guides. They now say extractions add to the bill, priced per tooth."],
+  ["2026-12-07","Senior dog guide: a young dog's dental cleaning is now $307 to $702 (was $500 to $1,000)."],
+  ["2026-12-07","Cat hip surgery guide: the priced line items for a dislocated hip now add up to $440 to $1,970 (was $440 to $1,820)."],
+  ["2026-12-07","Cat anesthesia on the cat sedation, surgery, tumor removal, broken leg and hip surgery guides: $90 to $550, $250 typical -> $90 to $700, $284 typical, the same estimate the dog and pet guides use."],
+  ["2026-12-07","Cat kidney disease guide: the typical all-in year is now $2,050 (was $1,500), matching the cost table."],
+  ["2026-12-07","Dental cleaning on the vet prices page and the vet bill calculator: dogs $300 to $1,200 -> $307 to $702, $388 typical; cats $250, $500, $900 -> $300, $375, $682 (CareCredit). The Beagle page's dental row moved from $200, $380, $1,200 to $307, $388, $702."],
+  ["2026-12-07","Small vs. large dog guide: the anesthesia fee is now one estimated range, $90 to $700 ($284 typical), instead of unsourced $300 to $500 (small) and $600 to $1,200 (large) figures."],
+  ["2026-12-07","Dental cleaning: $300 to $702, $380 typical -> $307 to $702, $388 typical, the dog figures in the CareCredit article the row cites (cats: $375 average, $300 to $682, shown on the cat dental guide and the vet bill calculator)."],
+  ["2026-12-07","General anesthesia (anesthesia portion): the row's typical was $395 and the dog and pet anesthesia pages showed $300; both are now $284, the anesthesia line in the Lemonade surgery cost table the row cites. The $90 to $700 range is our estimate; the source gives only the one figure."],
+  ["2026-12-07","Cat kidney disease care ($600 to $3,500 a year, $2,050 typical): no cost changed, but the row no longer cites the AAHA/AAFP guidelines as its price source, because they publish no prices. It is marked as our estimate: the guide's early-stable and advanced yearly totals and their midpoint."],
+  ["2026-12-07","Urinary blockage (cat): no cost changed. The row now explains its range: Embrace publishes $1,500 to $5,000 or more for PU surgery cases and $1,000 to $3,000 per catheterization; $1,200 to $5,500, $2,800 typical, is our estimate spanning both. The cat blockage, cat surgery and pet surgery guides now present this range as the whole episode, from unblocking to PU surgery, and quote Embrace's published range for PU surgery cases, $1,500 to $5,000 or more, replacing $2,500 to $5,000."],
+  ["2026-12-07","Guide Sources lists now open with the cost-table sources each page's figures come from, with the month each was checked."],
+  ["2026-12-07","Cat dental cleaning guide: $250 to $900 -> $300 to $682, $375 average, the cat range CareCredit publishes. Removed the X-ray, bloodwork, extraction and IV fluid rows and the \"most owners pay $400 to $700\" line, which had no source."],
+  ["2026-12-07","Cat tooth extraction guide: removed the $150 to $1,500 headline, the per-tooth price table and the $1,500 to $3,500 full-mouth figure, which had no source. The page now gives CareCredit's $99 extraction and $395 cleaning averages and the $400 to $780 cleaning-with-one-extraction range ($495 typical) the calculator already used. The cat surgery guide's extraction rows follow."],
+  ["2026-12-07","Sources added, no cost changed: radioiodine therapy for cats ($2,300 to $3,500) now cites the University of Illinois ($2,300 to $2,900) and Iowa State ($3,000 to $3,500) veterinary hospitals; histopathology ($150 to $300) cites university diagnostic lab fee schedules. Cat abscess and cat extracapsular ACL repair are marked in the data as partly or wholly our estimate, with the basis written out."],
   ["2026-12-07","Hip surgery (FHO) is now two rows. Dogs keep $2,210 to $5,080, $2,790 typical. Cats get their own row: $1,000 to $3,000, $1,850 typical, from Great Pet Care (low), Chewy (typical, midpoint of its $1,200 to $2,500 range) and PetMD (high). The cat hip surgery guide and its calculator now show the same figures."],
   ["2026-12-07","Dental cleaning: $200 to $1,200 -> $300 to $702, the national range CareCredit publishes (dogs $307 to $702, cats $300 to $682). The $380 typical is unchanged."],
   ["2026-12-07","Cat tooth extraction guide: now separates the extraction alone ($99 average) from a cleaning with one extraction (about $495), both from CareCredit."],
@@ -205,8 +223,11 @@ const MANUAL = [
   ["2026-12-06", "City multipliers are still our estimates. Each keeps its old ratio to its state, so they moved with their state: Manhattan 1.45 -> 1.29, San Francisco 1.45 -> 1.34, Boston 1.28 -> 1.12."],
   ["2026-12-06", "Cat life expectancy: indoor 15 years and indoor + outdoor 10 years (no source) -> 11 years for both, the life expectancy at birth for all cats in Montoya et al. (2023). No study we found gives separate indoor and outdoor figures, and a 2022 necropsy study found indoor/outdoor cats did not live significantly shorter than indoor-only cats. This lowers the calculator's default lifetime cost for an adult indoor cat from about $19,400 to $14,500."],
 ];
-const byDate = [];
-for (const e of [...MANUAL.map(([date, text]) => ({ date, text })), ...log]) { const last = byDate[byDate.length - 1]; if (last && last.date === e.date) last.items.push(e.text); else byDate.push({ date: e.date, items: [e.text] }); }
+// One heading per date, newest first, even when MANUAL and git-log entries for a date are not adjacent.
+const groups = new Map();
+for (const e of [...MANUAL.map(([date, text]) => ({ date, text })), ...log]) { if (!groups.has(e.date)) groups.set(e.date, []); groups.get(e.date).push(e.text); }
+const byDate = [...groups].map(([date, items]) => ({ date, items })).sort((a, b) => b.date.localeCompare(a.date));
+if (new Set(byDate.map(g => g.date)).size !== byDate.length) throw new Error("changelog: duplicate date heading");
 const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const changeBody = `    <p>We log every change to a published number here. The current files are on the <a href="/data/">data page</a>.</p>
 ${byDate.map(g => `    <h2><time datetime="${g.date}">${fmt(g.date)}</time></h2>

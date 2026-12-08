@@ -677,8 +677,8 @@ function renderPage(b) {
     '    <div class="reviewer-block">\n' +
     '      <span class="avatar" aria-hidden="true">PC</span>\n' +
     '      <div>\n' +
-    '        <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Cost methodology cross-referenced with published AAHA, AVDC, AVMA, NAPHIA, and Banfield data. <a href="/editorial-standards/">Read our editorial standards</a> — no individual veterinarian endorsement.</div>\n' +
-    '        <div class="meta">Cost data reviewed May 2026 · methodology audited quarterly</div>\n' +
+    '        <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Prices come from our <a href="/data/">open cost tables</a> and the sources listed there. <a href="/editorial-standards/">How we check them</a>. No individual veterinarian endorsement.</div>\n' +
+    '        <div class="meta">Cost data reviewed May 2026 · <a href="/changelog/">what changed</a></div>\n' +
     '      </div>\n' +
     '    </div>\n' +
     '  </div></section>\n' +

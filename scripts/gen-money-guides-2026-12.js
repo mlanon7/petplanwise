@@ -9,7 +9,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const V = "20261206h"; // asset version; bump-cache-bust.js rewrites it later
+const V = "20261206i"; // asset version; bump-cache-bust.js rewrites it later
 const DATE = "2026-12-06";
 
 // ---- premiums from the CSV (single source of truth) ----
@@ -100,8 +100,8 @@ ${g.faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></deta
     <div class="reviewer-block">
         <span class="avatar" aria-hidden="true">PC</span>
         <div>
-          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Cost methodology cross-referenced with published AAHA, AVDC, AVMA, NAPHIA, and Banfield data. <a href="/editorial-standards/">Read our editorial standards</a> — no individual veterinarian endorsement.</div>
-          <div class="meta">Cost data reviewed December 2026 · methodology audited quarterly</div>
+          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Prices come from the sources listed on this page and our <a href="/data/">open cost tables</a>. <a href="/editorial-standards/">How we check them</a>. No individual veterinarian endorsement.</div>
+          <div class="meta">Cost data reviewed December 2026 · <a href="/changelog/">what changed</a></div>
         </div>
       </div>
   </div></section>
@@ -340,7 +340,7 @@ const CANT = {
 for (const g of [INS, CANT]) {
   const dir = path.join(ROOT, "guides", g.slug);
   fs.mkdirSync(dir, { recursive: true });
-  const html = page(g);
+  const html = require("./sync-guide-sources").syncPage(g.slug, page(g));
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   if ((html.match(/<details>/g) || []).length !== g.faq.length) throw new Error(g.slug + ": FAQ count mismatch");
   fs.writeFileSync(path.join(dir, "index.html"), html);

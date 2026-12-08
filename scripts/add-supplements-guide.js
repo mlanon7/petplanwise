@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const TODAY = "2026-12-06";
-const V = "20261206h"; // current asset version on every guide; bump-cache-bust.js rewrites it later
+const V = "20261206i"; // current asset version on every guide; bump-cache-bust.js rewrites it later
 
 // quote-aware CSV parser (procedures.csv has quoted names)
 function parse(text) {
@@ -112,7 +112,7 @@ const articleLd = { "@context": "https://schema.org", "@type": "Article", headli
   mainEntityOfPage: URL, image: "https://petplanwise.com/assets/og-image.png" };
 
 const omegaYear = yr("omega3"), dentalYear = yr("dental_chew");
-const html = `<!doctype html>
+const html = require("./sync-guide-sources").syncPage("dog-supplements", `<!doctype html>
 <html lang="en">
 <head>
 <script data-theme-init>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ppw-theme")==="dark"?"dark":"light");}catch(e){}})();</script>
@@ -257,8 +257,8 @@ ${faqHtml}
     <div class="reviewer-block">
         <span class="avatar" aria-hidden="true">PC</span>
         <div>
-          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Evidence summarized from published systematic reviews and trials; costs from retailer prices. <a href="/editorial-standards/">Read our editorial standards</a> — no individual veterinarian endorsement. Not veterinary advice: ask your vet before starting any supplement.</div>
-          <div class="meta">Cost data reviewed December 2026 · methodology audited quarterly</div>
+          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Evidence summarized from published systematic reviews and trials. Prices come from the sources listed on this page and our <a href="/data/">open cost tables</a>. <a href="/editorial-standards/">How we check them</a>. No individual veterinarian endorsement. Not veterinary advice: ask your vet before starting any supplement.</div>
+          <div class="meta">Cost data reviewed December 2026 · <a href="/changelog/">what changed</a></div>
         </div>
       </div>
   </div></section>
@@ -273,7 +273,7 @@ ${SOURCES.map(([u, t]) => `      <li><a href="${u}"${u.startsWith("http") ? ' re
 <div id="site-footer"></div>
 </body>
 </html>
-`;
+`);
 
 // self-checks
 if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html)) throw new Error("emoji in output");

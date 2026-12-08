@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, "..");
 const DRY = process.argv.includes("--dry");
 const FILE = path.join(ROOT, "guides/index.html");
 const CARDS = [
-  { slug: "cat-dental-extraction-cost", after: "cat-dental-cleaning-cost", h3: "Cat dental extraction", p: "$150–$1,500 by tooth type and complexity." },
+  { slug: "cat-dental-extraction-cost", after: "cat-dental-cleaning-cost", h3: "Cat dental extraction", p: "About $400–$780 for a cleaning with one extraction." },
   { slug: "pet-er-vs-wait-decision-guide", after: "emergency-vet-visit-cost", h3: "Pet ER vs wait until morning", p: "When to go now and when to call your regular vet." },
   { slug: "hidden-pet-costs", after: "senior-dog-cost", h3: "Hidden pet costs", p: "12 line items that add $300–$1,500/yr." },
   { slug: "why-are-vet-bills-so-expensive-in-2026", after: "hidden-pet-costs", h3: "Why vet bills are so expensive", p: "Vet prices are up about 60% since 2014; six causes." },

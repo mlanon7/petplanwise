@@ -17,6 +17,8 @@
    skipped once the new text is in place.
    Usage: node scripts/apply-base-audit-2026-12.js [--dry] */
 "use strict";
+// Already applied 2026-12. Its page wording was later removed from the site; re-running would restore it.
+throw new Error("apply-base-audit-2026-12.js: already applied; do not re-run.");
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const DRY = process.argv.includes("--dry");

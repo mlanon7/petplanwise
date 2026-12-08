@@ -267,8 +267,8 @@ See `.claude/lessons/01-cache-bust-four-places.md`.
 
 GSC indexing is operational. If discovery is slow or a sitemap shows errors:
 
-1. Verify `/sitemap.xml` is an index pointing to 6 children, and that the changed child's `lastmod` AND the index's `lastmod` for it are current (a stale index `lastmod` makes Google skip re-reading the child).
-2. Re-submit `sitemap.xml` in GSC → Sitemaps. Watch the **Discovered URLs** count (~294), not the "6 sitemaps" number.
+1. Verify `/sitemap.xml` is an index pointing to 5 children, and that the changed child's `lastmod` AND the index's `lastmod` for it are current (a stale index `lastmod` makes Google skip re-reading the child).
+2. Re-submit `sitemap.xml` in GSC → Sitemaps. Watch the **Discovered URLs** count (~195), not the "5 sitemaps" number.
 3. For new pages, use URL Inspection → Request Indexing (rate-limited ~10/day). Prioritize: highest-value new guides, then breed pages.
 4. Confirm canonicals resolve to a **200** (apex), not a redirect — a canonical pointing at a redirecting URL is the #1 cause of "canonical points to redirect" audit errors. See `.claude/lessons/06-apex-www-canonical.md`.
 

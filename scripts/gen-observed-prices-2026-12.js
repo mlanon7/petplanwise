@@ -189,7 +189,7 @@ else {
 }
 const SRC = `      <li><a href="/assets/data/csv/observed-clinic-prices.csv">PetPlanWise — posted prices from ${nClinics} veterinary clinics in 5 states, December 2026 (aggregate CSV)</a></li>\n`;
 html = html.replace(/      <li><a href="\/assets\/data\/csv\/observed-clinic-prices\.csv">[^\n]*\n/, "");
-html = html.replace(/(<section><div class="container sources">\s*<h2>Sources<\/h2>\s*<ul>\n)/, "$1" + SRC);
+html = html.replace(/(<section><div class="container sources">\s*<h2>Sources<\/h2>\s*<ul>\n(?:      <!-- price-sources -->[\s\S]*?<!-- \/price-sources -->\n)?)/, "$1" + SRC);
 assert(html.includes(SRC), "sources list not found");
 fs.writeFileSync(PAGE, html);
 

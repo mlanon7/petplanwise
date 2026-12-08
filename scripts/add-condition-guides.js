@@ -121,8 +121,8 @@ function page(g){
 + '    <div class="reviewer-block">\n'
 + '        <span class="avatar" aria-hidden="true">PC</span>\n'
 + '        <div>\n'
-+ '          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Cost methodology cross-referenced with published AAHA, AVDC, AVMA, NAPHIA, and Banfield data. <a href="/editorial-standards/">Read our editorial standards</a> — no individual veterinarian endorsement.</div>\n'
-+ '          <div class="meta">Cost data reviewed May 2026 · methodology audited quarterly</div>\n'
++ '          <div class="who">Fact-checked by PetPlanWise Editorial</div><div class="who-meta" style="font-size:12px;color:var(--muted, #6B7280);font-weight:400;margin-top:2px;">Prices come from the sources listed on this page and our <a href="/data/">open cost tables</a>. <a href="/editorial-standards/">How we check them</a>. No individual veterinarian endorsement.</div>\n'
++ '          <div class="meta">Cost data reviewed May 2026 · <a href="/changelog/">what changed</a></div>\n'
 + '        </div>\n'
 + '      </div>\n'
 + '  </div></section>\n'
@@ -790,7 +790,7 @@ var written = 0;
 GUIDES.forEach(function(g){
   var dir = path.join(ROOT, "guides", g.slug);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), page(g), "utf8");
+  fs.writeFileSync(path.join(dir, "index.html"), require("./sync-guide-sources").syncPage(g.slug, page(g)), "utf8");
   written++;
 });
 

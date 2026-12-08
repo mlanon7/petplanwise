@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261206h" />
-  <script src="/assets/js/layout-20261206h.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261206i" />
+  <script src="/assets/js/layout-20261206i.js" defer></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -40,30 +40,48 @@
     <p>Build interactive calculators that estimate pet ownership costs based on size, breed, age stage, state, and lifestyle — with transparent methodology and editable cost data files. No email gates. No popups. No carrier-specific recommendations.</p>
 
     <h2>How our calculators work</h2>
-    <p>Each calculator uses the same engine and cost dataset. The math is straightforward:</p>
+    <p>Each calculator uses the same engine (<code>/assets/js/calculator.js</code>) and the same cost dataset. This is what it computes:</p>
     <pre style="background:var(--surface-2);padding:16px 20px;border-radius:8px;font-size:14px;overflow:auto;">
-total_category_cost = base_range × size_mult × age_mult × state_mult × lifestyle_mult
-total_annual = sum(all_category_costs)
-total_first_year = total_annual + first_year_one_time
-total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
+category_cost(stage) = base_range × size_mult × age_mult(stage)
+                       × lifestyle_mult × location_mult × breed_mult
+annual(stage)  = sum(category_cost(stage))
+                 + 12 × monthly_insurance_premium(stage)
+                   (only if insurance is on)
+annual         = annual(the stage you selected)
+first_year     = annual + one_time_costs
+
+lifetime = annual(puppy or kitten) × 1
+         + annual(adult)  × adult_years
+         + annual(senior) × senior_years
+         + one_time_costs
+
+senior_years = 20% of lifespan, rounded, at least 2 and at most 4
+adult_years  = lifespan − 1 − senior_years (at least 1)
+lifespan     = the breed's average if you pick a breed,
+               otherwise by dog size, or the cat figure</pre>
+    <p>Older pets need more vet care, so the lifetime total charges senior-stage costs only for the senior years instead of applying one stage's annual cost to the whole life. The stage you select changes the annual and first-year figures, not the lifetime figure.</p>
+    <p>Not every multiplier touches every category. Size applies to dogs only, to food, grooming, boarding, preventatives, supplies, vaccines and routine vet care. Location (state or city) applies to routine vet care, vaccines, grooming and boarding. The breed multiplier is the breed's health-risk factor for routine vet care, vaccines, preventatives and dental care, and its grooming factor for grooming. The insurance premium and the one-time costs have no multipliers. Lifetime figures are in today's dollars; no inflation is added.</p>
     <p>We always present low / typical / high ranges instead of single-point estimates because real costs vary substantially.</p>
 
     <h2>Data sources</h2>
-    <p>Every calculator pulls from a small set of editable CSV data files under <code>/assets/data/csv/</code> — anyone can read or fork them. Cost ranges come from a blend of:</p>
+    <p>Every calculator pulls from a small set of editable CSV data files under <code>/assets/data/csv/</code> — anyone can read or fork them. Each cost row has a <code>source_url</code> column for its source. These are the sources the files cite today:</p>
     <ul>
-      <li><strong>AVMA</strong> — U.S. Pet Ownership and Demographics Sourcebook</li>
-      <li><strong>ASPCA</strong> — Annual cost-of-pet-ownership estimates</li>
-      <li><strong>BLS CPI</strong> — Veterinary services index, regional breakdowns</li>
+      <li><strong>APPA National Pet Owners Survey 2024-2025, via the Insurance Information Institute</strong> — food, treats and total vet spend (base costs)</li>
+      <li><strong>ASPCA</strong> — the pet care cost sheet (2021) for preventatives, grooming, training, license, litter and cat dental care (base costs) and for spay/neuter, first vet visits, microchip and the cat starter kit (first-year costs); and the domestic shorthair breed row</li>
+      <li><strong>NAPHIA</strong> — 2026 State of the Industry (average adult dog and cat insurance premiums), and one parvo treatment range</li>
+      <li><strong>CareCredit (Synchrony)</strong> — published cost pages behind most procedure cost ranges, and the emergency-fund ranges</li>
+      <li><strong>Pet insurer cost articles and press releases</strong> (Embrace, Lemonade, Pets Best, Trupanion), <strong>PetMD</strong>, <strong>Cornell University College of Veterinary Medicine</strong>, the <strong>University of Illinois</strong> veterinary teaching hospital (radioiodine therapy), the <strong>University of Minnesota Veterinary Diagnostic Laboratory</strong> (lab fees), <strong>AAHA</strong> guidelines, the <strong>American College of Veterinary Surgeons</strong>, <strong>Chewy</strong> and <strong>Veterinary Practice News</strong> — individual procedure cost ranges</li>
       <li><strong>BEA and BLS OEWS</strong> — Regional price parities (2024) and veterinary technician wages by state (May 2025), for state multipliers</li>
-      <li><strong>NAPHIA</strong> — 2026 State of the Industry (pet insurance premiums)</li>
-      <li><strong>Synchrony</strong> — Lifetime of Care studies (cats and dogs)</li>
-      <li><strong>Banfield Pet Hospital</strong> — State of Pet Health</li>
-      <li><strong>AAHA / AVDC</strong> — Veterinary care guidelines (dental, anesthesia)</li>
-      <li><strong>OFA / Morris Animal Foundation</strong> — Breed-specific health risk data</li>
+      <li><strong>Frontiers in Veterinary Science</strong> (2023 lifespan study) — life expectancy by dog size and for cats</li>
+      <li><strong>AKC and CFA breed pages, and a JAVMA study (AVMA journals)</strong> — breed size and profile rows; the JAVMA study is cited for the mixed-breed dog row</li>
+      <li><strong>Adopt-a-Pet</strong> — adoption fees</li>
+      <li><strong>PetSmart, 1800PetMeds and Hill's</strong> — shelf prices for the supplement cost ranges</li>
+      <li><strong>Prices posted on clinic websites</strong>, collected by us — the <a href="/guides/vet-costs-by-state/#posted-clinic-prices">posted clinic prices</a> table (aggregates only)</li>
     </ul>
+    <p>A row with an empty <code>source_url</code> is our own estimate. The size, age and lifestyle multipliers, city multipliers and breed health-risk factors are also our estimates. The full list with links is on the <a href="/sources/">sources page</a>.</p>
 
     <h2>Update cadence</h2>
-    <p>Cost ranges are reviewed and updated quarterly. We bump the dataset when significant new survey or insurance data lands.</p>
+    <p>There is no fixed review schedule. We update a figure when its cited source publishes new data or when a check finds it out of date, and the row's <code>last_reviewed</code> column records the month it was last checked. Guide and breed pages show the month they were last reviewed.</p>
     <p>The full dataset is open: <a href="/data/">download the CSV files</a> (CC BY 4.0). Every change to a published number is logged in the <a href="/changelog/">changelog</a>. To report an error, see our <a href="/corrections/">corrections policy</a>.</p>
 
     <h2>What we deliberately don't do</h2>
@@ -84,7 +102,7 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
     </ul>
 
     <h2>Methodology in numbers</h2>
-    <p>For transparency, here are the actual values our calculator uses today. Updated quarterly.</p>
+    <p>For transparency, here are the base values in <code>base-costs.csv</code> that the calculator uses today.</p>
 
     <h3>Annual base cost ranges (dog, U.S. average before multipliers)</h3>
     <table class="cost-table">
@@ -98,12 +116,11 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
         <tr><td>Grooming</td><td class="num">$0</td><td class="num">$240</td><td class="num">$1,200</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
         <tr><td>Training</td><td class="num">$0</td><td class="num">$150</td><td class="num">$900</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
         <tr><td>Boarding</td><td class="num">$0</td><td class="num">$240</td><td class="num">$900</td><td>Our estimate (no public source states a comparable figure)</td></tr>
-        <tr><td>Pet insurance (optional)</td><td class="num">$300</td><td class="num">$840</td><td class="num">$1,080</td><td><a href="https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf" rel="noopener" target="_blank">NAPHIA 2026 average premium</a></td></tr>
         <tr><td>Supplies</td><td class="num">$80</td><td class="num">$180</td><td class="num">$420</td><td>Our estimate (no public source states a comparable figure)</td></tr>
         <tr><td>License</td><td class="num">$10</td><td class="num">$20</td><td class="num">$40</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
       </tbody>
     </table>
-    <p class="muted text-sm">Multipliers (size, age, state, lifestyle, breed) are applied on top of these base ranges. See <a href="/sources/">sources</a> for citations.</p>
+    <p class="muted text-sm">Multipliers (size, age, state, lifestyle, breed) are applied on top of these base ranges. See <a href="/sources/">sources</a> for citations. Pet insurance is not a base cost: when you switch it on, the calculator adds 12 months of the premium for the pet's life stage from <code>insurance-monthly-premium.csv</code>. The adult premiums are NAPHIA's 2026 averages; the puppy, kitten and senior premiums are our estimates.</p>
 
     <h3>Annual base cost ranges (cat, U.S. average before multipliers)</h3>
     <table class="cost-table">
@@ -116,7 +133,6 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
         <tr><td>Vaccines</td><td class="num">$60</td><td class="num">$100</td><td class="num">$220</td><td>Our estimate (no public source states a comparable figure)</td></tr>
         <tr><td>Preventatives (flea/tick/heartworm)</td><td class="num">$80</td><td class="num">$160</td><td class="num">$280</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
         <tr><td>Dental</td><td class="num">$0</td><td class="num">$100</td><td class="num">$600</td><td><a href="https://www.aspca.org/sites/default/files/pet_care_costs.pdf" rel="noopener" target="_blank">ASPCA cost sheet (2021)</a></td></tr>
-        <tr><td>Pet insurance (optional)</td><td class="num">$240</td><td class="num">$420</td><td class="num">$720</td><td><a href="https://naphia.org/wp-content/uploads/2026/06/NAPHIA_SOI2026_Report_HIGHLIGHTS_26-06-24.pdf" rel="noopener" target="_blank">NAPHIA 2026 average premium</a></td></tr>
         <tr><td>Supplies</td><td class="num">$60</td><td class="num">$120</td><td class="num">$280</td><td>Our estimate (no public source states a comparable figure)</td></tr>
         <tr><td>Grooming</td><td class="num">$0</td><td class="num">$60</td><td class="num">$300</td><td>Our estimate (no public source states a comparable figure)</td></tr>
       </tbody>
@@ -127,14 +143,14 @@ total_lifetime = total_annual × life_expectancy + first_year_one_time</pre>
       <li><strong>Size (dogs only):</strong> toy 0.70 · small 0.85 · medium 1.00 · large 1.25 · giant 1.55 — scales food, grooming, boarding, preventatives, supplies, vaccines, and routine vet.</li>
       <li><strong>Age stage:</strong> puppy/kitten 1.10–1.15 default with vaccine multipliers 2.10–2.20 in the first year; senior 1.05 default with routine-vet escalation to 1.50–1.60.</li>
       <li><strong>Lifestyle:</strong> basic 0.80 · standard 1.00 · premium 1.40 default. Category-specific overrides (e.g. premium grooming 2.00, premium training 2.20) are applied where the spend gap is meaningful.</li>
-      <li><strong>State:</strong> 0.81 (LA) to 1.22 (DC). Each is half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Applied only to cost-of-living-sensitive categories: routine vet, vaccines, grooming, boarding, insurance, spay/neuter.</li>
+      <li><strong>State:</strong> 0.81 (LA) to 1.22 (DC). Each is half the state's BEA regional price parity for all items (2024) and half its mean wage for veterinary technicians relative to the U.S. average (BLS, May 2025). Applied only to routine vet care, vaccines, grooming and boarding.</li>
       <li><strong>City:</strong> optional metro override (e.g. Manhattan 1.29) replaces the state multiplier when chosen. City values are our estimates.</li>
-      <li><strong>Breed:</strong> a health-risk multiplier from <code>breeds.csv</code> (e.g. French Bulldog 1.55, Bulldog 1.70) scales routine_vet to reflect known breed-typical conditions. Sources: OFA, AKC Canine Health Foundation, Royal Veterinary College BOAS research.</li>
+      <li><strong>Breed:</strong> a health-risk factor from <code>breeds.csv</code> (e.g. French Bulldog 1.55, Bulldog 1.70) scales routine vet care, vaccines, preventatives and dental care, and a grooming factor scales grooming. Picking a breed also sets the size class and the lifespan. The factors are our estimates from each breed's commonly reported conditions, which the <code>notes</code> column lists; most breed rows cite the breed's AKC or CFA page; the mixed-breed dog and domestic shorthair rows cite a JAVMA study and the ASPCA.</li>
     </ul>
-    <p class="muted text-sm">Multipliers compound. A premium-lifestyle giant senior dog in Manhattan will see annual cost roughly 3.5–4× the small adult standard-lifestyle Texas baseline. That matches real-world spread observed in Synchrony's Lifetime of Care studies.</p>
+    <p class="muted text-sm">Multipliers compound. Without insurance, a premium-lifestyle giant senior dog in Manhattan comes out at roughly 3.5 times the annual cost of a small adult dog on a standard lifestyle in Texas.</p>
 
     <h3>Lifetime calculation note</h3>
-    <p>Our default <code>lifetime = annual × years + first_year_one_time</code>. This assumes the user-selected stage holds across the pet's life — which is a simplification. Senior years are typically 20–60% more expensive than adult years (per our own age multipliers). A pet selected as "adult" today and held for 12 years will spend roughly $1,500–3,000 more in real terms than the headline lifetime number suggests. We surface this caveat on every calculator's methodology block.</p>
+    <p>The lifetime figure adds up three life stages, each with its own annual cost, as shown in the formula above. It does not apply one stage's cost to every year, and it does not add inflation.</p>
 
     <h3>Reviewer disclosure</h3>
     <p>We do not currently have a retained veterinarian on staff. Methodology and cost data are fact-checked in-house against the sources listed above. We do <strong>not</strong> represent that any individual DVM has endorsed this content. See our <a href="/editorial-standards/">editorial standards</a>.</p>
