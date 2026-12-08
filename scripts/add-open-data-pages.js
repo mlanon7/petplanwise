@@ -150,6 +150,7 @@ const NOTES = {
   ea09dc71: null, // follow-up fixes to the same audit; covered by MANUAL
   e50be17c: null, // wip phase-1 commit (squashed away); kept harmlessly
   "b7a2e128": "New file external-benchmarks.csv: the CareCredit state-average and ER exam figures quoted on the vet costs by state guide now live in the open data with their source. No figure changed.",
+  "13d77df3": "Posted clinic prices now cover all 50 states and D.C.: prices from clinic websites collected in December 2026, with 40 jurisdictions meeting the minimum of three full-service clinics posting an exam fee. One clinic whose prices came from a directory site was removed. The figures are published in the new vet price report.",
   "9da295e5": null, // phase 3; its CSV changes are covered by MANUAL (2026-12-08)
   "99981fd2": null, // phase 1; its CSV changes are covered by MANUAL (2026-12-07)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
