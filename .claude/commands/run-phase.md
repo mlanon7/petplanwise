@@ -1,21 +1,25 @@
-# /run-phase <N> — run one phase of the upgrade plan with routed agents
+# /run-phase <N> [upgrade] — run one phase of a plan with routed agents
 
-Executes phase N of `docs/UPGRADE-PLAN-2026-12.md` (section 7). You are the dispatcher: you route items, you do not implement them yourself. Mechanical items go to the `builder` agent (Sonnet). Judgment items go to the `judge` agent (Opus). Every item, whoever built it, is reviewed by a fresh `judge` before it is committed.
+Executes phase N (section 7) of the active plan. The active plan is `docs/GROWTH-PLAN-2026-12.md`. Pass `upgrade` as the second argument to run a phase of the older `docs/UPGRADE-PLAN-2026-12.md` instead; both files use the same section numbers. Tell every agent you spawn which plan file to read. You are the dispatcher: you route items, you do not implement them yourself. Mechanical items go to the `builder` agent (Sonnet). Judgment items go to the `judge` agent (Opus). Every item, whoever built it, is reviewed by a fresh `judge` before it is committed.
 
 ## 0. Gates (stop and ask the user if any fails)
 
-1. `git status` is clean apart from known untracked files; you are up to date with `origin/main`.
+1. `git status` is clean apart from known untracked files; you are up to date with `origin/main`. (Growth plan phase 0 is the exception: its only job is to commit the plan file and the agent-file edits once the owner has approved the plan.)
 2. If `audit/CODEX_REVIEW_UPGRADE_PLAN_2026-12.md` exists, read it. Items Codex marked "reject" are skipped; "change" items use Codex's version unless it breaks a section-2 rule.
-3. Section 8 decisions that this phase depends on are answered (in the plan or in the conversation). Phase 1 needs decision 1 (dark mode) and 2. Phase 4 needs 4 and 5. Phase 5 needs 3 and 8. Phase 6 needs 6 and 7. If unanswered, ask with AskUserQuestion and stop.
+3. Section 8 decisions that this phase depends on are answered (in the plan or in the conversation). Growth plan: the phase's **Needs** column in section 7 names them (D1 to D5); an item whose decision was answered "no" is skipped as its row says. Upgrade plan: Phase 1 needs decision 1 (dark mode) and 2. Phase 4 needs 4 and 5. Phase 5 needs 3 and 8. Phase 6 needs 6 and 7. If unanswered, ask with AskUserQuestion and stop.
 
 ## 1. Route
 
-Use this table. If an item is not listed, apply the rule: it is **judgment** if it sets or moves a number, needs a source, places money-related content, decides how the site looks, or writes new published prose; otherwise **mechanical**.
+**Growth plan:** every item row carries a **Route** column. B goes to `builder`. J goes to `judge` (job 1). R goes to a `general-purpose` research agent on Sonnet with the brief in the plan's Appendix B; research agents write one private file each under `_research/` and may run six at a time. D is work you do yourself in the main session: read-only dashboard checks through Chrome, commits, the cache bump. O is for the owner: list it and move on. Respect "stop" markers in the phase's item list (for example after RP2a).
+
+**Upgrade plan:** use this table. If an item is not listed, apply the rule: it is **judgment** if it sets or moves a number, needs a source, places money-related content, decides how the site looks, or writes new published prose; otherwise **mechanical**.
 
 | Route | Items |
 |---|---|
 | builder (Sonnet) | A1, A4, A5, A6, A7, A8, A9, A11, B1-B10, C1, C2, C3, C4, C6, C8, C9, C10, C11, D3, E1, E3-E5, E7-E14, H1, J3, J4, J5 |
 | judge (Opus) implements | A2, A3, A10, G11, J2, C5, C7, D1, D2, D4, D5, D6, E2, E6, F1-F9, G1-G10, H2-H4 |
+
+If the `builder` and `judge` agent types are not registered in this session, spawn `general-purpose` agents instead (`model: sonnet` for builder, `model: opus` for judge) whose prompt starts: "You are the <builder|judge> agent. Read `.claude/agents/<name>.md` and follow it exactly."
 
 Then group the phase's items into tasks: items that edit the same files go in one task (they run in one agent, in sequence). Print the task list with route, files expected, and order before starting.
 
@@ -40,6 +44,6 @@ Run tasks one at a time (they share one working tree). For each task:
 
 ## Notes
 
-- Never run two writing agents at once on this working tree.
+- Never run two writing agents at once on this working tree. Research agents (route R) are the exception: each writes one file of its own under the gitignored `_research/` folder.
 - The dispatcher does not edit site files. If you catch yourself fixing something, route it instead.
 - Real-phone checks (sticky hover, iOS input zoom, safe areas) cannot be done by agents. List them for the user every time.

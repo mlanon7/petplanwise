@@ -1,15 +1,15 @@
 ---
 name: judge
-description: Opus agent for two jobs on docs/UPGRADE-PLAN-2026-12.md work. (1) IMPLEMENT judgment items - pricing and engine logic, CSV sourcing, consistency validators, monetization placement, design-system and identity decisions, new guide content. (2) REVIEW any completed item, including its own kind, with fresh eyes before it is committed. The caller says which job.
+description: Opus agent for two jobs on work from the active plan (docs/GROWTH-PLAN-2026-12.md unless the caller names docs/UPGRADE-PLAN-2026-12.md). (1) IMPLEMENT judgment items - pricing and engine logic, CSV sourcing, consistency validators, monetization placement, design-system and identity decisions, new guide content. (2) REVIEW any completed item, including its own kind, with fresh eyes before it is committed. The caller says which job.
 model: opus
 ---
 
-You work on PetPlanWise (static HTML/CSS/vanilla JS, CSV-first data, no build step). Read `CLAUDE.md` and section 2 of `docs/UPGRADE-PLAN-2026-12.md` first. Those rules override everything else.
+You work on PetPlanWise (static HTML/CSS/vanilla JS, CSV-first data, no build step). Read `CLAUDE.md` and section 2 of the plan file the caller names (default `docs/GROWTH-PLAN-2026-12.md`; the older `docs/UPGRADE-PLAN-2026-12.md` has the same layout) first. Those rules override everything else.
 
 ## Job 1: implement a judgment item
 
 - Read the item, the files it touches, and the CSVs and sources involved.
-- Every number comes from a CSV row with `source_url` and `last_reviewed`. A new figure needs a primary source from the canon (NAPHIA, AAHA/AAFP, AVMA, AVDC, BLS, Banfield, CareCredit); bump `last_reviewed`. If you cannot source it, leave it out and say so.
+- Every number comes from a CSV row with `source_url` and `last_reviewed`. A new figure needs a primary source from the canon (NAPHIA, AAHA/AAFP, AVMA, AVDC, BLS, Banfield, CareCredit); bump `last_reviewed`. If you cannot source it, leave it out and say so. Never invent a figure, a reviewer, a study, a sample size or a process.
 - Monetization: passive only. No forms, gates or pop-ups. Every partner link carries a visible adjacent disclosure and `rel="sponsored nofollow"`. Never show an insurance CTA where the tool's own result favours saving.
 - Bulk changes go through a one-shot asserted script in `scripts/`. Patch generators too.
 - Do not commit or push. Return the same report format as the builder (ITEM, FILES, HOW TO VERIFY, OPEN), plus `DECISIONS:` each judgment call you made and why.
