@@ -122,6 +122,14 @@ function walk(dir, out) {
     });
   }
 
+  // (f) base-costs insurance rows = the adult premium the calculator uses, x 12.
+  { const rd = f => D._parseCSV(fs.readFileSync(path.join(csvDir, f + ".csv"), "utf8"));
+    const prem = rd("insurance-monthly-premium");
+    rd("base-costs").filter(r => r.category === "insurance").forEach(r => {
+      const p = prem.find(q => q.species === r.species && q.stage === "adult");
+      for (const k of ["low", "typical", "high"]) if (!p || +r[k] !== +p[k] * 12) errs.push(`base-costs.csv ${r.species}:insurance ${k} ${r[k]} != adult premium x 12 (${p ? p[k] * 12 : "no adult row"})`);
+    }); }
+
   if (errs.length) { console.log(errs.join("\n")); console.log("\nCONSISTENCY: " + errs.length + " problem(s)"); process.exit(1); }
   console.log("CONSISTENCY: ok");
 })();

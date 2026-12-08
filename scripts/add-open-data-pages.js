@@ -64,7 +64,6 @@ const FILES = {
   "breeds.csv": "One row per breed: size class, grooming and health-risk multipliers, purchase price range and average lifespan.",
   "breed-traits.csv": "Breed weight, height, energy, shedding, grooming and exercise needs, used by the comparison and breed-match tools.",
   "insurance-monthly-premium.csv": "Monthly pet insurance premium ranges by species and life stage.",
-  "insurance-ranges.csv": "Example premium levels (low, typical, high) used in the insurance-versus-savings calculator.",
   "insurance-defaults.csv": "Default policy terms the insurance calculator starts from: deductible, reimbursement rate and annual limit.",
   "emergency-fund.csv": "Suggested emergency fund range per species.",
   "state-multipliers.csv": "One multiplier per state (and D.C.) applied to state-adjusted categories. 1.00 is the national average.",
@@ -151,6 +150,7 @@ const NOTES = {
   e50be17c: null, // wip phase-1 commit (squashed away); kept harmlessly
   "b7a2e128": "New file external-benchmarks.csv: the CareCredit state-average and ER exam figures quoted on the vet costs by state guide now live in the open data with their source. No figure changed.",
   "13d77df3": "Posted clinic prices now cover all 50 states and D.C.: prices from clinic websites collected in December 2026, with 40 jurisdictions meeting the minimum of three full-service clinics posting an exam fee. One clinic whose prices came from a directory site was removed. The figures are published in the new vet price report.",
+  "4588e292": null, // covered by MANUAL (2026-12-08)
   "9da295e5": null, // phase 3; its CSV changes are covered by MANUAL (2026-12-08)
   "99981fd2": null, // phase 1; its CSV changes are covered by MANUAL (2026-12-07)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
@@ -175,6 +175,10 @@ const log = execSync("git log --date=short --format=%ad%x09%h%x09%s -- assets/da
 // Hand-written entries for the December 2026 procedure citation audit. Once that change is
 // committed, map its commit hash to null in NOTES so it is not listed twice.
 const MANUAL = [
+  ["2026-12-08","Bloat (GDV) surgery: $1,800 to $10,000 -> $3,000 to $8,000, $5,000 typical, from Wag's 282 veterinary quotes. The earlier row cited an Embrace page (2021) that gives $1,500 to $7,500, which did not support it. State pages that showed a flat $5,000 to $11,000 now show this range adjusted for the state, as their ER exam and foreign-object lines already did (foreign object now also comes from the procedure table)."],
+  ["2026-12-08","Pet insurance in the annual cost table: dogs $300 to $1,080 -> $468 to $1,344 ($840 typical, unchanged); cats $240 to $720, $420 typical -> $240 to $780, $432 typical. These are now the adult monthly premiums times 12, the same figures the calculators use."],
+  ["2026-12-08","Removed insurance-ranges.csv. No calculator used it, and its accident-only premium levels had no source. Premiums are in insurance-monthly-premium.csv."],
+  ["2026-12-08","Is pet insurance worth it guide: a cat's lifetime premiums are now about $5,500 over 11 years (was $7,500 over 15), using the cat life expectancy in life-expectancy.csv."],
   ["2026-12-07","Annual costs re-checked against 2026 sources (mostly CareCredit's published national averages). Rows whose source states a figure were changed:"],
   ["2026-12-07","Dog flea, tick and heartworm prevention: $120 to $420, $240 typical -> $564 to $1,296, $708 typical a year. The typical is CareCredit's national monthly averages for clinic-bought flea and tick plus heartworm products; the range is our reading of the products and prices it lists."],
   ["2026-12-07","Cat flea and tick prevention: $80 to $280, $160 typical -> $240 to $960, $348 typical a year. The typical is CareCredit's national average for clinic-bought topical flea and tick drops ($29 a month); the range is our reading of the $20 to $80 CareCredit lists for cat preventatives, which gives no period, as a monthly cost."],

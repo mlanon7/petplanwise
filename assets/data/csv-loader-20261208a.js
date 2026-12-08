@@ -234,18 +234,10 @@
   }
   function loadInsurance() {
     return Promise.all([
-      fetchCSV("/assets/data/csv/insurance-ranges.csv"),
       fetchCSV("/assets/data/csv/insurance-monthly-premium.csv"),
       fetchCSV("/assets/data/csv/insurance-defaults.csv")
     ]).then(function (parts) {
-      var rangesRows = parts[0], premiumRows = parts[1], defaultsRows = parts[2];
-
-      var ranges = {};
-      rangesRows.forEach(function (r) {
-        if (!ranges[r.species]) ranges[r.species] = {};
-        ranges[r.species][r.level] = { monthlyPremium: num(r.monthly_premium), description: r.description };
-      });
-      D.insuranceRanges = ranges;
+      var premiumRows = parts[0], defaultsRows = parts[1];
 
       var premium = {};
       premiumRows.forEach(function (r) {

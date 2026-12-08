@@ -159,11 +159,6 @@ Subset of `procedures.csv` keys that the emergency-vet calculator surfaces.
 
 Consumed by: `_loader.js` → `window.PETCOST_DATA.emergencyScenarios`
 
-### `insurance-ranges.csv`
-NAPHIA-baseline monthly premium ranges per species.
-
-Consumed by: `_loader.js` → `window.PETCOST_DATA.insuranceRanges`
-
 ### `insurance-monthly-premium.csv`
 Per-stage premium ranges used by the Insurance vs Savings calculator.
 
