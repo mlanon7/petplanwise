@@ -112,6 +112,8 @@ Most readers get the number and leave. Among the visitors GA4 can see, almost no
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-07 | 1,150 | 244,000 | 0.5% | 6.7 | 580 | 142 | 2 | 4 (440) | 1.2 |
 
+**Vet price report (phase 5, shipped 2026-12-08):** `/vet-price-report/` publishes posted clinic prices for the 40 of 51 jurisdictions that met the minimum (VERIFY: 200 of 200 sampled rows confirmed). IndexNow pinged (196 URLs, HTTP 200) and indexing requested in Search Console the same day; at that point the URL was "not on Google".
+
 ---
 
 ## 3. Outreach state
