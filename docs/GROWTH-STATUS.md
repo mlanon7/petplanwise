@@ -106,6 +106,12 @@ Most readers get the number and leave. Among the visitors GA4 can see, almost no
 | `/` | 5 | 290 |
 | `/guides/vet-visit-cost-without-insurance/` | 4 | 1,090 |
 
+**Weekly numbers** (appended by `/growth-snapshot`, `.claude/commands/growth-snapshot.md`)
+
+| Date | Clicks 28d | Impressions 28d | CTR | Avg position | AI-answer clicks 28d | Pages cited in AI | DR | DR 30+ domains, not spam (all) | Pages per visit 30d |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 | 1,150 | 244,000 | 0.5% | 6.7 | 580 | 142 | 2 | 4 (440) | 1.2 |
+
 ---
 
 ## 3. Outreach state
