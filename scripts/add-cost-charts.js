@@ -72,7 +72,7 @@ function parseCostTable(html) {
   while ((tr = trRe.exec(body[1])) !== null) {
     const cells = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[1]);
     if (cells.length !== 4) continue;
-    const name = cells[0].replace(/<[^>]+>/g, '').trim();
+    const name = cells[0].replace(/<span[^>]*data-est[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim(); // drop the estimate dagger
     const low = parseMoney(cells[1]);
     const typ = parseMoney(cells[2]);
     const high = parseMoney(cells[3]);
@@ -98,16 +98,16 @@ function buildFigure(rows, subject) {
 
   const rowHtml = sorted.map(r => {
     const left = pct(r.low, axis.max);
-    const width = Math.max(1.5, pct(r.high, axis.max) - left);
+    const width = +Math.max(1.5, pct(r.high, axis.max) - left).toFixed(2);
     const mk = pct(r.typ, axis.max);
     return [
-      '      <div style="margin:0 0 13px;">',
-      '        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 5px;">',
+      '      <div style="margin:0 0 12px;">',
+      '        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 4px;">',
       `          <span style="font-size:13.5px;font-weight:600;color:${INK};line-height:1.25;">${esc(r.name)}</span>`,
-      `          <span style="font-size:13.5px;font-weight:700;color:${TEAL_DARK};white-space:nowrap;">${money(r.typ)}</span>`,
+      `          <span style="font-size:13.5px;font-weight: 600;color:${TEAL_DARK};white-space:nowrap;">${money(r.typ)}</span>`,
       '        </div>',
-      `        <div style="position:relative;height:14px;background:${TRACK};border-radius:7px;">`,
-      `          <div style="position:absolute;left:${left}%;width:${width}%;top:0;bottom:0;background:${BAND};border-radius:7px;"></div>`,
+      `        <div style="position:relative;height:14px;background:${TRACK};border-radius:8px;">`,
+      `          <div style="position:absolute;left:${left}%;width:${width}%;top:0;bottom:0;background:${BAND};border-radius:8px;"></div>`,
       `          <div style="position:absolute;left:${mk}%;top:-3px;bottom:-3px;width:4px;margin-left:-2px;background:${TEAL};border-radius:2px;"></div>`,
       '        </div>',
       '      </div>'
@@ -123,7 +123,7 @@ function buildFigure(rows, subject) {
     ticks.push(`        <span style="position:absolute;${align}font-size:11px;color:${MUTED};">${money(g)}</span>`);
   }
   const axisHtml = [
-    '      <div style="position:relative;height:15px;margin-top:6px;">',
+    '      <div style="position:relative;height:15px;margin-top:8px;">',
     ticks.join('\n'),
     '      </div>'
   ].join('\n');
@@ -131,7 +131,7 @@ function buildFigure(rows, subject) {
   return [
     '<!-- cost-chart -->',
     '    <figure class="cost-chart" aria-label="' + esc('Cost range by component for ' + subject) + '" style="margin:20px 0 4px;background:#FFFFFF;border:1px solid #E8DFC7;border-radius:16px;padding:20px 20px 16px;box-shadow:0 1px 2px rgba(15,23,42,0.06),0 1px 3px rgba(15,23,42,0.05);">',
-    '      <figcaption style="margin:0 0 4px;font-size:15px;font-weight:700;color:#1F2937;">Where the money goes</figcaption>',
+    '      <figcaption style="margin:0 0 4px;font-size:15px;font-weight: 600;color:#1F2937;">Where the money goes</figcaption>',
     '      <p style="margin:0 0 16px;font-size:13px;color:#6B7280;line-height:1.5;">Teal marker = typical cost &middot; shaded band = low&ndash;high range. Biggest cost drivers first.</p>',
     rowHtml,
     axisHtml,
@@ -156,7 +156,9 @@ function processFile(file, slug) {
   const close = '</table>';
   const idx = html.indexOf(close);
   if (idx === -1) return { slug, status: 'skip', reason: 'no </table>' };
-  const insertAt = idx + close.length;
+  // keep the table's estimate footnote (mark-estimate-rows) directly under the table
+  const note = html.slice(idx + close.length).match(/^\s*<p [^>]*data-est-note[^>]*>[\s\S]*?<\/p>/);
+  const insertAt = idx + close.length + (note ? note[0].length : 0);
   html = html.slice(0, insertAt) + '\n' + figure + html.slice(insertAt);
 
   fs.writeFileSync(file, html);
