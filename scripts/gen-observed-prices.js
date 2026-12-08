@@ -7,8 +7,9 @@
    Reads the PRIVATE per-clinic files in _research/observed-prices/*.csv (gitignored;
    they hold clinic names and URLs) and writes only aggregates:
      1. assets/data/csv/observed-clinic-prices.csv  (state x service x clinic group)
-     2. the "What clinics actually charge" section on guides/vet-costs-by-state/
-        (between <!-- observed-prices --> markers) plus a Sources line.
+     2. a three-sentence summary on guides/vet-costs-by-state/ (between <!-- observed-prices -->
+        markers) that links to /vet-price-report/, plus a Sources line. The report page itself is
+        built from the CSV by scripts/gen-vet-price-report.js.
    gen-vet-costs-by-state.js is guarded out of date, so this script owns the section.
    Rules: one value per clinic per service (midpoint of low/high); dog spay/neuter uses the
    band containing 45 lb, else "medium", else the unbanded price; juvenile (under 6 months)
@@ -21,7 +22,7 @@
    Usage: node scripts/gen-observed-prices.js [--states CA,FL,...] */
 "use strict";
 const fs = require("fs"), path = require("path"), assert = require("assert");
-const { check, excluded, PAUSED } = require("./check-observed-raw");
+const { check, excluded, PAUSED, identityGuard } = require("./check-observed-raw");
 const ROOT = path.resolve(__dirname, "..");
 const RAW = path.join(ROOT, "_research/observed-prices");
 const ONLY = process.argv.includes("--states") ? process.argv[process.argv.indexOf("--states") + 1].split(",") : null; // e.g. --states CA,FL
@@ -30,12 +31,11 @@ assert(STATES.length, "no <ST>.csv files in " + RAW);
 for (const s of STATES) { const e = check(s, fs.readFileSync(path.join(RAW, s + ".csv"), "utf8")); assert(!e.length, `${s}.csv fails the file checks (run node scripts/check-observed-raw.js):\n  ` + e.join("\n  ")); }
 const ALL = "US" + STATES.length; // the all-states aggregate key, US5 for the pilot
 const SERVICES = ["office_exam", "dog_spay", "dog_neuter", "cat_spay", "cat_neuter", "dental_cleaning", "rabies_vaccine"];
-const SERVICE_LABEL = { office_exam: "Exam", dog_spay: "Dog spay", dog_neuter: "Dog neuter", cat_spay: "Cat spay", cat_neuter: "Cat neuter", dental_cleaning: "Dental cleaning", rabies_vaccine: "Rabies vaccine" };
 const GROUP = { private_general: "full_service", corporate_chain: "full_service", low_cost_nonprofit: "low_cost", shelter_clinic: "low_cost", mobile: "low_cost" };
 // Clinics whose raw clinic_type misstates their price tier (the collector's own row note says so).
 const CLINIC_GROUP_OVERRIDE = { CA08: "low_cost", NJ06: "low_cost", OK01: "low_cost", OR14: "low_cost", DC06: "low_cost", WI08: "full_service", KS09: "full_service" }; // CA08, NJ06, OK01, OR14, DC06: spay/neuter- or surgery-focused, not full-service; WI08: nonprofit, KS09: house-call vet, both charging full-service prices
 const SURGERY_ONLY = /surgery only|at surgery only/i; // rabies sold only as a spay/neuter add-on: not a standalone price (vaccine rows only)
-const METHOD_URL = "https://petplanwise.com/guides/vet-costs-by-state/#posted-clinic-prices"; // clinic URLs are withheld
+const METHOD_URL = "https://petplanwise.com/vet-price-report/#method"; // clinic URLs are withheld
 const MIN_CLINICS = 3;
 
 function parseCSV(text) { // quote-aware; the raw notes contain commas
@@ -54,10 +54,8 @@ function parseCSV(text) { // quote-aware; the raw notes contain commas
 }
 const STATE_ROWS = parseCSV(fs.readFileSync(path.join(ROOT, "assets/data/csv/state-multipliers.csv"), "utf8"));
 const STATE_NAME = Object.fromEntries(STATE_ROWS.map(r => [r.state, r.name]));
-STATE_NAME[ALL] = `All ${STATES.length} states`;
+STATE_NAME[ALL] = STATES.includes("DC") ? `All ${STATES.length - 1} states and D.C.` : `All ${STATES.length} states`;
 for (const s of STATES) assert(STATE_NAME[s], `${s}.csv: no name for ${s} in state-multipliers.csv`);
-const WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const nWord = n => WORD[n] || String(n);
 const listJoin = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const orList = a => listJoin(a).replace(/ and ([^,]*)$/, " or $1");
 
@@ -144,7 +142,7 @@ for (const state of [...STATES, ALL]) for (const service of SERVICES) for (const
 /* ---------- privacy self-check ---------- */
 const names = new Set();
 for (const r of raw) {
-  try { const h = new URL(r.url).hostname.replace(/^www\./, "").split(".")[0]; if (h.length > 3) names.add(h.toLowerCase()); } catch (e) { /* no url */ }
+  try { const p = new URL(r.url).hostname.split("."), h = p[p.length - 2] || p[0]; /* the domain label, not a generic subdomain such as "clinic." */ if (h.length > 3) names.add(h.toLowerCase()); } catch (e) { /* no url */ }
   const city = r.city.replace(/\(.*\)/, "").trim().toLowerCase(); if (city.length > 3) names.add(city);
   (r.includes_notes.match(/\b[A-Z][a-z]+(?: [A-Z][a-z]+)+\b/g) || []).forEach(n => names.add(n.toLowerCase())); // multi-word proper names in notes
 }
@@ -155,30 +153,12 @@ for (const row of out) for (const c of cols) {
   const f = String(row[c]).toLowerCase();
   assert(!f.includes("http") && !f.includes("www."), `URL leaked in ${c}: ${f}`);
   for (const n of names) assert(!new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(f), `clinic name/city "${n}" leaked in ${c}`);
-  assert(!/^[a-z]{2}\d{2}$/.test(f), `clinic id leaked in ${c}`);
+  if (c !== "state") assert(!/^[a-z]{2}\d{2}$/.test(f), `clinic id leaked in ${c}`); // the state column holds our own keys, e.g. the "US51" aggregate
 }
 assert(out.every(r => r.clinics >= MIN_CLINICS && r.p25 <= r.median && r.median <= r.p75 && r.min <= r.p25 && r.p75 <= r.max));
 assert.deepStrictEqual(q([1, 2, 3, 4], 0.5), 2.5);
 
-// RP4: no clinic_id, URL host (full or first label) from the raw files may appear in anything published.
-const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const IDENT = [];
-for (const r of raw) {
-  if (r.clinic_id) IDENT.push(new RegExp("\\b" + esc(r.clinic_id) + "\\b", "i"));
-  let h; try { h = new URL(r.url).hostname.toLowerCase().replace(/^www\./, ""); } catch (e) { continue; }
-  IDENT.push(new RegExp(esc(h), "i"));
-  // every host label but the TLD; shortcut: generic subdomain words are skipped by list, extend it if a new one trips the guard
-  for (const l of h.split(".").slice(0, -1)) if (!/^(www\d*|assets|static|cdn|files|media|images?)$/.test(l)) IDENT.push(new RegExp("\\b" + esc(l) + "\\b", "i"));
-}
-const IDENT_U = [...new Map(IDENT.map(re => [re.source, re])).values()];
-function assertNoIdentity(text, where) {
-  for (const re of IDENT_U) assert(!re.test(text), `RP4: clinic identity /${re.source}/ found in ${where}`);
-}
-{ // self-check: the guard must catch a planted id and host
-  const r = raw.find(x => x.clinic_id && /^http/.test(x.url));
-  assert.throws(() => assertNoIdentity(`x ${r.clinic_id} y`, "test"));
-  assert.throws(() => assertNoIdentity(new URL(r.url).hostname, "test"));
-}
+const assertNoIdentity = identityGuard(raw); // RP4
 
 const csvField = v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
 const csvText = [cols.join(","), ...out.map(r => cols.map(c => csvField(r[c])).join(","))].join("\n") + "\n";
@@ -190,45 +170,11 @@ const nClinics = new Set(perClinic.map(p => p.clinic)).size;
 const nPrices = perClinic.length;
 const cell = (state, service, group) => out.find(r => r.state === state && r.service === service && r.clinic_group === group);
 const money = n => "$" + n.toLocaleString("en-US");
-const procs = parseCSV(fs.readFileSync(path.join(ROOT, "assets/data/csv/procedures.csv"), "utf8"));
-const exam = procs.find(p => p.key === "exam_only");
-const MULT = Object.fromEntries(STATE_ROWS.map(r => [r.state, +r.multiplier]));
-
-const td = (state, service, group) => { const c = cell(state, service, group); return c ? `<td class="num" data-v="${c.median}">${money(c.median)} <span class="muted">(${c.clinics})</span></td>` : `<td class="num muted">n/a</td>`; };
-const tableRows = [...STATES, ALL].map(s => `        <tr${s === ALL ? ' style="font-weight:600;"' : ""}><td>${STATE_NAME[s]}, full-service</td>${SERVICES.map(v => td(s, v, "full_service")).join("")}</tr>`)
-  .concat(`        <tr style="background:rgba(15,118,110,0.07);"><td>${STATE_NAME[ALL]}, low-cost/nonprofit</td>${SERVICES.map(v => td(ALL, v, "low_cost")).join("")}</tr>`).join("\n");
-
-// findings, computed from the data
-const fs5 = v => cell(ALL, v, "full_service"), lc5 = v => cell(ALL, v, "low_cost");
-const ratio = v => fs5(v).median / lc5(v).median;
-const snGap = ["dog_spay", "dog_neuter", "cat_spay", "cat_neuter"].filter(v => fs5(v) && lc5(v));
-const lo = Math.min(...snGap.map(ratio)), hi = Math.max(...snGap.map(ratio));
-const ex = fs5("office_exam");
-const examCompare = ex.median > +exam.high ? "above the top of" : ex.median > +exam.typical ? `above our $${exam.typical} typical but inside` : `at or below our $${exam.typical} typical, inside`;
-const examRank = STATES.filter(s => cell(s, "office_exam", "full_service")).sort((a, b) => cell(b, "office_exam", "full_service").median - cell(a, "office_exam", "full_service").median);
-const idxRank = [...examRank].sort((a, b) => MULT[b] - MULT[a]);
-const findings = [
-  `<strong>Spay and neuter cost about a quarter to a third as much at low-cost clinics.</strong> Across the ${nWord(STATES.length)} states, the full-service median is ${lo.toFixed(1)} to ${hi.toFixed(1)} times the low-cost median: a dog spay is ${money(fs5("dog_spay").median)} against ${money(lc5("dog_spay").median)}, and a cat neuter ${money(fs5("cat_neuter").median)} against ${money(lc5("cat_neuter").median)}. Some low-cost clinics limit who can use them, for example by income, and what a price includes (bloodwork, pain medication, an e-collar) varies between clinics of both kinds.`,
-  `<strong>Posted exam fees sit ${examCompare} the range in our table.</strong> The median full-service exam fee was ${money(ex.median)} (middle half ${money(ex.p25)} to ${money(ex.p75)}, ${ex.clinics} clinics), against the $${exam.low} to $${exam.high} national range and $${exam.typical} typical used above. Clinics that post an exam fee may not be typical of all clinics, so we have not changed the table.`,
-  `<strong>State order is only partly what the cost index predicts.</strong> By median full-service exam fee the states rank ${examRank.map(s => `${STATE_NAME[s]} (${money(cell(s, "office_exam", "full_service").median)})`).join(", ")}; the cost index above ranks them ${idxRank.map(s => STATE_NAME[s]).join(", ")}. With ${Math.min(...examRank.map(s => cell(s, "office_exam", "full_service").clinics))} to ${Math.max(...examRank.map(s => cell(s, "office_exam", "full_service").clinics))} clinics per state, one or two clinics can move a state's median.`,
-];
-
-const EST_DATES = orList([...new Set(perClinic.filter(p => p.estDate).map(p => p.estDate))]);
+const metStates = STATES.filter(s => cell(s, "office_exam", "full_service"));
+const exFS = cell(ALL, "office_exam", "full_service"), exLC = cell(ALL, "office_exam", "low_cost");
 const section = `<!-- observed-prices -->
-    <h2 id="posted-clinic-prices">What clinics actually charge: posted prices from ${nClinics} clinics in ${STATES.length} states</h2>
-    <p>${IN_WINDOW} we collected the prices that veterinary clinics in ${listJoin(STATES.map(s => STATE_NAME[s]))} post on their own websites: ${nPrices} prices from ${nClinics} clinics, after leaving out services a clinic says are paused or discontinued and any price we could not read clearly from the clinic's page. The table shows the median for each service, with the number of clinics in brackets. Full-service clinics (private practices and chains) are shown separately from low-cost and nonprofit clinics, because the two price very differently. Where a clinic posts a range we use its midpoint; where it posts a starting price we use that; dog spay and neuter prices are for a 40-50 lb dog where the clinic prices by weight. ${EST_DATES.length ? `Some chain prices are the chain's own estimates, dated ${EST_DATES}. ` : ""}Samples are small, cells with fewer than 3 clinics are left out, and clinics that post prices may charge differently from clinics that do not. These are observed prices, not a quote. The full table, including the middle-half range and low and high, is in <a href="/assets/data/csv/observed-clinic-prices.csv" download>observed-clinic-prices.csv</a>.</p>
-    <div style="overflow-x:auto;">
-    <table class="cost-table" id="observed-prices-table">
-      <thead><tr><th>Median posted price (clinics)</th>${SERVICES.map(v => `<th class="num">${SERVICE_LABEL[v]}</th>`).join("")}</tr></thead>
-      <tbody>
-${tableRows}
-      </tbody>
-    </table>
-    </div>
-    <p class="muted" style="font-size:14px;">${tableRows.includes("n/a") ? "n/a: fewer than 3 clinics posted this price. " : ""}Exam fees exclude vaccines and tests. Dental cleaning prices vary in what they include (bloodwork, X-rays, extractions).</p>
-    <ul>
-${findings.map(f => `      <li>${f}</li>`).join("\n")}
-    </ul>
+    <h2 id="posted-clinic-prices">What clinics post: prices from ${nClinics} clinic websites</h2>
+    <p>${IN_WINDOW} we collected ${nPrices.toLocaleString("en-US")} prices that ${nClinics} veterinary clinics in ${STATE_NAME[ALL].replace(/^All/, "all")} post on their own websites. The median full-service exam fee was ${money(exFS.median)} (${exFS.clinics} clinics)${exLC ? ` and the median low-cost exam fee ${money(exLC.median)} (${exLC.clinics} clinics)` : ""}, and ${metStates.length} of the ${STATES.length} had enough clinics for a state figure. The state map, the full table, the method and the limits are in our <a href="/vet-price-report/">vet price report</a>; these are posted prices, not quotes.</p>
 <!-- /observed-prices -->
 `;
 
@@ -248,7 +194,7 @@ assertNoIdentity(section + SRC, "guides/vet-costs-by-state (generated section)")
 fs.writeFileSync(PAGE, html);
 const written = parseCSV(fs.readFileSync(path.join(ROOT, "assets/data/csv/observed-clinic-prices.csv"), "utf8"));
 assert(written.every(r => +r.clinics >= MIN_CLINICS), `RP4: a published cell has fewer than ${MIN_CLINICS} clinics`);
-console.log(`RP4: no clinic id or URL host (${IDENT_U.length} patterns) in the CSV or generated HTML; all ${written.length} cells have >= ${MIN_CLINICS} clinics`);
+console.log(`RP4: no clinic id or URL host (${assertNoIdentity.count} patterns) in the CSV or generated HTML; all ${written.length} cells have >= ${MIN_CLINICS} clinics`);
 
 console.log(`raw: ${allClinics.size} clinics, ${raw.length} rows, collected ${COLLECTED} | dropped rows: ${dropped.flagged} flagged, ${dropped.paused} paused/discontinued, ${dropped.unknownType} unknown type, ${dropped.surgeryOnly} surgery-day-only | no usable weight band: ${dropped.noBand.length}`);
 console.log(`used: ${nClinics} clinics, ${nPrices} clinic-service prices | output rows: ${out.length}`);

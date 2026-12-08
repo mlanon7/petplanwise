@@ -116,4 +116,25 @@ if (require.main === module) {
   console.log(`${files.length - failed}/${files.length} files pass (self-test passed)`);
   process.exit(failed ? 1 : 0);
 }
-module.exports = { check, rowsOf, excluded, PAUSED, HEADER };
+// RP4: no clinic_id or URL host (full, or any label but the TLD) from the raw rows may appear in
+// anything published. Returns assertNoIdentity(text, where). Used by gen-observed-prices.js and
+// gen-vet-price-report.js. raw: row objects with clinic_id and url.
+function identityGuard(raw) {
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const IDENT = [];
+  for (const r of raw) {
+    if (r.clinic_id) IDENT.push(new RegExp("\\b" + esc(r.clinic_id) + "\\b", "i"));
+    let h; try { h = new URL(r.url).hostname.toLowerCase().replace(/^www\./, ""); } catch (e) { continue; }
+    IDENT.push(new RegExp(esc(h), "i"));
+    // shortcut: generic subdomain words are skipped by list, extend it if a new one trips the guard
+    for (const l of h.split(".").slice(0, -1)) if (!/^(www\d*|assets|static|cdn|files|media|images?|clinic|locations|sites)$/.test(l)) IDENT.push(new RegExp("\\b" + esc(l) + "\\b", "i"));
+  }
+  const pats = [...new Map(IDENT.map(re => [re.source, re])).values()];
+  const assertNoIdentity = (text, where) => { for (const re of pats) assert(!re.test(text), `RP4: clinic identity /${re.source}/ found in ${where}`); };
+  const r = raw.find(x => x.clinic_id && /^http/.test(x.url)); // self-check: the guard must catch a planted id and host
+  if (r) { assert.throws(() => assertNoIdentity(`x ${r.clinic_id} y`, "test")); assert.throws(() => assertNoIdentity(new URL(r.url).hostname, "test")); }
+  assertNoIdentity.count = pats.length;
+  return assertNoIdentity;
+}
+
+module.exports = { check, rowsOf, excluded, PAUSED, HEADER, identityGuard };

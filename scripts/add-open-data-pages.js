@@ -76,7 +76,7 @@ const FILES = {
   "supplements.csv": "Monthly cost range for common dog supplements at a 50 lb label dose, from retailer prices. Used by the dog supplements guide, not the calculators.",
   "life-expectancy.csv": "Average years of life by dog size class and cat environment, used for lifetime totals.",
   "external-benchmarks.csv": "Published benchmark figures quoted on the vet costs by state guide (CareCredit state-average exam and ER exam figures), each with its source. Used by that guide, not the calculators.",
-  "observed-clinic-prices.csv": "Prices 65 veterinary clinics in five states post on their own websites (December 2026), as medians, middle-half and low-high by state, service and clinic type (full-service or low-cost/nonprofit), with the number of clinics behind each figure. Clinic names are withheld, and figures from fewer than 3 clinics are left out. Used by the vet costs by state guide, not the calculators. Each row also carries a <code>source_note</code>; its <code>source_url</code> points to the method on that guide, since clinic pages are not linked.",
+  "observed-clinic-prices.csv": "Prices veterinary clinics in all 50 states and D.C. post on their own websites (December 2026), as medians, middle-half and low-high by state, service and clinic type (full-service or low-cost/nonprofit), with the number of clinics behind each figure. Clinic names are withheld, and figures from fewer than 3 clinics are left out. Used by the <a href=\"/vet-price-report/\">vet price report</a>, not the calculators. Each row also carries a <code>source_note</code>; its <code>source_url</code> points to the method on the report, since clinic pages are not linked.",
 };
 const csvRows = f => rd("assets/data/csv/" + f).replace(/\0/g, "").split(/\r?\n/).filter(l => l.trim()).length - 1;
 const hasSource = f => /(^|,)source_url(,|$)/.test(rd("assets/data/csv/" + f).split(/\r?\n/)[0]);
@@ -90,7 +90,7 @@ const rows = files.map(f => `        <tr><td><code>${f}</code></td><td>${FILES[f
 const unsourced = files.filter(f => !hasSource(f) && !/(^|,)source_note(,|$)/.test(rd("assets/data/csv/" + f).split(/\r?\n/)[0])).map(f => `<code>${f}</code>`);
 
 const dataBody = `    <h2>What the dataset is</h2>
-    <p>Every cost range, multiplier and premium our calculators use lives in one of the CSV files below, along with the supplement prices from our dog supplements guide and the posted clinic prices in our <a href="/guides/vet-costs-by-state/#posted-clinic-prices">vet costs by state</a> guide. Some guide tables state figures that are not in these files; those figures cite their own sources on the page. The calculators read their files at runtime, so a download matches what the calculators show today; the supplement and clinic-price files are read only when their guide pages are built. Figures are U.S. planning ranges in dollars, not vet quotes.</p>
+    <p>Every cost range, multiplier and premium our calculators use lives in one of the CSV files below, along with the supplement prices from our dog supplements guide and the posted clinic prices in our <a href="/vet-price-report/">vet price report</a>. Some guide tables state figures that are not in these files; those figures cite their own sources on the page. The calculators read their files at runtime, so a download matches what the calculators show today; the supplement and clinic-price files are read only when their guide pages are built. Figures are U.S. planning ranges in dollars, not vet quotes.</p>
 
     <h2>Files</h2>
     <div style="overflow-x:auto;">
