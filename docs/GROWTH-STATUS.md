@@ -112,16 +112,29 @@ Most readers get the number and leave. Among the visitors GA4 can see, almost no
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-07 | 1,150 | 244,000 | 0.5% | 6.7 | 580 | 142 | 2 | 4 (440) | 1.2 |
 
+**Bing (AI2, read 2026-12-08, Bing Webmaster Tools, 3 months to Dec 5)**
+
+| Measure | Value |
+|---|---|
+| Clicks / impressions | 285 / 26,100 |
+| Sitemap index | Success; 150 URLs discovered of 196 listed; last crawled 2026-12-06 |
+| AI citations (Copilot and partners) | 50,000 total; 52 pages cited per day on average |
+| Trend | Daily citations fell from about 600 to 1,100 in September to about 150 to 450 in late November; cited pages per day fell from about 75 to about 30 |
+| Top grounding queries | cavalier king charles spaniel price (710), how much is a dog (496), professional dog teeth cleaning cost (402), how much to microchip a dog (232; 49% citation share), how much does it cost to spay a dog (175; 44% share) |
+
+Bing's top recommendation is the same as Google's diagnosis: too few inbound links from high-quality domains. The citation decline is not explained yet; check whether it lines up with the 2026-12-06 breed-by-state retirement (it started earlier, in mid-October) or with Bing-wide changes before acting.
+
 **Vet price report (phase 5, shipped 2026-12-08):** `/vet-price-report/` publishes posted clinic prices for the 40 of 51 jurisdictions that met the minimum (VERIFY: 200 of 200 sampled rows confirmed). IndexNow pinged (196 URLs, HTTP 200) and indexing requested in Search Console the same day; at that point the URL was "not on Google".
 
 ---
 
 ## 3. Outreach state
 
-| Channel | Status (2026-12-07) |
+| Channel | Status (2026-12-08) |
 |---|---|
 | Data-asset emails (5 prospects) | Sent in June 2026 and re-sent once from `martin@petplanwise.com`. No replies. Do not send a third copy. |
-| Shelter embed drafts (15) | Prepared in June. Whether they were sent is not recorded; check Gmail Sent before drafting more. |
+| Shelter embed drafts (15) | Prepared 2026-06-14. Checked 2026-12-08: all 15 still unsent drafts, no replies. The owner decides whether to send them. |
+| Vet price report pitches (4) | Drafted in Gmail 2026-12-08 (CA, NE, NC, NY local reporters who covered vet costs). Unsent; the owner sends. |
 | Qwoted | Source profile live. Logs out each session. |
 | Connectively, SOS, Featured | Not active. |
 
