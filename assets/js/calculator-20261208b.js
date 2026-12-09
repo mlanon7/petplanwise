@@ -609,9 +609,8 @@
       form.appendChild(formField("Age stage", chips([
         ["kitten","Kitten"],["adult","Adult"],["senior","Senior"]
       ], opts.stage, function (v) { opts.stage = v; sync(); })));
-      form.appendChild(formField("Indoor or outdoor", chips([
-        ["indoor","Indoor"],["outdoor","Indoor + outdoor"]
-      ], opts.indoor, function (v) { opts.indoor = v; sync(); })));
+      // no indoor/outdoor choice: life-expectancy.csv gives both 11 years and no cost line depends on
+      // it, so the control changed nothing. Add it back only with a sourced difference.
     }
 
     /* Capture the state and city <select> elements so we can keep them in
@@ -1042,9 +1041,7 @@
           ["toy","Toy"],["small","Small"],["medium","Medium"],["large","Large"],["giant","Giant"]
         ], opts.size, function (v) { opts.size = v; sync(); })));
       } else {
-        speciesArea.appendChild(formField("Indoor or outdoor", chips([
-          ["indoor","Indoor"],["outdoor","Indoor + outdoor"]
-        ], opts.indoor, function (v) { opts.indoor = v; sync(); })));
+        // indoor/outdoor control removed: see mountPet
         if (opts.stage === "puppy") opts.stage = "kitten";
       }
     }
