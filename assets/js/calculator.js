@@ -174,7 +174,27 @@
     };
   }
 
+  /* ---------- Insurance vs. savings: one covered bill against premiums ----------
+     The bill falls in one policy year, so the deductible and the annual limit apply to it once.
+     Premiums are paid every month of the modeled period, whether or not the bill happens.
+     breakEven = the single-bill size at which the payout equals the premiums; null when the
+     payout can never reach them (0% reimbursement, or an annual limit below the premiums). */
+  function insuranceVsSavings(i) {
+    var num = function (v, lo, hi) { v = Number(v); if (!isFinite(v)) v = 0; return Math.min(hi, Math.max(lo, v)); };
+    var premium = num(i.premium, 0, 1e6), deductible = num(i.deductible, 0, 1e7), r = num(i.reimbursement, 0, 100) / 100;
+    var limit = num(i.annualLimit, 0, 1e8), bill = num(i.bill, 0, 1e8), years = num(i.years, 1, 50);
+    var premiums = premium * 12 * years;
+    var payout = Math.min(limit, Math.max(0, bill - deductible) * r);
+    var withIns = premiums + bill - payout, without = bill;
+    var breakEven = (r > 0 && limit >= premiums) ? deductible + premiums / r : null;
+    var diff = without - withIns; // > 0: insurance costs less
+    return { premiums: premiums, payout: payout, withIns: withIns, without: without, breakEven: breakEven, years: years,
+      deductible: deductible, reimbursement: r * 100, limit: limit, bill: bill,
+      winner: Math.abs(diff) < 1 ? "even" : diff > 0 ? "insurance" : "savings", difference: Math.abs(diff) };
+  }
+
   window.PetCostEngine.computePet = computePet;
+  window.PetCostEngine.insuranceVsSavings = insuranceVsSavings;
   window.PetCostEngine.fmt = fmt;
   window.PetCostEngine.fmtRange = fmtRange;
 
@@ -952,29 +972,35 @@
       fieldsHost.appendChild(formField("Reimbursement %", numInput(state.reimbursement, function (v) { state.reimbursement = v; sync(); }, "%")));
       fieldsHost.appendChild(formField("Annual limit", numInput(state.annualLimit, function (v) { state.annualLimit = v; sync(); }, "$")));
       fieldsHost.appendChild(formField("Years to model", numInput(state.years, function (v) { state.years = v; sync(); })));
-      fieldsHost.appendChild(formField("Expected unexpected vet bill", numInput(state.expectedClaim, function (v) { state.expectedClaim = v; sync(); }, "$")));
+      fieldsHost.appendChild(formField("One large covered vet bill", numInput(state.expectedClaim, function (v) { state.expectedClaim = v; sync(); }, "$")));
       sync();
     }
     function sync() {
-      var tp = state.premium * 12 * state.years;
-      var reim = Math.min(state.annualLimit * state.years, Math.max(0, state.expectedClaim - state.deductible) * (state.reimbursement / 100));
-      var oopWith = state.expectedClaim - reim + tp;
-      var oopWithout = state.expectedClaim;
-      var winner = oopWith < oopWithout ? "Insurance" : "Self-savings";
+      var x = insuranceVsSavings({ premium: state.premium, deductible: state.deductible, reimbursement: state.reimbursement,
+        annualLimit: state.annualLimit, bill: state.expectedClaim, years: state.years });
+      var yrs = x.years + (x.years === 1 ? " year" : " years");
+      var headline = x.winner === "even" ? "Insurance and savings come out even"
+        : (x.winner === "insurance" ? "Insurance" : "Self-savings") + " comes out ahead";
 
       results.innerHTML = "";
-      results.appendChild(el("h2", null, "Result over " + state.years + " years"));
+      results.appendChild(el("h2", null, "Result over " + yrs));
       results.appendChild(el("div", { class: "result-headline" }, [
-        el("span", { class: "amount" }, winner + " comes out ahead"),
-        el("span", { class: "range" }, "Difference: " + fmt(Math.abs(oopWith - oopWithout)))
+        el("span", { class: "amount" }, headline),
+        el("span", { class: "range" }, x.winner === "even" ? "Within $1" : "Difference: " + fmt(x.difference))
       ]));
       results.appendChild(el("div", { class: "result-summary mt-2" }, [
-        stat("Total premiums", fmt(tp)),
-        stat("OOP with insurance", fmt(oopWith)),
-        stat("OOP without", fmt(oopWithout))
+        stat("Premiums over " + yrs, fmt(x.premiums)),
+        stat("Your cost with insurance", fmt(x.withIns)),
+        stat("Your cost without", fmt(x.without))
       ]));
+      results.appendChild(el("p", { class: "hint mt-2" }, "Insurance pays " + fmt(x.payout) + " of the " + fmt(x.bill) +
+        " bill: the amount above the " + fmt(x.deductible) + " deductible, at " + Math.round(x.reimbursement) + "%, up to the " +
+        fmt(x.limit) + " annual limit. The bill is counted once, in one policy year; premiums are counted for every month of the " + yrs + "."));
+      results.appendChild(el("p", { class: "hint" }, x.breakEven == null
+        ? "Break-even: not reachable with these settings. " + (x.reimbursement === 0 ? "At 0% reimbursement the policy pays nothing." : "The annual limit (" + fmt(x.limit) + ") is below the premiums (" + fmt(x.premiums) + "), so one bill can never pay them back.")
+        : "Break-even: a single covered bill of about " + fmt(x.breakEven) + " repays " + yrs + " of premiums. Smaller bills leave self-savings ahead; larger ones favor insurance."));
       // the partner slot under this tool only switches on when insurance wins
-      var verdict = winner === "Insurance" ? "insurance" : "savings";
+      var verdict = x.winner === "insurance" ? "insurance" : "savings";
       if (document.body.getAttribute("data-ins-verdict") !== verdict) {
         document.body.setAttribute("data-ins-verdict", verdict);
         document.dispatchEvent(new CustomEvent("ppw:ins-verdict"));

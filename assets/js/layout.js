@@ -641,7 +641,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         var note = block.previousElementSibling;
         if (!(note && note.classList.contains("affiliate-disclosure-above"))) note = null;
         if (note && !note.dataset.editorialHtml) note.dataset.editorialHtml = note.innerHTML;
-        if (slot === "insurance-result") block.hidden = !gate;
+        // the note above the block describes its button: hide them together
+        if (slot === "insurance-result") { block.hidden = !gate; if (note) note.hidden = !gate; }
         if (!o) {
           cta.setAttribute("href", block.dataset.editorialHref);
           cta.textContent = block.dataset.editorialLabel;

@@ -139,6 +139,21 @@ for (const f of FILES) eval(fs.readFileSync(path.join(ROOT, f), "utf8"));
   const lifeSeniorPrem = E.computePet("dog", { size: "giant", stage: "senior", city: "manhattan-ny", lifestyle: "premium", insurance: "yes" }).lifetime.typical;
   inRange("Giant senior Manhattan premium lifetime (was $74K-$213K in old logic)", lifeSeniorPrem, 30000, 120000);
 
+  console.log("\n--- Insurance vs. savings: one bill, limit applied once ---");
+  const iv = o => E.insuranceVsSavings(Object.assign({ premium: 70, deductible: 500, reimbursement: 80, annualLimit: 10000, bill: 3500, years: 8 }, o));
+  const base = iv({});
+  assert("Premiums = monthly x 12 x years", base.premiums === 6720);
+  assert("Payout = (bill - deductible) x 80%", base.payout === 2400);
+  assert("Default case: savings ahead by premiums - payout", base.winner === "savings" && base.difference === 4320);
+  assert("Break-even = deductible + premiums / rate", base.breakEven === 500 + 6720 / 0.8);
+  assert("Annual limit caps one bill once (not limit x years)", iv({ bill: 50000, annualLimit: 5000 }).payout === 5000);
+  assert("Break-even unreachable when the limit is below the premiums", iv({ annualLimit: 5000 }).breakEven === null);
+  assert("Bill at the deductible pays nothing", iv({ bill: 500 }).payout === 0);
+  assert("0% reimbursement: no payout, no break-even", iv({ reimbursement: 0 }).payout === 0 && iv({ reimbursement: 0 }).breakEven === null);
+  assert("Bill at break-even comes out even", iv({ bill: base.breakEven }).winner === "even");
+  const bad = iv({ premium: -50, reimbursement: 150, years: 0, bill: NaN });
+  assert("Invalid inputs are clamped (premium >= 0, rate <= 100%, years >= 1, bill >= 0)", bad.premiums === 0 && bad.reimbursement === 100 && bad.years === 1 && bad.bill === 0);
+
   console.log("\n=========================================");
   console.log("RESULT: " + pass + " passed, " + fail + " failed");
   console.log("=========================================\n");
