@@ -39,7 +39,8 @@
   function breedMult(b, key) {
     if (!b) return 1;
     if (key === "grooming") return b.grooming || 1;
-    if (["routine_vet","vaccines","preventatives","dental","insurance"].indexOf(key) >= 0) return b.healthRisk || 1;
+    // health risk means more vet visits and dental work; it does not change vaccine or preventive prices
+    if (["routine_vet","dental"].indexOf(key) >= 0) return b.healthRisk || 1;
     return 1;
   }
   function applyM(b, m) { return { low: b.low * m, typical: b.typical * m, high: b.high * m }; }
@@ -80,8 +81,9 @@
       var ageMult = pickAge(species, opts.stage, k);
       var lifeMult = pickLifestyle(opts.lifestyle, k);
       var locMult = opts.city ? pickCity(opts.city, k) : pickState(opts.state, k);
+      // vaccines are priced per dose, not by weight; preventives are priced by weight band
       var bMult = breedMult(breed, k);
-      var isSizeKey = ["food","grooming","boarding","preventatives","supplies","insurance","vaccines","routine_vet"].indexOf(k) >= 0;
+      var isSizeKey = ["food","grooming","boarding","preventatives","supplies","insurance","routine_vet"].indexOf(k) >= 0;
       var m = (isSizeKey ? sizeMult : 1) * ageMult * lifeMult * locMult * bMult;
       var cost = applyM(base, m);
       breakdown.push({ key: k, name: humanCat(k), cost: cost });
@@ -130,7 +132,7 @@
         var lifeMult = pickLifestyle(opts.lifestyle, k);
         var locMult = opts.city ? pickCity(opts.city, k) : pickState(opts.state, k);
         var bMult = breedMult(breed, k);
-        var isSizeKey = ["food","grooming","boarding","preventatives","supplies","insurance","vaccines","routine_vet"].indexOf(k) >= 0;
+        var isSizeKey = ["food","grooming","boarding","preventatives","supplies","insurance","routine_vet"].indexOf(k) >= 0;
         var m = (isSizeKey ? sizeMult : 1) * ageMult * lifeMult * locMult * bMult;
         a = combine(a, applyM(base, m));
       });

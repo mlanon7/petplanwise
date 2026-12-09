@@ -113,7 +113,10 @@ for (const f of FILES) eval(fs.readFileSync(path.join(ROOT, f), "utf8"));
   const bGen   = E.computePet("dog", { size: "small", stage: "adult", state: "TX", lifestyle: "standard", insurance: "no" });
   const bFr    = E.computePet("dog", { breed: "french-bulldog", stage: "adult", state: "TX", lifestyle: "standard", insurance: "no" });
   const bBull  = E.computePet("dog", { breed: "bulldog", stage: "adult", state: "TX", lifestyle: "standard", insurance: "no" });
-  assert("Frenchie healthRisk > generic small", bFr.annual.typical > bGen.annual.typical * 1.10);
+  const line = (r, k) => r.breakdown.find(b => b.key === k).cost.typical;
+  assert("Frenchie healthRisk raises routine vet care", line(bFr, "routine_vet") > line(bGen, "routine_vet") * 1.5);
+  assert("healthRisk does not scale preventives or vaccines", line(bFr, "preventatives") === line(bGen, "preventatives") && line(bFr, "vaccines") === line(bGen, "vaccines"));
+  assert("Vaccines do not scale with size", line(E.computePet("dog", { size: "giant", stage: "adult" }), "vaccines") === line(E.computePet("dog", { size: "toy", stage: "adult" }), "vaccines"));
   assert("Bulldog (1.70) > Frenchie (1.55)", bBull.annual.typical > bFr.annual.typical);
 
   console.log("\n--- City multiplier verification ---");
