@@ -152,6 +152,7 @@ const NOTES = {
   "13d77df3": "Posted clinic prices now cover all 50 states and D.C.: prices from clinic websites collected in December 2026, with 40 jurisdictions meeting the minimum of three full-service clinics posting an exam fee. One clinic whose prices came from a directory site was removed. The figures are published in the new vet price report.",
   "4588e292": null, // covered by MANUAL (2026-12-08)
   "4bd3891b": null, // covered by MANUAL (2026-12-08)
+  f90c0dd9: null, // restores the cat premium source_url cells; no published number changed
   "9da295e5": null, // phase 3; its CSV changes are covered by MANUAL (2026-12-08)
   "99981fd2": null, // phase 1; its CSV changes are covered by MANUAL (2026-12-07)
   "41f7f109": "Added monthly cost ranges for five dog supplements.",
