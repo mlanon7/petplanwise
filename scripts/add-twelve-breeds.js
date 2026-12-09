@@ -18,8 +18,8 @@
 // 2026-12-08: one-shot. The breed pages were edited after this ran (review dates, disclosures,
 // sources, headings), so re-running would revert them. Refuses without --force.
 if (!process.argv.includes("--force")) { console.error("Superseded: edit the live pages. Pass --force only after porting their later edits here."); process.exit(1); }
-// "Devon Rex" -> "Devon Rexes"; the aka ("Persian in pajamas") is never pluralized.
-const plural = n => /(s|x|z|ch|sh)$/i.test(n) ? n + "es" : n + "s";
+// "Devon Rex" -> "Devon Rexes"; "Burmese", "Great Pyrenees", "Malinois" stay as they are; the aka is never pluralized.
+const plural = n => /(ese|ees|ois)$/i.test(n) ? n : /(s|x|z|ch|sh)$/i.test(n) ? n + "es" : n + "s";
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");

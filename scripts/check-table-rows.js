@@ -8,7 +8,7 @@ const { ROOT, classify, guidePages } = require("./table-row-sources");
 const count = {}, bad = [];
 for (const p of guidePages()) {
   const h = fs.readFileSync(path.join(ROOT, p), "utf8");
-  for (const m of h.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+  for (const m of h.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
     const c = classify(m[1]); if (!c) continue;
     count[c] = (count[c] || 0) + 1;
     if (c === "estimate") bad.push(p + ": " + m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());

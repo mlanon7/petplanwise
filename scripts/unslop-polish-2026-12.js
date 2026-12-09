@@ -15,7 +15,7 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const DRY = process.argv.includes("--dry");
 const CSS = path.join(ROOT, "assets/css/site.css");
-const JS = ["assets/js/calculator.js", "assets/js/calculator-20261206j.js"].map(f => path.join(ROOT, f));
+const JS = ["assets/js/calculator.js", "assets/js/calculator-20261208b.js"].map(f => path.join(ROOT, f));
 
 const SPACE = { 3: 4, 5: 4, 6: 8, 7: 8, 9: 8, 10: 12, 11: 12, 13: 12, 14: 16, 15: 16, 17: 16, 18: 20, 19: 20, 21: 20, 22: 24, 26: 24, 30: 32, 38: 40, 42: 40, 46: 48, 50: 48, 54: 56, 58: 56 };
 const RADIUS = { 3: 4, 5: 4, 6: 8, 7: 8, 9: 8, 10: 8, 14: 12, 18: 16, 20: 16 };

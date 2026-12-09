@@ -39,12 +39,15 @@ const NOTE_SOME = `<p ${NOTE_STYLE}>† Our planning estimate, not tied to a pub
 let rows = 0, tables = 0;
 for (const p of guidePages()) {
   const orig = rd(p);
-  const s = orig.replace(/<table[\s\S]*?<\/table>(?![\s\S]{0,40}data-est-note)/g, (tbl, at) => {
+  // each table matched on its own; one already carrying its note is skipped (a lookahead in the
+  // match would let the lazy body run on into the next table)
+  const s = orig.replace(/<table[\s\S]*?<\/table>/g, (tbl, at) => {
+    if (/^\s*<p [^>]*data-est-note/.test(orig.slice(at + tbl.length, at + tbl.length + 200))) return tbl;
     const eol = orig.startsWith("\r\n", at + tbl.length) ? "\r\n" : "\n"; // files mix CRLF and LF: match this line
-    const kinds = [...tbl.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => classify(m[1])).filter(Boolean);
+    const kinds = [...tbl.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(m => classify(m[1])).filter(Boolean);
     if (!kinds.includes("estimate")) return tbl;
     const all = kinds.every(k => k === "estimate");
-    const out = tbl.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, inner) => {
+    const out = tbl.replace(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g, (row, inner) => {
       if (classify(inner) !== "estimate") return row;
       rows++;
       // all-estimate tables: an invisible marker on the label cell; mixed tables: a visible dagger

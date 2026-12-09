@@ -6,22 +6,15 @@
    "NAPHIA 2024" label is updated. Each exact replacement must match, or the
    script throws.  Usage: node scripts/update-naphia-2026.js */
 "use strict";
+// 2026-12-08: one-shot, already applied. The pages and the premium CSV were edited after it ran,
+// so its exact replacements no longer match. Refuses without --force.
+if (!process.argv.includes("--force")) { console.error("Superseded: edit insurance-monthly-premium.csv and the live pages."); process.exit(1); }
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8"), wr = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 
-wr("assets/data/csv/insurance-monthly-premium.csv", `species,stage,low,typical,high,source_url,last_reviewed
-dog,puppy,31,56,89,https://naphia.org/industry-data/,2026-12
-dog,adult,39,70,112,https://naphia.org/industry-data/,2026-12
-dog,senior,78,117,195,https://naphia.org/industry-data/,2026-12
-cat,kitten,16,27,47,https://naphia.org/industry-data/,2026-12
-cat,adult,20,36,65,https://naphia.org/industry-data/,2026-12
-cat,senior,38,68,107,https://naphia.org/industry-data/,2026-12
-`);
-let r = rd("assets/data/csv/insurance-ranges.csv");
-r = r.replace("dog,typical,62,", "dog,typical,70,").replace("dog,high,120,", "dog,high,134,")
-     .replace("cat,typical,32,", "cat,typical,36,").replace("cat,high,60,", "cat,high,68,");
-wr("assets/data/csv/insurance-ranges.csv", r);
+// The premium CSV writes that stood here are gone: the CSV is now edited directly (it carries
+// source notes this script never wrote), and insurance-ranges.csv was removed on 2026-12-08.
 
 const EXACT = {
   "about/index.html": [

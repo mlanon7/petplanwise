@@ -648,15 +648,19 @@
     // Only the standalone calculator page writes its selection to the URL.
     var urlState = presetAttr == null && /^\/vet-bill-calculator\/?$/.test(location.pathname);
     var qs = urlState ? new URLSearchParams(location.search) : null;
-    var initial = presetAttr != null ? presetAttr : "exam_only,vaccines_dog_year";
+    var species = (qs && qs.get("species")) || host.getAttribute("data-species") || "dog";
+    if (species !== "cat") species = "dog";
+    var initial = presetAttr != null ? presetAttr : "exam_only,vaccines_" + species + "_year";
     if (qs && qs.get("items") != null) initial = qs.get("items");
+    var urlSt = qs && qs.get("state");
     var state = {
       items: {},
-      species: (qs && qs.get("species")) || host.getAttribute("data-species") || "dog",
-      stateCode: (qs && qs.get("state")) || "US"
+      species: species,
+      // an unknown state code would price at the U.S. average but label the result with the raw string
+      stateCode: urlSt && (D.stateMultipliers || {})[urlSt] ? urlSt : "US"
     };
-    if (state.species !== "cat") state.species = "dog";
-    initial.split(",").forEach(function (k) { if (procs[k]) state.items[k] = 1; });
+    // a preset or shared link can name a row the other species cannot see or untick
+    initial.split(",").forEach(function (k) { if (procs[k] && visible(k)) state.items[k] = 1; });
     var touched = false;
 
     function visible(k) { var s = procs[k].species || "any"; return s === "any" || s === state.species; }

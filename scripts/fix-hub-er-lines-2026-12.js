@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-/* State hubs: the emergency lines are procedures.csv typical..high x state multiplier.
+/* State hubs: the emergency lines are procedures.csv low..high x state multiplier (the full range, as the guides show it).
    ER exam = emergency_exam (to $1); foreign object = foreign_object and bloat = bloat_gdv (to $10).
-   2026-12-08: foreign object and bloat moved off hand-set bands ($1,500-$3,500 and a flat $5,000-$11,000) onto the CSV.
+   2026-12-08: foreign object and bloat moved off hand-set bands ($1,500-$3,500 and a flat $5,000-$11,000) onto the CSV;
+   all three lines now start at the CSV low (they started at the typical price, which read as a range floor).
    Idempotent. Usage: node scripts/fix-hub-er-lines-2026-12.js */
 "use strict";
 const fs = require("fs"), path = require("path"), assert = require("assert");
@@ -19,9 +20,9 @@ for (const dir of fs.readdirSync(path.join(ROOT, "states"))) {
   const k = MULT[ABBR[m[1]]]; assert(k > 0.5 && k < 1.5, "multiplier for " + dir);
   const f = path.join(ROOT, "states", dir, "index.html");
   let s = fs.readFileSync(f, "utf8"); const before = s;
-  s = s.replace(/After-hours ER exam: \$[\d,]+–\$[\d,]+/g, `After-hours ER exam: ${usd(+er[3] * k)}–${usd(+er[4] * k)}`);
-  s = s.replace(/Foreign object surgery: \$[\d,]+–\$[\d,]+/g, `Foreign object surgery: ${r10(+fo[3] * k)}–${r10(+fo[4] * k)}`);
-  s = s.replace(/Bloat \/ GDV surgery: \$[\d,]+–\$[\d,]+/g, `Bloat / GDV surgery: ${r10(+gdv[3] * k)}–${r10(+gdv[4] * k)}`);
+  s = s.replace(/After-hours ER exam: \$[\d,]+–\$[\d,]+/g, `After-hours ER exam: ${usd(+er[2] * k)}–${usd(+er[4] * k)}`);
+  s = s.replace(/Foreign object surgery: \$[\d,]+–\$[\d,]+/g, `Foreign object surgery: ${r10(+fo[2] * k)}–${r10(+fo[4] * k)}`);
+  s = s.replace(/Bloat \/ GDV surgery: \$[\d,]+–\$[\d,]+/g, `Bloat / GDV surgery: ${r10(+gdv[2] * k)}–${r10(+gdv[4] * k)}`);
   if (s !== before) { fs.writeFileSync(f, s); n++; }
 }
 console.log("hubs updated:", n);

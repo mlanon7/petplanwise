@@ -633,7 +633,9 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         var o = null;
         for (var i = 0; i < offers.length && gate; i++) {
           // an offer not reviewed in 90 days switches itself off
-          if (offers[i].slot === slot && offers[i].active === "true" && /^https:\/\//.test(offers[i].url || "") && offers[i].disclosure && Date.now() - new Date(offers[i].last_reviewed).getTime() < 90 * 864e5) { o = offers[i]; break; }
+          // same rule as validate-consistency: an insurance offer paid per sale needs counsel_cleared
+          var cleared = !/^insurance/.test(slot) || /^(click|lead)$/.test(offers[i].payout_event) || offers[i].counsel_cleared === "true";
+          if (offers[i].slot === slot && offers[i].active === "true" && cleared && /^https:\/\//.test(offers[i].url || "") && offers[i].disclosure && Date.now() - new Date(offers[i].last_reviewed).getTime() < 90 * 864e5) { o = offers[i]; break; }
         }
         var tag = block.querySelector(".affiliate-tag");
         var note = block.previousElementSibling;

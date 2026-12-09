@@ -16,13 +16,13 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const OLD_V = "20261206j";
-const NEW_V = "20261208a";
+const OLD_V = "20261208a";
+const NEW_V = "20261208b";
 
 const RENAMES = [
-  ["assets/js/layout-20261206j.js", "assets/js/layout-20261208a.js"],
-  ["assets/js/calculator-20261206j.js", "assets/js/calculator-20261208a.js"],
-  ["assets/data/csv-loader-20261206j.js", "assets/data/csv-loader-20261208a.js"],
+  ["assets/js/layout-20261208a.js", "assets/js/layout-20261208b.js"],
+  ["assets/js/calculator-20261208a.js", "assets/js/calculator-20261208b.js"],
+  ["assets/data/csv-loader-20261208a.js", "assets/data/csv-loader-20261208b.js"],
 ];
 
 // 1) Rename files on disk.
@@ -63,9 +63,9 @@ const files = walk(ROOT, []);
 let changed = 0;
 const replacements = [
   ["v=" + OLD_V, "v=" + NEW_V],
-  ["layout-20261206j.js", "layout-20261208a.js"],
-  ["calculator-20261206j.js", "calculator-20261208a.js"],
-  ["csv-loader-20261206j.js", "csv-loader-20261208a.js"],
+  ["layout-20261208a.js", "layout-20261208b.js"],
+  ["calculator-20261208a.js", "calculator-20261208b.js"],
+  ["csv-loader-20261208a.js", "csv-loader-20261208b.js"],
 ];
 
 /* Force any hero.{jpg,svg,png,webp}?v=... to NEW_V — older breed pages

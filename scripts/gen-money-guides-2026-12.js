@@ -12,7 +12,8 @@
 if (!process.argv.includes("--force")) { console.error("Superseded: edit the live pages. Pass --force only after porting their later edits here."); process.exit(1); }
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const V = "20261206j"; // asset version; bump-cache-bust.js rewrites it later
+// asset version: the current one, from bump-cache-bust.js (a literal here went stale at the next bump)
+const V = fs.readFileSync(path.join(__dirname, "bump-cache-bust.js"), "utf8").match(/const NEW_V = "(\w+)"/)[1];
 const DATE = "2026-12-06";
 
 // ---- premiums from the CSV (single source of truth) ----
@@ -22,6 +23,13 @@ fs.readFileSync(path.join(ROOT, "assets/data/csv/insurance-monthly-premium.csv")
 const $ = n => "$" + Math.round(n).toLocaleString("en-US");
 const rng = k => $(P[k].lo) + "–" + $(P[k].hi);
 const dA = P["dog-adult"], cA = P["cat-adult"];
+// procedure prices quoted in the copy, from procedures.csv (key, name, low, typical, high)
+const PR = {};
+fs.readFileSync(path.join(ROOT, "assets/data/csv/procedures.csv"), "utf8").trim().split(/\r?\n/).slice(1)
+  .forEach(l => { const m = l.match(/^([^,]+),(?:"[^"]*"|[^,]*),(\d+),(\d+),(\d+),/); if (m) PR[m[1]] = { lo: +m[2], ty: +m[3], hi: +m[4] }; });
+const prng = k => $(PR[k].lo) + "–" + $(PR[k].hi);
+// what the owner pays on a covered bill with a $500 deductible and 80% reimbursement
+const insured = k => $(500 + (PR[k].ty - 500) * 0.2);
 // Break-even: yearly covered bills at which an 80% / $500-deductible policy pays back its premiums.
 const breakEven = m => Math.round((500 + (m * 12) / 0.8) / 50) * 50;
 // Lifetime premium at typical rates, split into phases the way the calculator engine does
@@ -174,9 +182,9 @@ const INS = {
     <p>Take a typical adult dog policy at ${$(dA.ty)} a month (${$(dA.ty * 12)} a year) with a $500 deductible and 80% reimbursement. The policy pays back its premiums in any year with about <strong>${$(breakEven(dA.ty))} or more</strong> of covered vet bills. For an adult cat at ${$(cA.ty)} a month, the break-even is about <strong>${$(breakEven(cA.ty))}</strong>.</p>
     <p>A healthy pet with only routine care never gets there, because routine exams and vaccines are not covered by an accident-and-illness policy. One emergency usually does:</p>
     <table class="cost-table"><thead><tr><th>Bill</th><th class="num">Without insurance</th><th class="num">With insurance*</th></tr></thead><tbody>
-      <tr><td>Foreign object surgery (typical)</td><td class="num">$3,500</td><td class="num">$1,100</td></tr>
-      <tr><td>Bloat / GDV surgery (typical)</td><td class="num">$5,000</td><td class="num">$1,400</td></tr>
-      <tr><td>Cat urinary blockage (typical)</td><td class="num">$2,800</td><td class="num">$960</td></tr>
+      <tr><td>Foreign object surgery (typical)</td><td class="num">${$(PR.foreign_object.ty)}</td><td class="num">${insured("foreign_object")}</td></tr>
+      <tr><td>Bloat / GDV surgery (typical)</td><td class="num">${$(PR.bloat_gdv.ty)}</td><td class="num">${insured("bloat_gdv")}</td></tr>
+      <tr><td>Cat urinary blockage (typical)</td><td class="num">${$(PR.urinary_blockage.ty)}</td><td class="num">${insured("urinary_blockage")}</td></tr>
       <tr><td>Routine exam and vaccines</td><td class="num">$200</td><td class="num">$200 (not covered)</td></tr>
     </tbody></table>
     <p class="muted" style="font-size:14px;">*$500 deductible not yet met, then 80% reimbursement, condition not pre-existing. Premiums are on top. Procedure costs are the typical figures in our <a href="/vet-bill-calculator/">vet bill calculator</a>.</p>
@@ -234,8 +242,8 @@ const INS = {
 `,
   faq: [
     ["Is pet insurance worth it?", `For most owners it is worth it as protection, not as savings. On average, premiums roughly match what insurers pay out, but a policy turns a $3,000–$8,000 emergency into a bill of about $1,000–$2,000. If a bill that size would strain your budget, insurance is worth having. If you could pay it from savings, an emergency fund does the same job without the premium.`],
-    ["Is pet insurance worth it for dogs?", `Dogs, especially large breeds and breeds prone to joint, spinal or airway problems, are where insurance pays back most often. A typical adult dog policy costs about ${$(dA.ty)} a month and pays back its premiums in any year with about ${$(breakEven(dA.ty))} or more of covered bills, which a single cruciate repair ($2,793–$6,417) or bloat surgery ($3,000–$8,000) clears easily.`],
-    ["Is pet insurance worth it for cats?", `Often, yes, because cat premiums are lower: about ${$(cA.ty)} a month for an adult. Urinary blockage ($1,200–$5,500), dental extractions and chronic illness such as kidney disease and diabetes are the common large cat bills. Indoor cats have fewer accidents but still develop illnesses that insurance covers if they are not pre-existing.`],
+    ["Is pet insurance worth it for dogs?", `Dogs, especially large breeds and breeds prone to joint, spinal or airway problems, are where insurance pays back most often. A typical adult dog policy costs about ${$(dA.ty)} a month and pays back its premiums in any year with about ${$(breakEven(dA.ty))} or more of covered bills, which a single cruciate repair (${prng("acl_surgery")}) or bloat surgery (${prng("bloat_gdv")}) clears easily.`],
+    ["Is pet insurance worth it for cats?", `Often, yes, because cat premiums are lower: about ${$(cA.ty)} a month for an adult. Urinary blockage (${prng("urinary_blockage")}), dental extractions and chronic illness such as kidney disease and diabetes are the common large cat bills. Indoor cats have fewer accidents but still develop illnesses that insurance covers if they are not pre-existing.`],
     ["Is pet insurance worth it for a puppy?", `A puppy is the best time to buy if you plan to insure at all. Premiums are lower (about ${rng("dog-puppy")} a month), nothing is pre-existing yet, and puppies swallow objects and catch parvovirus, both expensive emergencies. Waiting until a problem appears means that problem is excluded for life.`],
     ["Is pet insurance worth it for older dogs?", `Less often. Senior dog premiums run about ${rng("dog-senior")} a month, many insurers set a maximum enrollment age, and any condition the dog already has is excluded. It can still make sense for a healthy senior with no history, but compare the yearly premium with what you could set aside instead.`],
     ["How much is pet insurance per month?", `About ${rng("dog-adult")} a month for an adult dog (${$(dA.ty)} typical) and ${rng("cat-adult")} for an adult cat (${$(cA.ty)} typical), for accident-and-illness coverage. NAPHIA's 2026 report puts the national averages at $836 a year for dogs and $435 for cats. Breed, age, ZIP code, deductible and reimbursement rate all move the price.`],
