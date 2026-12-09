@@ -20,3 +20,6 @@ serve.bat
 serve.ps1
 pitch-urls.txt
 mind-map-demo/
+
+# Logo master: only the build scripts read it (gen-logo-web.js, gen-brand-assets-2026-12.js); 945 KB, never linked.
+logo/petplanwise-logo.png

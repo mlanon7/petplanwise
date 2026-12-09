@@ -29,7 +29,8 @@ for (let i = 1; i < csv.length; i++) {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/* parse the per-year + lifetime ranges from a breed page lede.
+/* (unused since 2026-12: figures now come from the engine, see below)
+   parse the per-year + lifetime ranges from a breed page lede.
    Ledes use several phrasings ("$X/year", "$X per year", "Annual: $X",
    "$X–$Y over a N-year ...") so each value has a couple of fallbacks. */
 function parseCosts(html) {
@@ -68,19 +69,13 @@ function cardSvg(d) {
     ny += nameSize + 6;
     return t;
   }).join("");
-  const speciesWord = d.species === "cat" ? "CAT" : "DOG";
-  const lifespan = d.avgLife ? "~" + d.avgLife + "-year lifespan" : "";
+  const lifespan = d.years ? "~" + d.years + "-year lifespan" : "";
   const meta = [d.size ? cap(d.size) + " " + (d.species === "cat" ? "cat" : "dog") : "", lifespan].filter(Boolean).join("  ·  ");
   return Buffer.from(
 `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect x="${PW}" y="0" width="${W - PW}" height="${H}" fill="${CREAM}"/>
   <rect x="${PW}" y="0" width="8" height="${H}" fill="${TEAL}"/>
-  <!-- brand -->
-  <rect x="${X}" y="56" width="40" height="40" rx="11" fill="${TEAL}"/>
-  <text x="${X + 20}" y="85" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="26" fill="#ffffff" text-anchor="middle">$</text>
-  <text x="${X + 54}" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="${INK}">PetPlanWise</text>
-  <!-- eyebrow -->
-  <text x="${X}" y="150" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="${TEAL7}">COST TO OWN A ${speciesWord}</text>
+  <!-- brand: the header logo is composited at (X, 50) -->
   ${nameTspans}
   <rect x="${X}" y="${nameLines.length > 1 ? 300 : 250}" width="64" height="5" rx="2.5" fill="${TEAL}"/>
   <!-- cost rows -->
@@ -96,6 +91,8 @@ function cardSvg(d) {
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
 (async () => {
+  const E = await require("./lib-engine.js")();
+  const LOGO = await sharp(path.join(ROOT, "logo/petplanwise-logo-web.png")).resize({ height: 56 }).toBuffer();
   const dirs = fs.readdirSync(path.join(ROOT, "breeds"))
     .filter((n) => /-cost$/.test(n) && n.indexOf("-cost-in-") === -1)
     .filter((n) => fs.existsSync(path.join(ROOT, "breeds", n, "hero.jpg")));
@@ -109,13 +106,17 @@ function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
     if (!BREEDS[slug] && /-cat$/.test(slug)) slug = slug.replace(/-cat$/, "");
     const b = BREEDS[slug];
     const html = fs.readFileSync(path.join(ROOT, "breeds", dir, "index.html"), "utf8");
-    const costs = parseCosts(html);
-    if (!b || !costs || !costs.annual || !costs.life) { skip.push(dir + (b ? " (lede)" : " (csv)")); continue; }
-    const data = Object.assign({}, b, costs);
+    // the same figures and rounding the page states (sync-breed-faq-figures: $50 yearly, $100 lifetime)
+    const w = html.match(/<div data-calculator="(dog|cat)"[^>]*data-breed="([^"]+)"/);
+    if (!b || !w) { skip.push(dir + (b ? " (widget)" : " (csv)")); continue; }
+    const r = E.computePet(w[1], { breed: w[2], stage: "adult", state: "US", lifestyle: "standard", insurance: "no", indoor: "indoor" });
+    const usd = n => "$" + Math.round(n).toLocaleString("en-US");
+    const data = Object.assign({}, b, { years: r.years, annual: usd(Math.round(r.annual.typical / 50) * 50),
+      life: "about " + usd(Math.round(r.lifetime.typical / 100) * 100) });
     const photo = await sharp(path.join(ROOT, "breeds", dir, "hero.jpg"))
       .resize(PW, H, { fit: "cover", position: "attention" }).toBuffer();
     const base = await sharp({ create: { width: W, height: H, channels: 3, background: CREAM } })
-      .composite([{ input: photo, left: 0, top: 0 }, { input: cardSvg(data), left: 0, top: 0 }])
+      .composite([{ input: photo, left: 0, top: 0 }, { input: cardSvg(data), left: 0, top: 0 }, { input: LOGO, left: X - 4, top: 50 }])
       .png({ quality: 90 }).toBuffer();
     fs.writeFileSync(path.join(ROOT, "breeds", dir, "card.png"), base);
     ok++;
