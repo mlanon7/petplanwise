@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Find My Breed — Personalized Pet Match Quiz | PetPlanWise</title>
   <meta name="description" content="Answer 5 quick questions about your lifestyle and find your top dog or cat breed matches. Real trait data from 71 breeds — backed by AKC, C-BARQ, and NAPHIA." />
-  <meta property="og:description" content="Answer 5 quick questions about your lifestyle and find your top dog or cat breed matches. Real trait data from 66 breeds — backed by AKC, C-BARQ, and NAPHIA." />
+  <meta property="og:description" content="Answer 5 quick questions about your lifestyle and find your top dog or cat breed matches. Real trait data from 71 breeds — backed by AKC, C-BARQ, and NAPHIA." />
   <meta property="og:title" content="Find My Breed — Personalized Pet Match Quiz | PetPlanWise" />
   <link rel="canonical" href="https://petplanwise.com/find-my-breed/" />
 <meta property="og:site_name" content="PetPlanWise" />
@@ -23,9 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261208c" />
-  <script src="/assets/data/csv-loader-20261208c.js" defer></script>
-  <script src="/assets/js/layout-20261208c.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208d" />
+  <script src="/assets/data/csv-loader-20261208d.js" defer></script>
+  <script src="/assets/js/layout-20261208d.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -412,6 +412,9 @@
       border-color: var(--fmb-teal);
       box-shadow: 0 8px 24px rgba(15,118,110,0.14);
     }
+    .fmb-result-name a { color: inherit; text-decoration: none; }
+    .fmb-result-name a:hover { text-decoration: underline; }
+    .fmb-result-card.top .fmb-result-name { padding-right: 92px; } /* clear the TOP MATCH badge */
     .fmb-result-card.top::before {
       content: "TOP MATCH";
       position: absolute;
@@ -549,7 +552,7 @@
 
   <section class="fmb-hero"><div class="container">
     <h1>Find your best-fit breed</h1>
-    <p class="lede">Five quick questions about your lifestyle and what you want in a pet. We match against real trait data from 66 dog and cat breeds.</p>
+    <p class="lede">Five quick questions about your lifestyle and what you want in a pet. We match against real trait data from 71 dog and cat breeds.</p>
     <div class="fmb-progress" id="fmb-progress" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
       <div class="fmb-dot active" data-step="0"></div>
       <div class="fmb-dot" data-step="1"></div>
@@ -776,7 +779,7 @@
   function heroImg(slug) {
     /* Cache-bust appended so swapped hero photos refresh on the CDN.
        Bump when bump-cache-bust.js bumps the site version. */
-    return breedPagePath(slug) + "hero.jpg?v=20261208c";
+    return breedPagePath(slug) + "hero.jpg?v=20261208d";
   }
 
   /* ===== Tiny CSV parser ===== */
@@ -1030,11 +1033,8 @@
       return;
     }
     top5.forEach(function (r, idx) {
-      var card = document.createElement("a");
+      var card = document.createElement("div"); // holds its own links; <a> inside <a> is invalid
       card.className = "fmb-result-card" + (idx === 0 ? " top" : "");
-      card.href = breedPagePath(r.slug);
-      card.style.textDecoration = "none";
-      card.style.color = "inherit";
 
       var reasonsHtml = r.reasons.map(function (x) {
         return '<span class="fmb-reason' + (x.pos ? '' : ' neg') + '">' +
@@ -1048,7 +1048,7 @@
       card.innerHTML =
         '<img class="fmb-result-photo" src="' + heroImg(r.slug) + '" alt="' + escapeHtml(r.breed.name) + '" loading="lazy" onerror="this.style.background=\'var(--fmb-cream)\';this.removeAttribute(\'src\');" />' +
         '<div class="fmb-result-info">' +
-          '<div class="fmb-result-name">' + escapeHtml(r.breed.name) + '</div>' +
+          '<div class="fmb-result-name"><a href="' + breedPagePath(r.slug) + '">' + escapeHtml(r.breed.name) + '</a></div>' +
           '<div class="fmb-result-meta">' + (r.breed.species === "cat" ? "Cat" : "Dog") +
             (r.breed.avgLife ? ' · ~' + r.breed.avgLife + ' yr lifespan' : '') +
             (r.breed.purchase ? ' · $' + r.breed.purchase.toLocaleString() + ' typical purchase' : '') +
@@ -1076,6 +1076,7 @@
 
   /* ===== Confetti (small canvas burst, no library) ===== */
   function fireConfetti() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var canvas = document.getElementById("fmb-confetti");
     var ctx = canvas.getContext("2d");
     canvas.width = window.innerWidth;

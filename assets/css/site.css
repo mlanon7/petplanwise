@@ -37,6 +37,10 @@
   --results-2: #F4F2EC;
   --on-primary: #FFFFFF;     /* text on teal fills */
   --hi-text: #9A4108;        /* high end of a range, as text (#B45309 is 4.45:1 on cream) */
+  --note-bg: #FEF3C7;        /* disclaimer / caution note: paired with the dark values below */
+  --note-border: #FCD34D;
+  --note-ink: #78350F;
+  --line: var(--border);     /* breed pages use var(--line); it was never defined */
 }
 
 * { box-sizing: border-box; }
@@ -257,14 +261,16 @@ body.nav-locked { overflow: hidden; }
     padding: 0;
     gap: 0;
     transform: translateX(100%);
-    transition: transform 250ms cubic-bezier(.32,.72,0,1);
+    /* closed: hidden after the slide so its links leave the tab order and its shadow does not paint at the edge */
+    visibility: hidden;
+    transition: transform 250ms cubic-bezier(.32,.72,0,1), visibility 0s linear 250ms;
     z-index: 100;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     box-shadow: -8px 0 24px rgba(0,0,0,0.08);
   }
-  .nav.open { transform: translateX(0); }
+  .nav.open { transform: translateX(0); visibility: visible; transition: transform 250ms cubic-bezier(.32,.72,0,1), visibility 0s; }
 
   /* Sticky header inside the panel with title + close button */
   .nav::before {
@@ -663,7 +669,7 @@ section { padding: 48px 0; }
 
 .note { font-size: 13px; color: var(--muted); }
 .disclaimer {
-  background: #FEF3C7; border: 1px solid #FCD34D; color: #78350F;
+  background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);
   padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-top: 16px;
 }
 
@@ -877,13 +883,6 @@ section { padding: 48px 0; }
 .methodology-box[open] > div { padding-top: 8px; border-top: 1px dashed var(--border); margin-top: 8px; }
 .methodology-box p { margin: 0 0 8px; }
 
-/* ---------- Sticky result dismiss button ---------- */
-.sticky-result .sticky-dismiss {
-  background: transparent; border: 0; color: rgba(255,255,255,0.7);
-  font-size: 22px; cursor: pointer; padding: 0 8px; line-height: 1;
-}
-.sticky-result .sticky-dismiss:hover { color: #fff; }
-
 /* ---------- Location disclaimer beside selectors ---------- */
 .loc-disclaimer {
   font-size: 12px; color: var(--muted); margin-top: -8px; margin-bottom: 12px;
@@ -955,7 +954,7 @@ section { padding: 48px 0; }
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(255,255,255,.74);
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
   box-shadow: var(--shadow-sm);
 }
 .hub-metric {
@@ -1079,23 +1078,9 @@ html { scrollbar-color: var(--border-2) transparent; }
 input, textarea { caret-color: var(--primary); }
 input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--primary); }
 
-/* ---------- Sticky mobile result bar ---------- */
-.sticky-result {
-  display: none;
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-  background: var(--ink); color: #fff;
-  padding: 12px 16px; gap: 16px;
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.18);
-  font-size: 12px;
-  justify-content: space-around; align-items: center;
-}
-.sticky-result div { display: flex; flex-direction: column; align-items: center; }
-.sticky-result .label { font-size: 10px; text-transform: none; letter-spacing: 0; opacity: .7; }
-.sticky-result strong { font-size: 16px; font-weight: 600; }
-@media (max-width: 720px) {
-  .sticky-result { display: flex; }
-  body { padding-bottom: 72px; }
-}
+/* While the consent banner is open, layout.js sets --consent-h to its height so the
+   page can scroll clear of it and the vet-bill summary bar sits above it. */
+body { padding-bottom: var(--consent-h, 0px); }
 
 /* ============================================================
    Calculator loading skeleton + error UX
@@ -1160,7 +1145,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
    Hub search — JS-injected on /guides/, /states/, /vet-costs/
    ============================================================ */
 .hub-search {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border, #E8DFC7);
   border-radius: 12px;
   padding: 16px 20px;
@@ -1174,7 +1159,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   border-radius: 8px;
   font: inherit;
   font-size: 16px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink, #1F2937);
   outline: none;
   transition: border-color 150ms, box-shadow 150ms;
@@ -1722,7 +1707,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   justify-content: center !important;
   min-height: 96px !important;
   padding: 20px 16px !important;
-  background: #fff !important;
+  background: var(--surface) !important;
   border: 2px solid var(--border-2, #D9CFB5) !important;
   border-radius: 12px !important;
   color: var(--ink, #1F2937) !important;
@@ -1788,7 +1773,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   gap: 16px;
 }
 .home-result-headline {
-  background: #fff !important;
+  background: var(--surface) !important;
   border: 1px solid var(--border, #E8DFC7) !important;
   border-radius: 16px !important;
   padding: 24px 24px !important;
@@ -1831,7 +1816,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   gap: 12px !important;
 }
 .home-result-cards .home-card {
-  background: #fff !important;
+  background: var(--surface) !important;
   border: 1px solid var(--border, #E8DFC7) !important;
   border-radius: 12px !important;
   padding: 16px 20px !important;
@@ -1851,7 +1836,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 }
 
 .home-drivers {
-  background: #fff !important;
+  background: var(--surface) !important;
   border: 1px solid var(--border, #E8DFC7) !important;
   border-radius: 16px !important;
   padding: 20px 24px !important;
@@ -2071,8 +2056,8 @@ h1 { font-size: clamp(1.85rem, 4vw, 2.4rem); }
   border-left: 4px solid var(--warm, #F59E0B);
 }
 .affiliate .affiliate-tag {
-  background: #FEF3C7;
-  color: #7c2d12;
+  background: var(--note-bg);
+  color: var(--note-ink);
   border-radius: 4px;
   padding: 2px 8px;
   font-size: 11px;
@@ -2475,6 +2460,9 @@ main .container.prose h2,
   --results-2: #1F1A14;
   --on-primary: #08110F;
   --hi-text: #FBBF24;
+  --note-bg: #2C2414;
+  --note-border: #6B5520;
+  --note-ink: #F2DDA4;
 }
 
 /* theme toggle button (lives at the end of the nav) */
@@ -2573,7 +2561,7 @@ main .container.prose h2,
 .calc-sticky { display: none; }
 @media (max-width: 720px) {
   .calc-sticky {
-    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + max(env(safe-area-inset-bottom), var(--consent-h, 0px)));
     z-index: 40; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto;
     column-gap: 12px; align-items: center; text-align: left;
     padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px;

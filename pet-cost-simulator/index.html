@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-ppw-inter>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261208c" />
-<script src="/assets/js/layout-20261208c.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208d" />
+<script src="/assets/js/layout-20261208d.js" defer></script>
 <style>
   .sim-hero { padding: 24px 0 8px; }
   .sim-hero h1 { margin: 4px 0 8px; }
@@ -296,6 +296,10 @@
   // chart ink follows the theme: re-read the tokens before each draw
   function themeInk() { var c = getComputedStyle(document.documentElement); GRID = c.getPropertyValue('--border').trim() || GRID; INK = c.getPropertyValue('--ink').trim() || INK; MUTED = c.getPropertyValue('--muted').trim() || MUTED; }
 
+  // the theme toggle changes the tokens: redraw so chart labels follow it
+  var lastHist = null;
+  new MutationObserver(function () { if (lastHist) buildHist(lastHist[0], lastHist[1]); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   function buildHist(cur, marks) {
     themeInk();
     var n = cur.n, bins = 34, dmax = cur.pc(0.995); if (dmax <= 0) dmax = 1;
@@ -378,7 +382,8 @@
       + (d0 ? ' — often a ' + d0 + ' year' : '')
       + ', and <span class="hot">1 in 100 tops ' + fmt(p99) + '</span>. That tail is the part no average can show you.';
 
-    buildHist(cur, { p50: p50, p90: p90, p99: p99 });
+    lastHist = [cur, { p50: p50, p90: p90, p99: p99 }];
+    buildHist(cur, lastHist[1]);
 
     var cards = [['Median (most likely)', fmt(p50), ''], ['Typical range', fmtK(p25) + '–' + fmtK(p75), ''], ['1 in 10 exceeds', fmt(p90), 'amber'], ['1 in 100 exceeds', fmt(p99), 'red'], ['Worst simulated', fmt(max), 'red']];
     document.getElementById('sim-cards').innerHTML = cards.map(function (c) { return '<div class="sim-card ' + c[2] + '"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div></div>'; }).join('');

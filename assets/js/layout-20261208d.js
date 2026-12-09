@@ -796,7 +796,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         });
       } catch (e) {}
     }
-    window.PPW_optOut = function () { setConsent("denied"); stopGA4(); var b = document.getElementById("ppw-cookie-banner"); if (b) b.parentNode.removeChild(b); };
+    window.PPW_optOut = function () { setConsent("denied"); stopGA4(); var b = document.getElementById("ppw-cookie-banner"); if (b) b.parentNode.removeChild(b); document.documentElement.style.removeProperty("--consent-h"); };
     window.PPW_resetConsent = function () {
       try { localStorage.removeItem("ppw_consent"); } catch (e) {}
       stopGA4();
@@ -848,12 +848,16 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
           '<button type="button" class="btn-cookie btn-cookie-accept" data-ppw-consent="granted">Accept</button>' +
         '</div></div>';
       document.body.appendChild(bar);
+      var root = document.documentElement;
+      function fit() { if (bar.parentNode) root.style.setProperty("--consent-h", bar.offsetHeight + "px"); }
+      fit(); window.addEventListener("resize", fit);
       bar.addEventListener("click", function (e) {
         var t = e.target;
         if (t && t.getAttribute && t.getAttribute("data-ppw-consent")) {
           var choice = t.getAttribute("data-ppw-consent");
           setConsent(choice);
           bar.parentNode.removeChild(bar);
+          root.style.removeProperty("--consent-h");
           if (choice === "granted") { window["ga-disable-" + (window.YPB_GA4_ID || "")] = false; loadGA4(); }
           else stopGA4();
         }

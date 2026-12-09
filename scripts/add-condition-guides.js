@@ -35,7 +35,7 @@ function page(g){
   var articleSchema = { "@context":"https://schema.org","@type":"Article","headline":g.title,
     "datePublished":"2026-05-20","dateModified":"2026-05-20",
     "author":{"@type":"Organization","name":"PetPlanWise Editorial","url":"https://petplanwise.com/about/"},
-    "publisher":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/","logo":{"@type":"ImageObject","url":"https://petplanwise.com/assets/og-image.png"}},
+    "publisher":{"@type":"Organization","name":"PetPlanWise","url":"https://petplanwise.com/","logo":{"@type":"ImageObject","url":"https://petplanwise.com/logo/petplanwise-logo-web.png"}},
     "mainEntityOfPage":url,"image":"https://petplanwise.com/assets/og-image.png" };
 
   var sectionsHtml = g.sections.map(function(s){ return "    <h2>"+s.h2+"</h2>\n    "+s.html; }).join("\n\n");
@@ -62,7 +62,7 @@ function page(g){
 + '  <meta name="twitter:card" content="summary_large_image" />\n'
 + '  <meta name="twitter:image" content="https://petplanwise.com/assets/og-image.png" />\n'
 + '  <meta name="twitter:title" content="'+esc(g.title)+'" />\n'
-+ '  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'20\' fill=\'%230F766E\'/%3E%3Ctext x=\'50\' y=\'66\' font-family=\'system-ui,sans-serif\' font-weight=\'700\' font-size=\'58\' fill=\'white\' text-anchor=\'middle\'%3E%24%3C/text%3E%3C/svg%3E" />\n'
++ '  <link rel="icon" type="image/png" sizes="48x48" href="/logo/favicon-48.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n'
 + '\n'
 + '  <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>\n'
 + '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>\n'
