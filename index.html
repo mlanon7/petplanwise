@@ -25,20 +25,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261208d" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261210a" />
 
   <style id="home-page-styles">
   /* ============================================================
      Self-contained homepage styles. Inline so they ship with the
      HTML and never fight a stale cached site.css.
      ============================================================ */
-  .hp-page {
-    background:
-      radial-gradient(920px 400px at 84% -10%, rgba(15,118,110,0.11), transparent 60%),
-      radial-gradient(720px 320px at 6% 2%, rgba(245,158,11,0.08), transparent 55%),
-      var(--bg, #F7F1E1);
-    min-height: 100vh; padding: 24px 0 calc(24px + var(--consent-h, 0px));
-  }
+  .hp-page { background: var(--bg, #F7F1E1); min-height: 100vh; padding: 0 0 calc(24px + var(--consent-h, 0px)); }
+  .hp-page main { padding-top: 24px; } /* on <main>, not <body>, so the header sits where it does on every page */
   .hp-container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   .hp-h1 { font-size: clamp(1.85rem, 4vw, 2.4rem); font-weight: 600;
     letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 12px; color: var(--ink); }
@@ -49,7 +44,7 @@
 
   /* Form card */
   .hp-form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 28px; box-shadow: 0 1px 2px rgba(15,23,42,0.05); }
+    padding: 28px; box-shadow: 0 1px 2px rgba(42,38,32,0.05); }
   .hp-form h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 20px; color: var(--ink); }
   .hp-field { margin-bottom: 20px; }
   .hp-field label.hp-label { display: block; font-size: 14px; font-weight: 600;
@@ -60,7 +55,7 @@
     .hp-strip { display: block; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink-2); font-size: 15px; text-decoration: none; }
     .hp-strip strong { color: var(--primary-700); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
   }
-  .hp-form select { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border-2);
+  .hp-form select { width: 100%; padding: 12px 16px; border: 1px solid var(--border-2);
     border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 16px;
     font-family: inherit; cursor: pointer; }
   .hp-form select:focus { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
@@ -71,8 +66,9 @@
     padding: 20px 16px; cursor: pointer; font-family: inherit;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 8px; min-height: 96px; color: var(--ink);
-    transition: border-color .15s, background .15s, color .15s; }
-  .hp-pet-btn:hover { border-color: var(--primary); }
+    transition: border-color .15s, background .15s, color .15s, transform var(--dur-press) var(--ease-out); }
+  @media (hover: hover) { .hp-pet-btn:hover { border-color: var(--primary); } .hp-ins:hover { border-color: var(--primary); } }
+  .hp-pet-btn:active { transform: scale(.97); }
   .hp-pet-btn.is-active { border-color: var(--primary); background: var(--primary-50); color: var(--accent-700); }
   .hp-pet-btn img.hp-pet-ico, .hp-pet-btn svg { width: 56px; height: 56px; display: block; border-radius: 50%; object-fit: cover; }
   .hp-pet-btn .lbl { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
@@ -82,7 +78,6 @@
   .hp-ins { display: flex; align-items: center; gap: 12px; background: var(--surface-2);
     padding: 16px 16px; border-radius: 12px; border: 1px solid var(--border);
     margin-top: 8px; cursor: pointer; transition: border-color .15s; }
-  .hp-ins:hover { border-color: var(--primary); }
   .hp-ins input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--primary); margin: 0; cursor: pointer; }
   .hp-ins-lbl { font-size: 14px; font-weight: 500; color: var(--ink); }
 
@@ -90,7 +85,7 @@
   .hp-result { display: flex; flex-direction: column; gap: 16px; }
 
   .hp-est { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 24px 24px; box-shadow: 0 1px 2px rgba(15,23,42,0.05); }
+    padding: 24px 24px; box-shadow: 0 1px 2px rgba(42,38,32,0.05); }
   .hp-est-label { display: flex; align-items: center; gap: 8px; font-size: 14px;
     font-weight: 500; color: var(--muted); margin: 0 0 12px; }
   .hp-est-label svg { width: 18px; height: 18px; color: var(--primary-700); }
@@ -112,12 +107,12 @@
   .hp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .hp-cards .hp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 16px 20px; }
-  .hp-cards .hp-card .k { font-size: 11px; font-weight: 600; text-transform: none;
+  .hp-cards .hp-card .k { font-size: 12px; font-weight: 600; text-transform: none;
     letter-spacing: 0; color: var(--muted); margin: 0 0 4px; }
   .hp-cards .hp-card .v { font-size: 1.2rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 
   .hp-drivers { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px 24px; box-shadow: 0 1px 2px rgba(15,23,42,0.05); }
+    padding: 20px 24px; box-shadow: 0 1px 2px rgba(42,38,32,0.05); }
   .hp-drivers h3 { display: flex; align-items: center; gap: 8px; font-size: 0.95rem;
     font-weight: 600; margin: 0 0 12px; color: var(--ink); }
   .hp-drivers h3 svg { width: 18px; height: 18px; color: var(--primary-700); }
@@ -133,7 +128,7 @@
     font-size: 13px; color: var(--muted); line-height: 1.5; }
   .hp-discl .ico { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%;
     background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 600; color: var(--muted); font-style: normal; }
+    font-size: 12px; font-weight: 600; color: var(--muted); font-style: normal; }
 
   /* Categories */
   .hp-cats { padding: 36px 0 8px; }
@@ -181,13 +176,13 @@
   /* ---- Visual planning range on the monthly estimate ---- */
   .hp-range { margin: 20px 0 4px; }
   .hp-range-track { position: relative; height: 9px; border-radius: 999px; margin-top: 24px;
-    background: linear-gradient(90deg, #15803D 0%, #0F766E 52%, #F59E0B 100%); }
+    background: linear-gradient(90deg, var(--good) 0%, var(--primary) 52%, var(--warm) 100%); }
   .hp-range-marker { position: absolute; top: 50%; width: 3px; height: 20px; border-radius: 4px;
-    background: var(--ink); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--surface); transition: left .35s cubic-bezier(.2,.8,.2,1); }
+    background: var(--ink); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--surface); transition: left 280ms var(--ease-out); }
   .hp-range-marker::after { content: attr(data-v); position: absolute; bottom: 16px; left: 50%;
-    transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--ink);
+    transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--ink);
     background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px;
-    box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+    box-shadow: 0 1px 2px rgba(42,38,32,.08); }
 
   /* ---- Featured simulator card (flagship — set apart from routine calcs) ---- */
   .hp-featured { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto;
@@ -198,7 +193,7 @@
   .hp-featured:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -14px rgba(15,118,110,.6); }
   .hp-featured .ft-spark { flex: 0 0 auto; display: block; }
   .hp-featured .ft-body { min-width: 0; }
-  .hp-featured .ft-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0;
+  .hp-featured .ft-badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0;
     text-transform: none; background: rgba(255,255,255,.18); color: #fff; border-radius: 999px;
     padding: 4px 12px; margin: 0 0 8px; }
   .hp-featured h3 { color: #fff; font-size: 1.35rem; font-weight: 600; margin: 0 0 4px; letter-spacing: -.01em; }
@@ -210,8 +205,8 @@
     .hp-featured .ft-spark { display: none; } .hp-featured .ft-cta { justify-self: start; } }
 
   /* ---- Card polish: hover lift + rotating on-brand tile accents ---- */
-  .hp-cat { box-shadow: 0 1px 2px rgba(15,23,42,.04); }
-  .hp-cat:hover { box-shadow: 0 16px 32px -16px rgba(15,23,42,.22); }
+  .hp-cat { box-shadow: 0 1px 2px rgba(42,38,32,.04); }
+  .hp-cat:hover { box-shadow: 0 16px 32px -16px rgba(42,38,32,.22); }
   .hp-cats-grid .hp-cat:nth-child(3n+1) .tile { background: var(--primary-50); color: var(--primary-700); }
   .hp-cats-grid .hp-cat:nth-child(3n+2) .tile { background: #FBEFD6; color: #B45309; }
   .hp-cats-grid .hp-cat:nth-child(3n+3) .tile { background: #E7F2E9; color: #15803D; }
@@ -288,9 +283,9 @@
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost to own a dog?","acceptedAnswer":{"@type":"Answer","text":"Most U.S. dog owners spend $1,200–$4,500 per year. Size, breed, age, and lifestyle drive most of the variation."}},{"@type":"Question","name":"How much does it cost to own a cat?","acceptedAnswer":{"@type":"Answer","text":"Cats typically cost $700–$2,000 per year."}},{"@type":"Question","name":"How accurate are these calculators?","acceptedAnswer":{"@type":"Answer","text":"They reflect current national survey averages and peer-reviewed price data, then add state, breed, age, and lifestyle adjustments. Each result shows a low / typical / high range so you see the spread rather than a falsely precise single number. For important decisions, get a written quote from your vet."}},{"@type":"Question","name":"Do you collect any personal data?","acceptedAnswer":{"@type":"Answer","text":"No. The calculators run entirely in your browser. We don't ask for an email, we don't track you across the web, and your inputs never leave your device."}},{"@type":"Question","name":"How often are the numbers updated?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed schedule. We update a figure when its cited source, such as NAPHIA, CareCredit, the APPA survey or the ASPCA, publishes new data, or when a check finds it out of date. Last full review: December 2026."}},{"@type":"Question","name":"Should I get pet insurance?","acceptedAnswer":{"@type":"Answer","text":"Insurance is most useful as protection against large unexpected accident or illness bills. If your pet has even one major event over its lifetime, insurance often pays back many times over. Healthy pets may come out ahead with self-savings — use the Insurance vs Savings calculator to model both for your specific case."}}]}</script>
 
-  <script src="/assets/data/csv-loader-20261208d.js" defer></script>
-  <script src="/assets/js/layout-20261208d.js" defer></script>
-  <script src="/assets/js/calculator-20261208d.js" defer></script>
+  <script src="/assets/data/csv-loader-20261210a.js" defer></script>
+  <script src="/assets/js/layout-20261210a.js" defer></script>
+  <script src="/assets/js/calculator-20261210a.js" defer></script>
 </head>
 
 <body class="hp-page">
@@ -309,14 +304,14 @@
           <h2>Calculate pet ownership costs</h2>
 
           <div class="hp-field">
-            <label class="hp-label">Pet Type</label>
+            <label class="hp-label">Pet type</label>
             <div class="hp-pet-row">
               <button type="button" class="hp-pet-btn is-active" data-species="dog" aria-pressed="true">
-                <img class="hp-pet-ico" src="/assets/images/pet-dog.webp?v=20261208d" alt="" width="56" height="56" />
+                <img class="hp-pet-ico" src="/assets/images/pet-dog.webp?v=20261210a" alt="" width="56" height="56" />
                 <span class="lbl">Dog</span>
               </button>
               <button type="button" class="hp-pet-btn" data-species="cat" aria-pressed="false">
-                <img class="hp-pet-ico" src="/assets/images/pet-cat.webp?v=20261208d" alt="" width="56" height="56" />
+                <img class="hp-pet-ico" src="/assets/images/pet-cat.webp?v=20261210a" alt="" width="56" height="56" />
                 <span class="lbl">Cat</span>
               </button>
             </div>
@@ -349,11 +344,11 @@
         </div>
 
         <!-- RIGHT: result -->
-        <div class="hp-result" id="hp-result" aria-live="polite">
-          <div class="hp-est">
+        <div class="hp-result" id="hp-result">
+          <div class="hp-est" aria-live="polite">
             <div class="hp-est-label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-              Monthly Cost Estimate
+              Monthly cost estimate
             </div>
             <span class="hp-est-amount" id="hp-monthly">$197</span><span class="hp-est-per">/month</span>
             <div class="hp-range" aria-hidden="true">
@@ -370,21 +365,21 @@
           </div>
 
           <div class="hp-cards">
-            <div class="hp-card"><div class="k">Annual Cost</div><div class="v" id="hp-annual">$2,368</div></div>
+            <div class="hp-card"><div class="k">Annual cost</div><div class="v" id="hp-annual">$2,368</div></div>
             <div class="hp-card"><div class="k" id="hp-life-k">Lifetime (12 yr)</div><div class="v" id="hp-lifetime">$30,895</div></div>
           </div>
 
           <div class="hp-drivers">
             <h3>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              Top Cost Drivers
+              Top cost drivers
             </h3>
             <ul id="hp-drivers-list"></ul>
           </div>
 
           <div class="hp-discl">
             <span class="ico">i</span>
-            <span>Estimates based on U.S. averages. Actual costs vary by location, breed, and lifestyle.</span>
+            <span>A planning range from U.S. averages, not a vet quote. Actual costs vary by location, breed, and lifestyle.</span>
           </div>
         </div>
       </div>
@@ -394,8 +389,8 @@
         <p class="hp-trust-text"><strong>Where the numbers come from.</strong> Ranges follow AAHA, AVMA and AVDC guidance, NAPHIA insurance data and published veterinary price surveys, and each one is listed on the sources page. The calculators are free, with no sign-up and no email gate. They are planning estimates, not a vet quote.</p>
         <div class="hp-trust-links">
           <a href="/about/">Methodology</a>
-          <a href="/sources/">Data Sources</a>
-          <a href="/affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="/sources/">Data sources</a>
+          <a href="/affiliate-disclosure/">Affiliate disclosure</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
         </div>
@@ -556,7 +551,7 @@
   <section>
     <div class="hp-container">
       <div class="hp-why">
-        <span class="hp-why-img" style="background-image: url('/breeds/labrador-retriever-cost/hero.webp?v=20261208d'); background-size: cover; background-position: center;" role="img" aria-label="A Labrador Retriever"></span>
+        <span class="hp-why-img" style="background-image: url('/breeds/labrador-retriever-cost/hero.webp?v=20261210a'); background-size: cover; background-position: center;" role="img" aria-label="A Labrador Retriever"></span>
         <div class="hp-why-body">
           <h2>Why plan for pet costs?</h2>
           <p>Food and routine care are predictable. Emergencies are not: one surgery can cost more than a year of everything else. Knowing the range ahead of time lets you set aside the right amount, or decide whether insurance makes sense.</p>
@@ -607,6 +602,19 @@
   var state = { species: "dog", size: "medium", stage: "adult", state: "US",
     lifestyle: "standard", insurance: "no", indoor: "indoor" };
 
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countTo(node, target) {
+    var prev = node.__v; node.__v = target;
+    if (REDUCED || prev == null || prev === target || !window.requestAnimationFrame) { node.textContent = fmt(target); return; }
+    var t0 = null;
+    requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 280), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = fmt(prev + (target - prev) * e);
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+
   function recalc() {
     var E = window.PetCostEngine;
     if (!E || !E.computePet) return;
@@ -623,7 +631,7 @@
     var premium = rYes.monthly.typical - rNo.monthly.typical;
     var r = (state.insurance === "yes") ? rYes : rNo;
 
-    $("hp-monthly").textContent = fmt(r.monthly.typical);
+    countTo($("hp-monthly"), r.monthly.typical);
     $("hp-strip-amt").textContent = fmt(r.monthly.typical);
     $("hp-strip-rng").textContent = "(low " + fmt(r.monthly.low) + ", high " + fmt(r.monthly.high) + ")";
     $("hp-low").textContent      = fmt(r.monthly.low);
@@ -652,7 +660,7 @@
     }
 
     /* Top drivers — use the breakdown matching what's shown in the headline. */
-    var sorted = r.breakdown.slice().sort(function (a, b) { return b.cost.typical - a.cost.typical; }).slice(0, 4);
+    var sorted = r.breakdown.slice().sort(function (a, b) { return b.cost.typical - a.cost.typical; }).slice(0, 3);
     var ul = $("hp-drivers-list");
     ul.innerHTML = "";
     sorted.forEach(function (b) {

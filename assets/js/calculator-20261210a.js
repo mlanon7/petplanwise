@@ -220,7 +220,8 @@
     return e;
   }
 
-  function lsKey(t) { return "petcost:" + t; }
+  // v2: v1 saved every option, so a breed page's preset (premium + insurance) leaked into other calculators
+  function lsKey(t) { return "petcost:v2:" + t; }
   function loadOpts(t) { try { return JSON.parse(localStorage.getItem(lsKey(t))) || null; } catch (e) { return null; } }
   function saveOpts(t, o) { try { localStorage.setItem(lsKey(t), JSON.stringify(o)); } catch (e) {} }
 
@@ -500,22 +501,16 @@
     });
     host.appendChild(tabs);
 
-    var summary = el("div", { class: "result-summary" });
-    summary.appendChild(stat("Monthly", fmt(r.monthly.typical)));
-    summary.appendChild(stat("Annual", fmt(r.annual.typical)));
-    summary.appendChild(stat("Emergency fund", fmt(r.emergencyFund.typical)));
-    host.appendChild(summary);
-
     var top3 = r.breakdown.slice().sort(function (a, b) { return b.cost.typical - a.cost.typical; }).slice(0, 3);
     if (top3.length) {
       var t3 = el("div", { class: "top3-drivers" });
       t3.appendChild(el("h3", null, "Top 3 cost drivers"));
-      var t3row = el("div", { class: "top3-row" });
+      var t3row = el("ul", { class: "top3-list" });
       top3.forEach(function (b) {
-        var card = el("div", { class: "top3-card" });
-        card.appendChild(el("div", { class: "top3-label" }, b.name));
-        card.appendChild(el("div", { class: "top3-amount" }, fmt(b.cost.typical) + "/yr"));
-        t3row.appendChild(card);
+        t3row.appendChild(el("li", null, [
+          el("span", { class: "top3-label" }, b.name),
+          el("span", { class: "top3-amount" }, fmt(b.cost.typical) + "/yr")
+        ]));
       });
       t3.appendChild(t3row);
       host.appendChild(t3);
@@ -586,17 +581,27 @@
   }
 
   function mountPet(host, species, prefill) {
+    var defaults = { size: "medium", stage: "adult", state: "US", lifestyle: "standard", insurance: "no", indoor: "indoor" };
+    var base = Object.assign({}, defaults, prefill || {}); // what this page shows before any visitor input
     var saved = loadOpts(species) || {};
-    var opts = Object.assign({
-      size: "medium", stage: "adult", state: "US",
-      lifestyle: "standard", insurance: "no", indoor: "indoor"
-    }, saved, prefill || {});
+    var restored = Object.keys(saved).filter(function (k) { return k !== "breed" && !(prefill && prefill[k] != null) && saved[k] !== base[k]; });
+    var opts = Object.assign({}, base);
+    restored.forEach(function (k) { opts[k] = saved[k]; });
     if (opts.breed && D.breeds && D.breeds[opts.breed] && !(prefill && prefill.size)) {
       opts.size = D.breeds[opts.breed].size;
     }
 
     var form = el("div", { class: "calc-form" });
     form.appendChild(el("h2", null, "Tell us about your " + species));
+    if (restored.length) {
+      form.appendChild(el("p", { class: "calc-restored" }, [
+        "Using your last answers. ",
+        el("button", { type: "button", class: "btn-text", onclick: function () {
+          try { localStorage.removeItem(lsKey(species)); } catch (e) {}
+          mountPet(host, species, prefill);
+        } }, "Reset")
+      ]));
+    }
 
     var breedKnown = !!(opts.breed && D.breeds && D.breeds[opts.breed]);
     if (species === "dog") {
@@ -652,14 +657,27 @@
     host.innerHTML = "";
     host.appendChild(form);
     host.appendChild(results);
+    var bar = stickyBar(host, results); // phones: the result is far below the inputs
 
     function sync() {
       var r = computePet(species, opts);
       renderPetResults(results, species, opts, r);
+      bar.update(fmt(r.firstYear.typical), "first year · " + fmt(r.firstYear.low) + " – " + fmt(r.firstYear.high));
       updateUrlState(opts);
-      saveOpts(species, opts);
+      if (!mounted) return; // loading a page is not an answer; save only after the visitor changes something
+      // save the visitor's own answers, never this page's preset, and keep answers saved on other pages
+      var keep = Object.assign({}, loadOpts(species) || {});
+      delete keep.breed;
+      Object.keys(opts).forEach(function (k) {
+        if (k === "breed") return;
+        if (prefill && prefill[k] != null && opts[k] === base[k]) return; // the page's preset, untouched
+        if (opts[k] == null || opts[k] === defaults[k]) delete keep[k]; else keep[k] = opts[k];
+      });
+      saveOpts(species, keep);
     }
+    var mounted = false;
     sync();
+    mounted = true;
   }
 
   function mountVetBill(host) {
@@ -715,7 +733,8 @@
         if (!keys.length) return;
         var picked = keys.filter(function (k) { return state.items[k]; }).length;
         var det = el("details", { class: "vb-group" });
-        if (picked || g === "Routine care") det.open = true;
+        // open the groups holding a preset item; Routine care only when nothing is picked yet
+        if (picked || (g === "Routine care" && !Object.keys(state.items).length)) det.open = true;
         var countEl = el("span", { class: "vb-count" });
         function setCount() {
           var n = keys.filter(function (k) { return state.items[k]; }).length;

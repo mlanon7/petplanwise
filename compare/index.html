@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" data-ppw-inter>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-ppw-inter>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" data-ppw-inter>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261208d" />
-  <script src="/assets/data/csv-loader-20261208d.js" defer></script>
-  <script src="/assets/js/layout-20261208d.js" defer></script>
-  <script src="/assets/js/calculator-20261208d.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261210a" />
+  <script src="/assets/data/csv-loader-20261210a.js" defer></script>
+  <script src="/assets/js/layout-20261210a.js" defer></script>
+  <script src="/assets/js/calculator-20261210a.js" defer></script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -102,7 +102,7 @@
     .cmp-species-filter button.is-active:hover { color: var(--on-primary); }
     .cmp-species-filter button svg { flex-shrink: 0; }
     .cmp-species-filter .count {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       padding: 1px 8px;
       border-radius: 999px;
@@ -215,7 +215,7 @@
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0;
       text-transform: none;
@@ -279,7 +279,7 @@
     }
     .cmp-trait-header .hint {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 400;
       color: var(--muted, #6B7280);
       margin-top: 2px;
@@ -377,7 +377,7 @@
       padding: 16px 20px;
       box-shadow: 0 1px 2px rgba(15,23,42,0.05);
     }
-    .cmp-cost-card .lbl { font-size: 11px; text-transform: none; letter-spacing: 0; color: var(--muted, #6B7280); font-weight: 600; }
+    .cmp-cost-card .lbl { font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--muted, #6B7280); font-weight: 600; }
     .cmp-cost-pair { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; gap: 12px; }
     .cmp-cost-pair > div { flex: 1; min-width: 0; }
     .cmp-cost-pair .breed { font-size: 10px; text-transform: none; letter-spacing: 0; font-weight: 600; }
@@ -395,7 +395,7 @@
       border-radius: 999px;
       background: rgba(15,118,110,0.10);
       color: var(--primary-700, #115E59);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       margin-top: 8px;
     }
@@ -501,7 +501,7 @@
     .cmp-diff {
       display: inline-block;
       margin-left: 8px;
-      font-size: 11px;
+      font-size: 12px;
       padding: 1px 8px;
       border-radius: 999px;
       background: rgba(15,23,42,0.06);
@@ -531,11 +531,11 @@
   <section><div class="container">
     <div class="cmp-species-filter" role="tablist" aria-label="Compare by species">
       <button type="button" data-species="dog" class="is-active" role="tab" aria-selected="true">
-        <img class="species-ico" src="/logo/dog-svgrepo-com.svg?v=20261208d" alt="Dog icon" width="32" height="32" aria-hidden="true">
+        <img class="species-ico" src="/logo/dog-svgrepo-com.svg?v=20261210a" alt="Dog icon" width="32" height="32" aria-hidden="true">
         Dogs <span class="count" id="species-count-dog">—</span>
       </button>
       <button type="button" data-species="cat" role="tab" aria-selected="false">
-        <img class="species-ico" src="/logo/cat-svgrepo-com.svg?v=20261208d" alt="Cat icon" width="32" height="32" aria-hidden="true">
+        <img class="species-ico" src="/logo/cat-svgrepo-com.svg?v=20261210a" alt="Cat icon" width="32" height="32" aria-hidden="true">
         Cats <span class="count" id="species-count-cat">—</span>
       </button>
     </div>
@@ -849,7 +849,7 @@
     function heroCard(side, breed, traits) {
       /* Cache-bust appended so swapped hero photos refresh on the CDN.
          Bump when bump-cache-bust.js bumps the site version. */
-      var img = breedPagePath(breed) + "hero.jpg?v=20261208d";
+      var img = breedPagePath(breed) + "hero.jpg?v=20261210a";
       var purchase = (breed.purchase && breed.purchase.typical)
         ? "$" + parseInt(breed.purchase.low, 10).toLocaleString() + "–$" + parseInt(breed.purchase.high, 10).toLocaleString()
         : "—";

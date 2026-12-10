@@ -72,18 +72,21 @@ const relWord = m => m >= 1.03 ? "above" : m <= 0.97 ? "below" : "close to";
 
   // /states/ hub
   const rel = "states/index.html", orig = fs.readFileSync(path.join(ROOT, rel), "utf8");
-  const label = st => pctOf(M[st]) === "0%" ? "vet, grooming and boarding prices at the U.S. average" : `${pctOf(M[st])} on vet, grooming and boarding prices`;
-  let s = orig.replace(/(href="\/states\/([a-z-]+)-pet-cost\/"><h3>[^<]+<\/h3><p class="muted">)[^<]*(<\/p>)/g, (all, a, slug, b) => {
-    assert(ABBR[slug], "card for unknown state " + slug); return a + label(ABBR[slug]) + "." + b; });
   const ranked = Object.entries(ABBR).sort((x, y) => M[y[1]] - M[x[1]]);
   const NAME = slug => slug.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
-  const strip = [...ranked.slice(0, 4), ...ranked.slice(-2)]
-    .map(([slug, st]) => `      <a href="/states/${slug}-pet-cost/"><strong>${NAME(slug)}</strong><span>${label(st)}</span></a>`).join("\n");
+  const maxAbs = Math.max(...ranked.map(([, st]) => Math.abs(M[st] - 1)));
+  const [hiSlug, hiSt] = ranked[0], [loSlug, loSt] = ranked[ranked.length - 1];
+  const summary = `Of the 25 states covered, vet, grooming and boarding prices run highest in ${NAME(hiSlug)} (${pctOf(M[hiSt])}) and lowest in ${NAME(loSlug)} (${pctOf(M[loSt])}).`;
+  // one signed bar per state: right of the centre line is above the U.S. average, left is below
+  const rows = ranked.map(([slug, st]) => {
+    const d = M[st] - 1, w = (Math.abs(d) / maxAbs * 50).toFixed(1);
+    const cls = d > 0.005 ? "up" : d < -0.005 ? "down" : "flat";
+    return `      <li><a href="/states/${slug}-pet-cost/"><span class="st-name">${NAME(slug)}</span><span class="st-bar ${cls}" aria-hidden="true"><i style="width:${w}%"></i></span><span class="st-pct">${pctOf(M[st])}</span></a></li>`;
+  });
   const eol = /\r\n/.test(orig) ? "\r\n" : "\n";
-  s = s.replace(/(<div class="insight-strip">\r?\n)[\s\S]*?(\r?\n    <\/div>)/, (all, a, b) => a + strip.replace(/\n/g, eol) + b);
-  s = s.replace(/<strong>[A-Z]{2}<\/strong><span>highest in this set<\/span>/, `<strong>${ranked[0][1]}</strong><span>highest in this set</span>`)
-       .replace(/<strong>[A-Z]{2}<\/strong><span>lowest in this set<\/span>/, `<strong>${ranked[ranked.length - 1][1]}</strong><span>lowest in this set</span>`);
-  assert((s.match(/on vet, grooming and boarding prices\.|at the U\.S\. average\./g) || []).length === 25, "25 hub cards");
+  let s = orig.replace(/(<p class="state-summary">)[\s\S]*?(<\/p>)/, (all, a, b) => a + summary + b);
+  s = s.replace(/(<ol class="state-rank">\r?\n)[\s\S]*?(\r?\n    <\/ol>)/, (all, a, b) => a + rows.join("\n").replace(/\n/g, eol) + b);
+  assert((s.match(/<li><a href="\/states\//g) || []).length === 25, "25 ranked states");
   write(rel, orig, s);
 
   if (CHECK) {

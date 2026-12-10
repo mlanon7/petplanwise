@@ -21,8 +21,8 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
   var HEADER = '\n  <header class="site-header">\n' +
     '    <div class="container">\n' +
     '      <a href="/" class="brand" aria-label="PetPlanWise.com home">\n' +
-    '        <img src="/logo/petplanwise-logo-web.png?v=20261206a" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo brand-logo-light" width="173" height="44" />' +
-    '<img src="/logo/petplanwise-logo-web-dark.png?v=20261206a" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo brand-logo-dark" width="173" height="44" />\n' +
+    '        <img src="/logo/petplanwise-logo-web.png?v=20261206a" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo brand-logo-light" width="173" height="44" loading="lazy" />' +
+    '<img src="/logo/petplanwise-logo-web-dark.png?v=20261206a" alt="PetPlanWise — smart planning for a lifetime of care" class="brand-logo brand-logo-dark" width="173" height="44" loading="lazy" />\n' +
     '      </a>\n' +
     '      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">\n' +
     '        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>\n' +
@@ -361,7 +361,7 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
       else if (/^\/pet-insurance-vs-savings\//.test(p)) section = "insurance";
       else if (/^\/breeds\//.test(p)) section = "breeds";
       else if (/^\/states\//.test(p)) section = "states";
-      else if (/^\/guides\//.test(p) || /^\/vet-costs\//.test(p)) section = "guides";
+      else if (/^\/guides\//.test(p) || /^\/vet-costs\//.test(p) || /^\/vet-price-report\//.test(p)) section = "guides";
       if (!section) return;
       var marks = document.querySelectorAll('[data-nav-section="' + section + '"]');
       marks.forEach(function (m) { m.setAttribute("aria-current", "page"); });
@@ -405,14 +405,14 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
        /breeds/ is excluded — it has its own search + species-filter UI. */
     var hubPaths = ["/guides/", "/states/", "/vet-costs/"];
     if (hubPaths.indexOf(path) >= 0) {
-      var firstGrid = document.querySelector("main .grid.grid-3, main .grid.grid-4");
+      var firstGrid = document.querySelector("main .grid.grid-3, main .grid.grid-4, main .state-rank");
       if (firstGrid && !document.querySelector(".hub-search")) {
         var wrap = document.createElement("div");
         wrap.className = "hub-search";
         wrap.innerHTML = '<input type="search" placeholder="Search this hub…" aria-label="Filter cards" autocomplete="off" />';
         firstGrid.parentNode.insertBefore(wrap, firstGrid);
         var input = wrap.querySelector("input");
-        var cards = document.querySelectorAll("main a.card-link");
+        var cards = document.querySelectorAll("main a.card-link, main .state-rank li");
         input.addEventListener("input", function () {
           var q = input.value.trim().toLowerCase();
           cards.forEach(function (c) {
@@ -504,7 +504,9 @@ window.YPB_AHREFS_KEY = window.YPB_AHREFS_KEY || "wY6hk1lMVpXnaKH97NnNgg"; // Ah
         var galleryItems = []; // collect for lightbox
         data.files.forEach(function (file, idx) {
           var fullSrc = breedCostPath + "/gallery/" + file.file;
-          var altText = file.description || ((data.breed || "breed").replace(/-/g, " ") + " gallery photo");
+          // no per-photo descriptions on file yet, so at least tell the photos apart
+          var bname = (data.breed || "breed").replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          var altText = file.description || (bname + ", photo " + (idx + 1) + " of " + data.files.length);
           galleryItems.push({
             src: fullSrc,
             alt: altText,
