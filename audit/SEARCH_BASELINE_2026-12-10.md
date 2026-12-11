@@ -104,3 +104,32 @@ All 25 state pages together: about 2,400 impressions and 18 clicks.
 ## GA4, 28 days (Nov 12 to Dec 9, 2026), consenting visitors only
 
 303 sessions (organic search 261, direct 41, social 1), engagement rate 51.8%, 547 views, 220 active users. GA4 undercounts because it loads only after consent.
+
+## Layout shift (lab), before and after the 20261210b fix
+
+Method: Playwright with system Chrome, a fresh browser per run, page `load` plus 6 s, CLS summed from `layout-shift` entries. Mobile is Pixel 5 emulation with 4x CPU and 1.6 Mbps / 150 ms network; desktop is 1350x940, unthrottled. Before and after were both run on the local server, with the before run serving the previous `site.css`. The live site reproduced the before numbers (surgery guide 0.227 mobile, 0.449–0.468 desktop).
+
+Two causes were found:
+1. **Calculator mount.** The `[data-calculator]` div held a 220px loading skeleton, so the content below sat in view and was pushed down when the calculator rendered (0.31 desktop on the dog calculator).
+2. **Inter font swap.** Text reflowed when Inter replaced the fallback (0.42 desktop and 0.23 mobile on the surgery guide).
+
+Fix: per-type height reservation for the empty and loading calculator, and an Arial fallback scaled to Inter's metrics.
+
+| Page | Mobile before | Mobile after | Desktop before | Desktop after |
+|---|---|---|---|---|
+| /guides/pet-surgery-cost/ | 0.227 | 0.002 | 0.449 | 0.007 |
+| /dog-cost-calculator/ | 0.107 | 0 | 0.311 | 0–0.055 |
+| /breeds/french-bulldog-cost/ | 0.166 | 0.001 | 0.188 | 0.043 |
+| /states/texas-pet-cost/ | 0.192 | 0 | 0.345 | 0.002 |
+| /guides/cat-broken-leg-cost/ | 0.287 | 0.002 | 0.251 | 0.001 |
+| /pet-insurance-vs-savings/ | 0.200 | 0 | 0.117 | 0.002 |
+| /emergency-vet-cost-calculator/ | 0.274 | 0 | 0.001 | 0 |
+| / | 0.006 | 0 | 0.044 | 0.021 |
+| /guides/vet-costs-by-state/ | 0.129 | 0 | 0.019 | 0.001 |
+
+The lab machine has Arial. Android does not, so there the fallback face is skipped and the swap shift may be partly back. No field data exists to confirm it (Search Console has too little Core Web Vitals data).
+
+## Findings that changed the plan
+
+- **Breed price pilot dropped.** The six highest-impression breed pages already lead with purchase price in the title, description and lede, from `breeds.csv`. Their position 7–8 on "<breed> price" reflects breeder and kennel-club competition, not missing copy.
+- **Vet-visit queries** land on /guides/vet-costs-by-state/ (12.8K impressions at position 6.8, CTR 0.1%). Its title already answers ("How Much Is a Vet Visit? About $65"). /guides/dog-vet-visit-cost/ gets 28 impressions at position 35. No on-page change for now.
