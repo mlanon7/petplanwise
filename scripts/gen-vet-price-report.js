@@ -126,8 +126,9 @@ const weightPhrase = (rows.find(r => /\d+-\d+ lb dog/.test(r.source_note)) || { 
 /* ---------- page ---------- */
 const vcs = rd("guides/vet-costs-by-state/index.html");
 const CSSV = vcs.match(/site\.css\?v=([\w]+)/)[1], LAYOUT = vcs.match(/layout-([\w]+)\.js/)[1]; // follow the current cache-bust version
-const TITLE = `Vet Price Report ${YEAR}: What Clinics Post in ${metPhrase}`;
-const DESC = `Median vet prices posted on clinic websites in ${WINDOW}: exam, spay, neuter, dental cleaning and rabies vaccine, full-service against low-cost clinics. State map, table and CSV.`;
+// Title names no state count: prices were collected in all states, but only some have an exam median.
+const TITLE = `Vet Price Report ${YEAR}: What Clinics Post, by State`;
+const DESC = `Median vet prices clinics posted online in ${WINDOW}: exam, spay, neuter, dental cleaning, rabies vaccine. Surveyed in ${allPhrase}; exam medians for ${metPhrase.replace("States", "states").replace(/\.$/, "")}.`;
 const H1 = `Vet price report ${YEAR}: what clinics post on their websites`;
 const ld = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

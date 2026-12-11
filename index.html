@@ -277,9 +277,14 @@
   </style>
 
   <script type="application/ld+json">
-  { "@context": "https://schema.org", "@type": "WebSite", "name": "PetPlanWise",
-    "url": "https://petplanwise.com/", "description": "Calculator-first cost estimates for U.S. dog and cat owners.",
-    "publisher": { "@type": "Organization", "name": "PetPlanWise" } }
+  { "@context": "https://schema.org", "@graph": [
+    { "@type": "Organization", "@id": "https://petplanwise.com/#organization", "name": "PetPlanWise",
+      "url": "https://petplanwise.com/",
+      "logo": { "@type": "ImageObject", "url": "https://petplanwise.com/logo/petplanwise-logo-web.png" },
+      "description": "Calculator-first cost estimates for U.S. dog and cat owners." },
+    { "@type": "WebSite", "@id": "https://petplanwise.com/#website", "name": "PetPlanWise",
+      "url": "https://petplanwise.com/", "description": "Calculator-first cost estimates for U.S. dog and cat owners.",
+      "publisher": { "@id": "https://petplanwise.com/#organization" } } ] }
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost to own a dog?","acceptedAnswer":{"@type":"Answer","text":"Most U.S. dog owners spend $1,200–$4,500 per year. Size, breed, age, and lifestyle drive most of the variation."}},{"@type":"Question","name":"How much does it cost to own a cat?","acceptedAnswer":{"@type":"Answer","text":"Cats typically cost $700–$2,000 per year."}},{"@type":"Question","name":"How accurate are these calculators?","acceptedAnswer":{"@type":"Answer","text":"They reflect current national survey averages and peer-reviewed price data, then add state, breed, age, and lifestyle adjustments. Each result shows a low / typical / high range so you see the spread rather than a falsely precise single number. For important decisions, get a written quote from your vet."}},{"@type":"Question","name":"Do you collect any personal data?","acceptedAnswer":{"@type":"Answer","text":"No. The calculators run entirely in your browser. We don't ask for an email, we don't track you across the web, and your inputs never leave your device."}},{"@type":"Question","name":"How often are the numbers updated?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed schedule. We update a figure when its cited source, such as NAPHIA, CareCredit, the APPA survey or the ASPCA, publishes new data, or when a check finds it out of date. Last full review: December 2026."}},{"@type":"Question","name":"Should I get pet insurance?","acceptedAnswer":{"@type":"Answer","text":"Insurance is most useful as protection against large unexpected accident or illness bills. If your pet has even one major event over its lifetime, insurance often pays back many times over. Healthy pets may come out ahead with self-savings — use the Insurance vs Savings calculator to model both for your specific case."}}]}</script>
 
@@ -518,7 +523,7 @@
           </span>
           <h3>Guides</h3>
           <span class="desc">Expert advice on pet care and budgeting.</span>
-          <span class="count">40+ guides →</span>
+          <span class="count">70+ guides →</span>
         </a>
       </div>
     </div>
